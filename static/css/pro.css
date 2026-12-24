@@ -1,0 +1,72 @@
+/* Professional colour theme, loaded last so it applies to every page */
+body.app{--card:#fff;--txt:#0f1f33;--mute:#4b5d73;--line:#d5dde7;--soft:#eef2f7;background:#eef2f6!important;color:var(--txt)}
+html[data-theme=dark] body.app{--card:#162234;--txt:#f1f5fb;--mute:#aebcd0;--line:#2c3b52;--soft:#1e2c42;background:#0b1422!important}
+body.app .main-content,body.app .content{background:transparent!important}
+html[data-theme=dark] body.app .sidebar{background:#0d2137!important;border-color:#0d2137!important;min-height:100vh}
+html[data-theme=dark] body.app .sidebar :is(h2,p,small,a,summary){color:#d6e2ef!important}
+html[data-theme=dark] body.app .sidebar nav :is(a,summary):hover{background:#17324f!important;color:#fff!important}
+html[data-theme=dark] body.app .sidebar nav a.active{background:#0f766e!important;color:#fff!important}
+html[data-theme=dark] body.app .sidebar .theme-switch{background:#17324f!important;color:#fff!important;border-color:#2b4a6b!important}
+body.app .topbar{background:var(--card)!important;border-bottom:1px solid var(--line)!important}
+body.app .topbar>h2{color:var(--txt)!important}
+body.app .content :is(.card,.panel,.box,.stat-card){background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:0 2px 10px rgba(15,31,51,.07)!important}
+body.app .content :is(h2,h3,label){color:var(--txt)!important}
+body.app .content small{color:var(--mute)!important}
+body.app .content th{background:var(--soft)!important;color:var(--txt)!important;font-weight:700}
+body.app .content td{color:var(--txt)!important;border-color:var(--line)!important}
+body.app .content :is(input,select,textarea){border:1px solid #8a9bb0!important;color:var(--txt);background:var(--card)}
+body.app .content :is(button[type=submit],.btn-primary){background:#0f766e!important;border-color:#0f766e!important;color:#fff!important}
+body.app .content .lab .hello{background:linear-gradient(110deg,#0d2137,#0f766e)!important}
+body.app .content .lab .hello h2{color:#fff!important}
+body.app .content .lab .kpi{border-top:4px solid #0f766e!important}
+body.app .content .lab .st i{color:var(--mute)!important;font-weight:700}
+html[data-theme=dark] body.app .sidebar .brand img{content:url(../images/medlab_logo_dark.png)}
+/* Light mode sidebar */
+html:not([data-theme=dark]) body.app .sidebar{background:#fff!important;border-right:1px solid #d5dde7!important;min-height:100vh}
+html:not([data-theme=dark]) body.app .sidebar :is(h2,p,small,a,summary){color:#1b2b41!important}
+html:not([data-theme=dark]) body.app .sidebar nav :is(a,summary):hover{background:#e8f4f2!important}
+html:not([data-theme=dark]) body.app .sidebar nav a.active{background:#0f766e!important;color:#fff!important}
+
+/* Polish: menu icons, alignment */
+body.app .sidebar nav details:nth-of-type(1)>summary::before{content:""!important;display:inline-block;width:17px!important;height:17px!important;border:0!important;border-radius:0!important;background:currentColor!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228%22%20r%3D%224%22/%3E%3Cpath%20d%3D%22M2%2021c0-4%203-6%207-6s7%202%207%206M19%208v6M16%2011h6%22/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%229%22%20cy%3D%228%22%20r%3D%224%22/%3E%3Cpath%20d%3D%22M2%2021c0-4%203-6%207-6s7%202%207%206M19%208v6M16%2011h6%22/%3E%3C/svg%3E") center/contain no-repeat!important}
+body.app .sidebar nav details:nth-of-type(2)>summary::before{content:""!important;display:inline-block;width:17px!important;height:17px!important;border:0!important;border-radius:0!important;background:currentColor!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%203h6M10%203v6l-5%209a2%202%200%20002%203h10a2%202%200%20002-3l-5-9V3M7%2015h10%22/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%203h6M10%203v6l-5%209a2%202%200%20002%203h10a2%202%200%20002-3l-5-9V3M7%2015h10%22/%3E%3C/svg%3E") center/contain no-repeat!important}
+body.app .sidebar nav details:nth-of-type(3)>summary::before{content:""!important;display:inline-block;width:17px!important;height:17px!important;border:0!important;border-radius:0!important;background:currentColor!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%204H5v17h14V4h-4M9%203h6v3H9zM8%2014l3%203%205-6%22/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%204H5v17h14V4h-4M9%203h6v3H9zM8%2014l3%203%205-6%22/%3E%3C/svg%3E") center/contain no-repeat!important}
+body.app .sidebar nav details:nth-of-type(4)>summary::before{content:""!important;display:inline-block;width:17px!important;height:17px!important;border:0!important;border-radius:0!important;background:currentColor!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%225%22%20rx%3D%228%22%20ry%3D%223%22/%3E%3Cpath%20d%3D%22M4%205v14c0%204%2016%204%2016%200V5M4%2012c0%204%2016%204%2016%200%22/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%225%22%20rx%3D%228%22%20ry%3D%223%22/%3E%3Cpath%20d%3D%22M4%205v14c0%204%2016%204%2016%200V5M4%2012c0%204%2016%204%2016%200%22/%3E%3C/svg%3E") center/contain no-repeat!important}
+body.app .sidebar{position:sticky;top:0;height:100vh;align-self:flex-start;overflow-y:auto}
+body.app .content .lab .cols .kpi{display:grid;align-content:space-between}
+body.app .content .lab .cols .spark{width:100%;height:36px}
+body.app .content .lab .flow{grid-template-columns:repeat(4,1fr)}
+/* Rounded sidebar */
+@media(min-width:901px){body.app .sidebar{margin:12px 0 12px 12px;height:calc(100vh - 24px)!important;min-height:0!important;top:12px;border-radius:22px!important;border:1px solid var(--line)!important}}
+@media(min-width:901px){html body.app .layout aside.sidebar{border-radius:22px!important;overflow-x:hidden}}
+/* Test and specimen icons */
+.med-ico{display:inline-grid;place-items:center;width:30px;height:30px;margin-right:8px;border-radius:8px;background:color-mix(in srgb,currentColor 12%,transparent);vertical-align:middle;flex:none}
+.med-ico svg{width:19px;height:19px}
+html[data-theme=dark] .med-ico{filter:brightness(1.9)}
+.lab .tests{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.lab .tests div{padding:14px;border:1px solid var(--line);border-radius:12px;font-size:13px}
+.lab .tests .med-ico{display:grid;width:46px;height:46px;margin:0 0 10px}.lab .tests .med-ico svg{width:28px;height:28px}
+.lab .tests small{display:block;margin-top:3px}
+.med-ico img{width:100%;height:100%;object-fit:cover;border-radius:8px}html[data-theme=dark] .med-ico:has(img){filter:none}.lab .tests .med-ico:has(img){width:100%;height:96px}
+.lab .tests .med-model{display:block;width:100%;height:110px;object-fit:contain;margin-bottom:10px;border-radius:10px;background:radial-gradient(circle at 50% 40%,#17385a,#08131f)}
+/* Clean layout */
+body.app .content .lab .cols .kpis{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+body.app .content .lab .cols .kpi{grid-column:auto;border-top-width:1px!important;border-top-color:var(--line)!important;padding:16px}
+body.app .content .lab .kpi :is(.spark,em,small+small){display:none}
+body.app .content .lab .kpi h2{font-size:12px;color:var(--mute)!important}
+body.app .content .lab .cols .row{grid-template-columns:1fr}
+body.app .content .lab .cols .flow{grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+body.app .content .lab .flow li{padding:10px;font-size:11px}
+body.app .content .lab .box:hover{translate:none}
+@media(max-width:1200px){body.app .content .lab .cols .kpis,body.app .content .lab .cols .flow{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+
+/* compact rounded header; scrolls with the page so nothing slides under it */
+html body.app.app.app .topbar{position:static;box-sizing:border-box;width:auto;min-height:0;margin:12px 20px 0;padding:8px 16px;border:1px solid var(--line)!important;border-radius:4px!important}
+html body.app.app.app .topbar>h2{font-size:17px;margin:0;white-space:nowrap}
+html body.app.app.app .topbar button.top-search{padding:8px 14px}
+@media(max-width:700px){html body.app.app.app .topbar{margin:8px 8px 0;flex-wrap:wrap}html body.app.app.app .topbar>h2{white-space:normal}}
+html body.app.app.app .topbar .user-account{padding:3px 8px;min-height:0;border-radius:4px!important}
+html body.app.app.app .topbar .user-account *{line-height:1.2}
+html body.app.app.app .topbar .user-account :is(a,button){padding:6px 12px}
+html body.app.app.app .topbar .user-account [class*=avatar]{width:30px;height:30px;min-width:30px}
+html body.app.app.app .topbar [class*=date]{padding:7px 12px}

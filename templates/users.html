@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Users | MEDLAB{% endblock %}
+
+{% block heading %}User Management{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <h1>User Management</h1>
+    <p>Create staff accounts and assign their roles.</p>
+</div>
+
+<div class="recent-section">
+
+    <h2>Add User</h2>
+
+    <form method="POST" class="patient-form">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-grid">
+
+            <div>
+                <label for="full_name">Full Name *</label>
+                <input type="text" id="full_name" name="full_name" maxlength="120"
+                       value="{{ form.full_name or '' }}" required>
+            </div>
+
+            <div>
+                <label for="username">Username *</label>
+                <input type="text" id="username" name="username" maxlength="80"
+                       value="{{ form.username or '' }}" autocomplete="off" required>
+            </div>
+
+            <div>
+                <label for="role">Role *</label>
+                <select id="role" name="role" required>
+                    <option value="">Select Role</option>
+                    {% for role in roles %}
+                    <option value="{{ role }}" {% if form.role == role %}selected{% endif %}>{{ role|title }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label for="password">Password * (minimum 8 characters)</label>
+                <input type="password" id="password" name="password" minlength="8"
+                       autocomplete="new-password" required>
+            </div>
+
+            <div>
+                <label for="confirm_password">Confirm Password *</label>
+                <input type="password" id="confirm_password" name="confirm_password" minlength="8"
+                       autocomplete="new-password" required>
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="primary-btn">Add User</button>
+        </div>
+
+    </form>
+
+</div>
+
+<div class="recent-section">
+
+    <h2>Staff Accounts</h2>
+
+    <table>
+        <thead>
+            <tr><th>Full Name</th><th>Username</th><th>Role</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+            <tr>
+                <td>{{ user[0] }}</td>
+                <td>{{ user[1] }}</td>
+                <td>{{ user[2]|title }}</td>
+                <td>{{ 'Active' if user[3] else 'Inactive' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

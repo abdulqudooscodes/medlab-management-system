@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | MEDLAB{% endblock %}
+{% block heading %}Dashboard Overview{% endblock %}
+{% block body_class %}page-dashboard{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<style>
+body.app.page-dashboard,body.page-dashboard .content{background:linear-gradient(125deg,#eef3f6 40%,#d6eff4)!important}
+html[data-theme=dark] body.app.page-dashboard,html[data-theme=dark] body.page-dashboard .content{background:linear-gradient(125deg,#0a192f 40%,#0c3347)!important}
+body.page-dashboard .lab{--card:#fff;--txt:#152536;--mute:#73859a;--line:#e8eef3;gap:18px}
+html[data-theme=dark] body.page-dashboard .lab{--card:#10243f;--txt:#eef7ff;--mute:#93abc4;--line:#20395a}
+body.page-dashboard .lab .box{background:var(--card)!important;color:var(--txt)!important;border:0!important;border-radius:26px!important;box-shadow:0 18px 40px #1b3a5a14!important}
+body.page-dashboard .lab .top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:20px;align-items:start}
+body.page-dashboard .lab .side{display:grid;gap:16px;min-width:0}
+body.page-dashboard .lab .stage{position:sticky;top:12px;min-height:600px;overflow:hidden}
+body.page-dashboard .lab .stage img{position:absolute;top:50%;left:50%;width:138%;height:auto;max-width:none;transform:translate(-50%,-50%)}
+body.page-dashboard .lab .stage .day{mix-blend-mode:multiply}
+body.page-dashboard .lab .night,html[data-theme=dark] body.page-dashboard .lab .day{display:none}
+html[data-theme=dark] body.page-dashboard .lab .night{display:block;mix-blend-mode:screen}
+body.page-dashboard .lab .tag{position:absolute;padding:12px 18px;border-radius:18px;background:var(--card);color:var(--txt);text-decoration:none;text-align:center;box-shadow:0 12px 30px #1b3a5a26}
+body.page-dashboard .lab .tag b{display:block;font-size:24px;font-weight:600}
+body.page-dashboard .lab .t1{left:2%;top:8%}body.page-dashboard .lab .t2{right:2%;top:42%}body.page-dashboard .lab .t3{left:2%;bottom:10%}
+body.page-dashboard .lab header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;color:var(--txt)}
+body.page-dashboard .lab h1{margin:0;font-size:clamp(34px,4vw,56px);line-height:1;font-weight:300;letter-spacing:-1.5px;color:var(--txt)}
+body.page-dashboard .lab header p{margin:10px 0 0;color:var(--mute)}
+body.page-dashboard .lab dl{display:flex;gap:26px;margin:0;text-align:center}
+body.page-dashboard .lab dd{margin:0}body.page-dashboard .lab dl strong{font-size:30px;font-weight:400;margin:0;color:var(--txt)}body.page-dashboard .lab dt{font-size:12px;color:var(--mute)}
+body.page-dashboard .lab nav{display:flex;gap:10px}
+body.page-dashboard .lab nav a{padding:11px 20px;border-radius:99px;background:var(--card);color:var(--txt);text-decoration:none;font-size:13px;font-weight:600}
+body.page-dashboard .lab nav a:first-child{background:#0f766e;color:#fff}
+body.page-dashboard .lab .quad{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+@media(max-width:1000px){body.page-dashboard .lab .top{grid-template-columns:1fr}body.page-dashboard .lab .stage{position:relative;min-height:440px}}
+body.page-dashboard .lab .stage .fig{position:absolute;top:50%;left:50%;width:138%;transform:translate(-50%,-50%)}
+body.page-dashboard .lab .stage .fig img{position:static;width:100%;height:auto;transform:none}
+body.page-dashboard .lab .tag{transform:translateX(-50%);padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+body.page-dashboard .lab .stage{min-height:680px}
+body.page-dashboard .lab .stage .fig{width:148%}
+body.page-dashboard .lab .tag{margin-top:16px;border:2px solid var(--c);display:flex;align-items:center;gap:8px}
+body.page-dashboard .lab .tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+body.page-dashboard .lab .tag::after{content:"";position:absolute;bottom:100%;left:50%;width:2px;height:16px;background:var(--c)}
+body.page-dashboard .lab .stage .fig .day,body.page-dashboard .lab .stage .fig .night{mix-blend-mode:normal}
+body.page-dashboard .lab .stage .fig img.base{display:block;width:100%}
+body.page-dashboard .lab .obj{position:absolute;animation:bob 3.6s ease-in-out var(--d) infinite alternate}
+body.page-dashboard .lab .stage .fig .obj img{display:block;width:100%;animation:sway 4.8s ease-in-out var(--d) infinite alternate}
+body.page-dashboard .lab .obj .tag{position:absolute;left:50%;top:100%;bottom:auto;right:auto}
+@keyframes bob{from{transform:translateY(-9px)}to{transform:translateY(9px)}}
+@keyframes sway{from{transform:rotate(-8deg) scale(.98)}to{transform:rotate(8deg) scale(1.04)}}
+@media(prefers-reduced-motion:reduce){body.page-dashboard .lab .obj,body.page-dashboard .lab .stage .fig .obj img{animation:none}}
+</style>
+
+{% set counts = {} %}
+{% for s in status_overview %}{% set _ = counts.update({s[0]: s[1]}) %}{% endfor %}
+{% set total = statistics[1] or 0 %}
+{% set stages = [('Registered','#9aa8e8'), ('Collected','#7c7fd6'), ('Received at Laboratory','#4f8fd9'),
+                 ('Under Testing','#f0a75a'), ('Testing Completed','#38b6c4'), ('Report Ready','#1f9e8f'), ('Delivered','#6cc49a')] %}
+{% set colors = dict(stages) %}
+{% set can_register = current_user.role in ['admin', 'receptionist'] %}
+
+{% set x = dashboard_extras() %}
+<div class="lab">
+<div class="top">
+ <div class="stage"><div class="fig">
+<div class="day"><img class="base" src="{{ url_for('static', filename='images/base_light.png') }}" alt="">
+ <div class="obj" style="left:22.25%;top:11.67%;width:13.00%;--c:#d3354a;--d:0.0s"><img src="{{ url_for('static', filename='images/obj0_light.png') }}" alt=""><span class="tag">Blood test</span></div>
+ <div class="obj" style="left:62.50%;top:12.50%;width:13.50%;--c:#e0a524;--d:-0.9s"><img src="{{ url_for('static', filename='images/obj1_light.png') }}" alt=""><span class="tag">Urine test</span></div>
+ <div class="obj" style="left:17.25%;top:42.17%;width:16.75%;--c:#4f63d9;--d:-1.8s"><img src="{{ url_for('static', filename='images/obj2_light.png') }}" alt=""><span class="tag">DNA test</span></div>
+ <div class="obj" style="left:64.50%;top:47.33%;width:15.50%;--c:#b8323f;--d:-2.7s"><img src="{{ url_for('static', filename='images/obj3_light.png') }}" alt=""><span class="tag">CBC (blood cells)</span></div></div>
+<div class="night"><img class="base" src="{{ url_for('static', filename='images/base_dark.png') }}" alt="">
+ <div class="obj" style="left:21.25%;top:10.83%;width:14.38%;--c:#d3354a;--d:0.0s"><img src="{{ url_for('static', filename='images/obj0_dark.png') }}" alt=""><span class="tag">Blood test</span></div>
+ <div class="obj" style="left:62.50%;top:11.33%;width:13.12%;--c:#e0a524;--d:-0.9s"><img src="{{ url_for('static', filename='images/obj1_dark.png') }}" alt=""><span class="tag">Urine test</span></div>
+ <div class="obj" style="left:15.62%;top:41.33%;width:17.88%;--c:#4f63d9;--d:-1.8s"><img src="{{ url_for('static', filename='images/obj2_dark.png') }}" alt=""><span class="tag">DNA test</span></div>
+ <div class="obj" style="left:64.38%;top:44.67%;width:14.38%;--c:#b8323f;--d:-2.7s"><img src="{{ url_for('static', filename='images/obj3_dark.png') }}" alt=""><span class="tag">CBC (blood cells)</span></div></div>
+</div></div>
+ <div class="side">
+  <header><div><h1>Laboratory<br>Dashboard</h1><p>Welcome back, {{ current_user.full_name }}</p></div>
+   <dl>{% for l, v in [('Patients', statistics[0]), ('Samples', statistics[1]), ('Active tests', statistics[2])] %}<div class="kpi"><dd><strong>{{ v }}</strong></dd><dt>{{ l }}</dt></div>{% endfor %}</dl></header>
+  {% if can_register %}<nav><a href="{{ url_for('patients') }}">Register patient</a><a href="{{ url_for('sample_management') }}">New sample</a></nav>{% endif %}
+  <section class="box"><h2>Monthly work</h2><small>Samples collected and results verified each month</small><svg id="main" viewBox="0 0 700 260" data-m="{{ x.months|tojson|forceescape }}"></svg>
+   <p class="keys"><span style="--c:#3b6fe0">Samples</span><span style="--c:#c3c9d6">Verified results</span></p></section><section class="box recent"><h2>Recent samples</h2><div class="scroll"><table>
+ <thead><tr><th>Code</th><th>Patient</th><th>Specimen</th><th>Status</th><th>Collected</th></tr></thead><tbody>
+ {% for r in recent_samples %}<tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td>{{ r[3] }}</td><td>{{ r[4].strftime('%d %b %Y, %H:%M') if r[4] else '-' }}</td></tr>
+ {% else %}<tr><td colspan="5">No samples yet</td></tr>{% endfor %}</tbody></table></div></section>
+ </div>
+</div>
+<section class="box"><h2>Sample journey</h2><small>How many samples are at each step right now</small>
+ <ol class="flow">{% for name, color in stages %}<li style="border-color:{{ color }}"><b>{{ counts.get(name, 0) }}</b>{{ name }}</li>{% endfor %}</ol></section>
+<div class="quad"><section class="box notes"><h2>Notifications</h2>
+  {% for text, n, url, color in [('Pending test results', statistics[3], 'test_results', '#e0a030'), ('Reports ready', counts.get('Report Ready', 0), 'reports', '#22a58a'), ('Awaiting collection', counts.get('Registered', 0), 'sample_management', '#3b6fe0'), ('Rejected samples', counts.get('Rejected', 0), 'sample_management', '#e5534b')] if n %}
+  <a href="{{ url_for(url) }}" style="border-color:{{ color }}">{{ text }} <b>{{ n }}</b></a>
+  {% else %}<small>No new notifications</small>{% endfor %}
+ </section> {% for title, rows in [('Most frequent specimens', x.specimens), ('Most requested tests', test_statistics)] %}
+ <section class="box {{ 'pie' if loop.first else 'donut-card' }}"><h2>{{ title }}</h2><div class="dw"><svg class="donut2" viewBox="0 0 120 120"></svg><ul>
+  {% for r in rows if r[1] %}<li data-v="{{ r[1] }}">{{ r[0] }} <b>{{ r[1] }}</b></li>{% else %}<li>No data yet</li>{% endfor %}</ul></div></section>
+ {% endfor %}<section class="box"><h2 id="calTitle"></h2><small id="calDay"></small><div class="cal" id="cal"></div></section></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const now = new Date(), y = now.getFullYear(), m = now.getMonth();
+  document.getElementById("calTitle").textContent = now.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
+  document.getElementById("calDay").textContent = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  let h = ["Mo","Tu","We","Th","Fr","Sa","Su"].map(function (d) { return "<i>" + d + "</i>"; }).join("");
+  h += "<span></span>".repeat((new Date(y, m, 1).getDay() + 6) % 7);
+  for (let d = 1; d <= new Date(y, m + 1, 0).getDate(); d++) h += '<span class="' + (d === now.getDate() ? "today" : "") + '">' + d + "</span>";
+  document.getElementById("cal").innerHTML = h;
+})();
+(function () {
+  function smooth(p) { return p.reduce(function (d, q, i) { if (!i) return "M" + q; const a = p[i - 1], m = (a[0] + q[0]) / 2; return d + " C" + m + "," + a[1] + " " + m + "," + q[1] + " " + q; }, ""); }
+  function pts(v, x, w, y, h, max) { return v.map(function (n, i) { return [x + i * w / (v.length - 1), y + h - n / max * h]; }); }
+  function path(d, extra) { return '<path d="' + d + '" ' + extra + '/>'; }
+  const line = 'class="draw" pathLength="1" fill="none" stroke-width="2.5" stroke-linecap="round"';
+  document.querySelectorAll(".spark").forEach(function (s) {
+    const v = JSON.parse(s.dataset.v);
+    s.innerHTML = path(smooth(pts(v, 3, 114, 6, 48, Math.max(1, ...v))), line + ' stroke="currentColor"');
+  });
+  const c = document.getElementById("main"), m = JSON.parse(c.dataset.m);
+  const max = Math.ceil(Math.max(5, ...m.map(function (r) { return Math.max(r[1], r[3]); })) / 5) * 5;
+  const a = pts(m.map(function (r) { return r[1]; }), 40, 640, 14, 210, max), b = pts(m.map(function (r) { return r[3]; }), 40, 640, 14, 210, max);
+  let h = "";
+  for (let i = 0; i <= 5; i++) { const y = 224 - i * 42; h += '<line x1="40" x2="680" y1="' + y + '" y2="' + y + '"/><text x="8" y="' + (y + 4) + '">' + max / 5 * i + "</text>"; }
+  h += path(smooth(a) + " L680,224 L40,224Z", 'fill="#3b6fe01a"') + path(smooth(b), line + ' stroke="#c3c9d6"') + path(smooth(a), line + ' stroke="#3b6fe0"');
+  m.forEach(function (r, i) { h += '<text x="' + (a[i][0] - 10) + '" y="248">' + r[0] + '</text><circle cx="' + a[i][0] + '" cy="' + a[i][1] + '" r="5"><title>' + r[0] + ": " + r[1] + " samples, " + r[3] + " verified</title></circle>"; });
+  c.innerHTML = h;
+  const colors = ["#5b7cfa", "#c96bf2", "#6fc3f7", "#5fe3a1", "#8b5cf6"];
+  document.querySelectorAll(".dw").forEach(function (box) {
+    const items = Array.from(box.querySelectorAll("li[data-v]")), sum = items.reduce(function (t, li) { return t + +li.dataset.v; }, 0);
+    let off = 0, out = "";
+    items.forEach(function (li, i) {
+      const p = li.dataset.v / sum * 100;
+      li.style.setProperty("--c", colors[i]);
+      out += '<circle cx="60" cy="60" r="46" pathLength="100" stroke="' + colors[i] + '" stroke-dasharray="' + Math.max(p - 1.5, .5) + ' 100" stroke-dashoffset="' + -off + '"><title>' + li.textContent + "</title></circle>";
+      off += p;
+    });
+    box.querySelector("svg").innerHTML = out;
+  });
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".kpi strong").forEach(function (el) {
+      const end = Number(el.textContent); let start;
+      if (!end) return;
+      requestAnimationFrame(function step(now) {
+        start = start || now;
+        const p = Math.min((now - start) / 1200, 1);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      });
+    });
+  }
+})();
+</script>
+{% endblock %}

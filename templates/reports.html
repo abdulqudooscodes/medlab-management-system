@@ -1,0 +1,320 @@
+{% extends "base.html" %}
+
+{% block title %}Laboratory Reports | MEDLAB{% endblock %}
+
+{% block heading %}Laboratory Reports{% endblock %}
+
+{% block content %}
+
+<!-- PAGE INTRODUCTION -->
+
+<div class="welcome">
+
+    <h1>Laboratory Reports Dashboard</h1>
+
+    <p>
+        Monitor laboratory statistics, review verified results
+        and download approved laboratory reports.
+    </p>
+
+</div>
+
+
+<!-- REPORT STATISTICS -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <h3>Total Samples</h3>
+
+        <h2>{{ total_samples }}</h2>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <h3>Total Patients</h3>
+
+        <h2>{{ total_patients }}</h2>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <h3>Total Tests</h3>
+
+        <h2>{{ total_tests }}</h2>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <h3>Verified Results</h3>
+
+        <h2>{{ verified_results }}</h2>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <h3>Awaiting Results</h3>
+
+        <h2>{{ pending_results }}</h2>
+
+    </div>
+
+</div>
+
+
+<!-- REPORT CHARTS -->
+
+{% set waiting = pending_results or 0 %}
+{% set done = verified_results or 0 %}
+{% set open_tests = [(total_tests or 0) - done - waiting, 0]|max %}
+{% set all_tests = done + waiting + open_tests %}
+{% if all_tests %}
+{% set a = done / all_tests * 100 %}
+{% set b = a + waiting / all_tests * 100 %}
+<section class="insight">
+    <div class="ring" style="background:conic-gradient(#137f78 0 {{ a }}%, #e3a23c {{ a }}% {{ b }}%, #cfd9dd {{ b }}% 100%)">
+        <div><b>{{ "%.0f"|format(a) }}%</b><small>Verified</small></div>
+    </div>
+    <div>
+        <h3>Result progress</h3>
+        <div class="stack">
+            <i style="width:{{ a }}%;background:#137f78"></i>
+            <i style="width:{{ b - a }}%;background:#e3a23c"></i>
+        </div>
+        <div class="keys">
+            <span><i style="background:#137f78"></i>Verified: {{ done }}</span>
+            <span><i style="background:#e3a23c"></i>Waiting for result or verification: {{ waiting }}</span>
+            <span><i style="background:#cfd9dd"></i>Testing not completed: {{ open_tests }}</span>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% if verified_reports %}
+{% set by_test = verified_reports|groupby(3) %}
+{% set most = 1 %}
+{% set ns = namespace(most=1) %}
+{% for name, rows in by_test %}{% if rows|length > ns.most %}{% set ns.most = rows|length %}{% endif %}{% endfor %}
+<div class="card">
+    <h2>Verified Results by Test</h2>
+    {% for name, rows in by_test %}
+    <div class="hbar">
+        <span>{{ name }}</span>
+        <div><i style="width:{{ rows|length / ns.most * 100 }}%"></i></div>
+        <strong>{{ rows|length }}</strong>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+
+<!-- REPORT NAVIGATION -->
+
+<div class="card">
+
+    <h2>Laboratory Reports & Records</h2>
+
+    <div class="reports-list">
+
+
+        <!-- SAMPLE REPORTS -->
+
+        <div class="report-item">
+
+            <div>
+
+                <h3>Sample Reports</h3>
+
+                <p>
+                    Overview of registered laboratory samples
+                    and their current progress.
+                </p>
+
+            </div>
+
+            <a
+                href="{{ url_for('sample_tracking') }}"
+                class="primary-btn"
+            >
+                View Samples
+            </a>
+
+        </div>
+
+
+        <!-- TEST REPORTS -->
+
+        <div class="report-item">
+
+            <div>
+
+                <h3>Test Reports</h3>
+
+                <p>
+                    Review laboratory test assignments
+                    and processing information.
+                </p>
+
+            </div>
+
+            <a
+                href="{{ url_for('test_processing') }}"
+                class="primary-btn"
+            >
+                View Tests
+            </a>
+
+        </div>
+
+
+        <!-- VERIFICATION REPORTS -->
+
+        {% if current_user.role == 'admin' %}
+
+            <div class="report-item">
+
+                <div>
+
+                    <h3>Result Verification Reports</h3>
+
+                    <p>
+                        Review pending laboratory results
+                        and manage result verification.
+                    </p>
+
+                </div>
+
+                <a
+                    href="{{ url_for('result_verification') }}"
+                    class="primary-btn"
+                >
+                    View Verification
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- VERIFIED LABORATORY REPORTS -->
+
+<div class="card">
+
+    <h2>Verified Laboratory Reports</h2>
+
+    <p>
+        Download approved laboratory test reports
+        in PDF format.
+    </p>
+
+
+    {% if verified_reports %}
+
+        <div class="table-container">
+
+            <table aria-label="Verified laboratory reports">
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">Report ID</th>
+                        <th scope="col">Sample Code</th>
+                        <th scope="col">Patient Name</th>
+                        <th scope="col">Laboratory Test</th>
+                        <th scope="col">Result</th>
+                        <th scope="col">Unit</th>
+                        <th scope="col">Verified At</th>
+                        <th scope="col">Download</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for report in verified_reports %}
+
+                        <tr>
+
+                            <td>
+                                <strong>{{ report[0] }}</strong>
+                            </td>
+
+                            <td>
+                                {{ report[1] }}
+                            </td>
+
+                            <td>
+                                {{ report[2] }}
+                            </td>
+
+                            <td>
+                                {{ report[3] }}
+                            </td>
+
+                            <td>
+                                <strong>{{ report[4] }}</strong>
+                            </td>
+
+                            <td>
+                                {{ report[5] or '-' }}
+                            </td>
+
+                            <td>
+                                {{ report[6] }}
+                            </td>
+
+
+                            <!-- PDF DOWNLOAD -->
+
+                            <td>
+
+                                <a
+                                    href="{{ url_for('download_report', result_id=report[0]) }}"
+                                    class="primary-btn tracking-btn"
+                                >
+                                    Download PDF
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-message">
+
+            <p>
+                No verified laboratory reports are currently available.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

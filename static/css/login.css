@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+/* MEDLAB login page, matches the dashboard design */
+body{background:linear-gradient(120deg,#0d3442,#12706f 60%,#1f9d8d)}
+.brand h1{color:#fff}
+.brand p,.footer,.security-note{color:#d5f1ed}
+.login-card{border:0;border-radius:24px}
+.login-card .security-note{color:#73838e}
+.field input{border-radius:12px}
+.submit-btn{background:#137f78;border-radius:12px}
+.submit-btn:hover{background:#0f6761}
+
+body{position:relative;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;border-radius:50%;border:44px solid rgba(255,255,255,.06);z-index:0;pointer-events:none}
+body::before{width:380px;height:380px;left:-130px;top:-130px}
+body::after{width:300px;height:300px;right:-90px;bottom:-110px}
+.login-shell{position:relative;z-index:1}
+.logo-box{position:relative;display:block;width:72px;height:72px;margin:0 auto 14px;overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.logo-box img{position:absolute;width:168px;height:168px;max-width:none;left:-48px;top:-33px}
+
+/* ===== MEDLAB Ultra login ===== */
+html body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;min-height:100vh;background:radial-gradient(60% 60% at 85% 10%,rgba(15,181,166,.55),transparent 70%),radial-gradient(60% 70% at 10% 90%,rgba(47,91,234,.6),transparent 70%),#08122b;background-attachment:fixed}
+body button,body input{font-family:inherit}
+body .login-shell .brand h1{color:#fff;letter-spacing:.02em}
+body .login-shell .brand p,body .login-shell .footer{color:#b7c6ee}
+body .login-card{background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.5);border-radius:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);animation:in .6s cubic-bezier(.2,.7,.2,1)}
+body .login-card input{border-radius:12px;transition:border-color .2s,box-shadow .2s}
+body .login-card input:focus{border-color:#2f5bea;box-shadow:0 0 0 4px rgba(47,91,234,.16);outline:0}
+body .submit-btn{background:linear-gradient(135deg,#2f5bea,#0fb5a6);border:0;border-radius:12px;transition:transform .2s,box-shadow .2s}
+body .submit-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 16px 28px -12px #2f5bea}
+@keyframes in{from{opacity:0;transform:translateY(18px)}}
+@media(prefers-reduced-motion:reduce){body .login-card{animation:none}}
+
+/* Split-screen login */
+@media(min-width:850px){
+html body .login-shell{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:60px;width:min(1100px,92vw);max-width:none;margin:auto;min-height:100vh;padding:0}
+html body .login-shell .brand{grid-row:1;grid-column:1;text-align:left}
+html body .login-shell .brand h1{font-size:88px;line-height:1}
+html body .login-shell .brand p{font-size:22px}
+html body .login-shell .login-card{grid-row:1;grid-column:2;width:100%;box-sizing:border-box;padding:40px}
+html body .login-shell .footer{grid-column:1/-1;position:fixed;bottom:16px;left:0;right:0;text-align:center}}
+html body{background:radial-gradient(60% 70% at 0 100%,#ff6b5766,transparent 65%),linear-gradient(130deg,#100c2e,#3b25a8)}
+html body .submit-btn{background:#5b3df5;border-radius:99px}
+/* Plain clinical login */
+html body{background:#14202e;font-family:Inter,system-ui,sans-serif}
+html body .login-shell .brand h1{font-size:44px;font-weight:600}
+html body .login-shell .login-card{border-radius:8px;box-shadow:none;animation:none}
+html body .login-card input,html body .submit-btn{border-radius:6px}
+html body .submit-btn{background:#1f4e79;box-shadow:none;transform:none}
+/* Login with helix */
+html body{background:radial-gradient(60% 60% at 80% 20%,#0ea5e940,transparent),#070d1c}
+canvas.helix{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:.35}
+html body .login-shell{position:relative}
+html body .login-shell .login-card{border-radius:18px;box-shadow:0 0 80px -20px #0ea5e9}
+html body .submit-btn{background:linear-gradient(90deg,#2563eb,#0891b2)}
+html body .login-shell .logo-box{background:transparent;box-shadow:none;border:0}
+html body{background:radial-gradient(50% 50% at 75% 25%,#0a84ff33,transparent),radial-gradient(40% 40% at 20% 85%,#bf5af226,transparent),#000}
+html body .submit-btn{background:#0071e3;border-radius:99px}
+
+html body .login-shell .logo-box img{content:url(../images/medlab_logo_dark.png);filter:none}
+html body{background:radial-gradient(45% 55% at 80% 15%,#2fb7b366,transparent),radial-gradient(45% 55% at 10% 90%,#4f8fd955,transparent),#07131f}
+html body .login-shell .login-card{background:#ffffffd9;backdrop-filter:blur(26px);box-shadow:0 30px 70px -30px #000}
+html body .submit-btn{background:#14787c}
+/* Login page opening animation */
+@media (prefers-reduced-motion:no-preference){
+ .login-shell>.brand{animation:from-left .9s ease-out backwards}
+ .login-shell>.login-card{animation:from-right .9s .2s ease-out backwards}
+ .login-shell>.footer{animation:appear 1s .7s ease-out backwards}
+}
+@keyframes from-left{from{opacity:0;translate:-60px 0}}
+@keyframes from-right{from{opacity:0;translate:60px 0}}
+@keyframes appear{from{opacity:0}}
+
+/* Logo: show the whole mark, lined up with the name */
+body .login-shell>.brand .logo-box{display:block!important;width:96px!important;height:96px!important;margin:0 0 14px!important;padding:0!important;overflow:visible!important;background:none!important;border:0!important;box-shadow:none!important;clip-path:none!important}
+body .login-shell>.brand .logo-box img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain!important;margin:0!important;transform:none!important;position:static!important}
+
+@media(min-width:850px){html body .login-shell>.brand{align-self:start;padding-top:3vh}html body .login-shell>.brand h1{font-size:40px}html body .login-shell>.brand p{font-size:15px}body .login-shell>.brand .logo-box{width:64px!important;height:64px!important}}
+html[data-theme=dark] body{background:#0a1b33!important}
+html:not([data-theme=dark]) body{background:radial-gradient(50% 60% at 25% 70%,#cdeee9,transparent),#f2f7fa!important}
+html:not([data-theme=dark]) body .login-shell>.brand h1{color:#0f2a3a!important}
+html:not([data-theme=dark]) body .login-shell>.brand p,html:not([data-theme=dark]) body .login-shell>.footer{color:#3d5a6b!important}
+html:not([data-theme=dark]) body .login-shell>.brand .logo-box img{content:url(../images/medlab_logo.png)!important}
+html:not([data-theme=dark]) body .login-shell>.login-card{box-shadow:0 24px 60px -30px #0f2a3a66!important}
+html:not([data-theme=dark]) body .theme-switch{color:#0f2a3a!important;background:#fff!important;border-color:#b8ccd6!important}
+html body .login-shell>.brand{border:0!important}
+/* flat: no shadows, halos or background circles */
+html body .login-shell>.login-card,html:not([data-theme=dark]) body .login-shell>.login-card,html body .submit-btn,html body .submit-btn:hover:not(:disabled){box-shadow:none!important}
+body::before,body::after{display:none}
+html body,html:not([data-theme=dark]) body{background:#f4f8fb!important}
+html[data-theme=dark] body{background:#0a1b33!important}
+
+/* body and beating heart */
+.holo{position:fixed;z-index:2;bottom:4vh;left:calc((100% - min(1100px,92vw))/2);width:calc((min(1100px,92vw) - 60px)*.524);display:flex;justify-content:center;perspective:1400px;transition:left 1.1s ease,width 1.1s ease,bottom 1.1s ease;pointer-events:none}
+.holo .stage{position:relative;height:min(74vh,calc(100vh - 215px));min-height:340px;transform-style:preserve-3d;transition:height 1.1s ease,min-height 1.1s ease;pointer-events:auto;user-select:none;touch-action:pan-y}
+body:not(.splash) .holo .stage{cursor:grab}
+.holo .stage>img{width:100%;height:100%;display:block;pointer-events:none}
+html[data-theme=dark] .holo .stage>img{filter:drop-shadow(0 0 10px #38d5ff66)}
+.holo canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.holo .heart{position:absolute;z-index:1;margin:0;padding:0;min-height:0;border:0;border-radius:50%;background:none;cursor:pointer;animation:beat 1.2s infinite}
+.holo .heart img{width:100%;height:100%;display:block}
+.holo .heart::before{content:"";position:absolute;inset:-70%;border-radius:50%;background:radial-gradient(#ff2d3f88,#ff2d3f33 40%,transparent 70%);animation:glow 1.2s infinite;pointer-events:none}
+.holo .heart:focus-visible{outline:2px solid #ff4d5e;outline-offset:6px}
+.holo .ring{position:absolute;left:18%;bottom:-2%;width:64%;height:5%;border:3px solid #22b8d655;border-radius:50%}
+@keyframes beat{0%,40%,100%{transform:scale(1)}10%{transform:scale(1.2)}20%{transform:scale(1.02)}30%{transform:scale(1.13)}}
+@keyframes glow{0%,40%,100%{opacity:.35}10%{opacity:1}20%{opacity:.55}30%{opacity:.85}}
+.login-shell{transition:opacity .8s ease .4s,translate .8s ease .4s,visibility 0s}
+body.splash .login-shell{opacity:0;visibility:hidden;translate:70px 0;transition:none}
+html body.splash .login-shell>*{animation:none;pointer-events:none}
+body.splash .theme-switch{display:none}
+body.splash .holo{left:0;width:100%;bottom:2vh}
+body.splash .holo .stage{height:96vh}
+@media(min-width:850px){html body .login-shell{pointer-events:none}html body .login-shell>*{pointer-events:auto}}
+@media(max-width:849px){html body{flex-direction:column}
+ body:not(.splash) .holo{position:relative;left:0;bottom:0;width:100%;flex:none}
+ body:not(.splash) .holo .stage{height:46vh;min-height:280px}
+ body.splash .holo{bottom:0;top:0;align-items:center}
+ body.splash .holo .stage{height:auto;min-height:0;width:96vw}
+ body.splash .login-shell{position:absolute}}
+@media(prefers-reduced-motion:reduce){.holo,.holo .stage,.login-shell{transition:none}.holo .heart,.holo .heart::before{animation:none}}
+
+/* stronger heart glow */
+.holo .heart::before{inset:-110%;background:radial-gradient(#ff2d3fcc,#ff2d3f66 35%,transparent 70%)}
+.holo .heart::after{content:"";position:absolute;inset:-12%;border-radius:50%;border:2px solid #ff4d5e;box-shadow:0 0 16px 4px #ff2d3f,inset 0 0 14px #ff2d3f;animation:pulse 1.2s ease-out infinite;pointer-events:none}
+@keyframes pulse{0%{transform:scale(.8);opacity:1}100%{transform:scale(2.1);opacity:0}}
+/* sign-in screen: zoom with glow, two turning rings */
+body:not(.splash) .holo .stage,body:not(.splash) .holo .heart{cursor:default}
+body:not(.splash) .holo .stage{animation:zoom 4s ease-in-out 1.1s infinite}
+@keyframes zoom{0%,100%{scale:1;filter:drop-shadow(0 0 0 transparent)}50%{scale:1.06;filter:drop-shadow(0 0 22px #38bdf8)}}
+.holo .orbit{position:absolute;top:50%;left:50%;width:min(64vh,94%);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:3px solid transparent;opacity:0;transition:opacity .8s;pointer-events:none}
+body:not(.splash) .holo .orbit{opacity:1;transition-delay:.9s}
+.holo .orbit.blue{border-top-color:#22b8ff;border-bottom-color:#22b8ff;filter:drop-shadow(0 0 8px #22b8ff);animation:ring 7s linear infinite}
+.holo .orbit.red{width:min(54vh,80%);border-left-color:#ff3b52;border-right-color:#ff3b52;filter:drop-shadow(0 0 8px #ff3b52);animation:ring 5s linear infinite reverse}
+@keyframes ring{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){body:not(.splash) .holo .stage,.holo .orbit,.holo .heart::after{animation:none}.holo .heart::after{opacity:0}}
+
+/* softer heart glow, only before the sign-in form opens */
+.holo .heart::before{inset:-65%;background:radial-gradient(#ff2d3f66,#ff2d3f26 40%,transparent 70%)}
+.holo .heart::after{inset:-6%;border-width:1px;box-shadow:0 0 8px 1px #ff2d3f88}
+@keyframes pulse{0%{transform:scale(.85);opacity:.55}100%{transform:scale(1.6);opacity:0}}
+body:not(.splash) .holo .heart::before,body:not(.splash) .holo .heart::after{display:none}
+
+/* floor ring sits behind the feet */
+.holo .stage{transform-style:flat}
+.holo .stage>img{position:relative;z-index:1}
+.holo .heart,.holo canvas{z-index:2}
+.holo .ring{z-index:0;left:19%;width:62%;top:93.5%;bottom:auto;height:8%}
+body.splash .holo{bottom:4vh}
+body.splash .holo .stage{height:92vh}
+@media(max-width:849px){body.splash .holo{bottom:0}body.splash .holo .stage{height:auto}}

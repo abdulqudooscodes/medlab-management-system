@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+
+{% block title %}Test Results | MEDLAB{% endblock %}
+
+{% block heading %}Test Results Entry{% endblock %}
+
+{% block content %}
+
+<!-- PAGE INTRODUCTION -->
+
+<div class="welcome">
+
+    <h1>Laboratory Test Results</h1>
+
+    <p>
+        Enter laboratory test results for completed sample assignments.
+        Ensure that all result details are accurate before submission.
+    </p>
+
+</div>
+
+
+<!-- COMPLETED TESTS -->
+
+<div class="card">
+
+    <h2>Completed Tests Awaiting Results</h2>
+
+    {% if completed_tests %}
+
+        <div class="table-container">
+
+            <table aria-label="Completed tests awaiting results">
+
+                <thead>
+
+                    <tr>
+                        <th scope="col">Assignment ID</th>
+                        <th scope="col">Sample Code</th>
+                        <th scope="col">Patient Name</th>
+                        <th scope="col">Laboratory Test</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for test in completed_tests %}
+
+                        <tr>
+
+                            <td>{{ test[0] }}</td>
+
+                            <td>
+                                <strong>{{ test[1] }}</strong>
+                            </td>
+
+                            <td>{{ test[2] }}</td>
+
+                            <td>{{ test[3] }}</td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- RESULT ENTRY FORMS -->
+
+        <div class="result-entry-section">
+
+            <h2>Enter Test Results</h2>
+
+            {% for test in completed_tests %}
+
+                <div class="card result-entry-card">
+
+                    <h3>{{ test[3] }}</h3>
+
+                    <p>
+                        <strong>Sample Code:</strong>
+                        {{ test[1] }}
+                    </p>
+
+                    <p>
+                        <strong>Patient Name:</strong>
+                        {{ test[2] }}
+                    </p>
+
+                    <p>
+                        <strong>Assignment ID:</strong>
+                        {{ test[0] }}
+                    </p>
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('test_results') }}"
+                        class="result-form"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token() }}"
+                        >
+
+                        <input
+                            type="hidden"
+                            name="sample_test_id"
+                            value="{{ test[0] }}"
+                        >
+
+
+                        <!-- RESULT VALUE -->
+
+                        <div class="form-group">
+
+                            <label for="result_value_{{ test[0] }}">
+                                Result Value
+                            </label>
+
+                            <input
+                                type="text"
+                                id="result_value_{{ test[0] }}"
+                                name="result_value"
+                                maxlength="500"
+                                placeholder="Enter laboratory test result"
+                                autocomplete="off"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- UNIT -->
+
+                        <div class="form-group">
+
+                            <label for="unit_{{ test[0] }}">
+                                Unit
+                            </label>
+
+                            <input
+                                type="text"
+                                id="unit_{{ test[0] }}"
+                                name="unit"
+                                maxlength="50"
+                                placeholder="e.g. g/dL, mg/dL, mmol/L"
+                            >
+
+                        </div>
+
+
+                        <!-- REFERENCE RANGE -->
+
+                        <div class="form-group">
+
+                            <label for="reference_range_{{ test[0] }}">
+                                Reference Range
+                            </label>
+
+                            <input
+                                type="text"
+                                id="reference_range_{{ test[0] }}"
+                                name="reference_range"
+                                maxlength="100"
+                                placeholder="Enter reference range"
+                            >
+
+                        </div>
+
+
+                        <!-- REMARKS -->
+
+                        <div class="form-group">
+
+                            <label for="remarks_{{ test[0] }}">
+                                Remarks
+                            </label>
+
+                            <textarea
+                                id="remarks_{{ test[0] }}"
+                                name="remarks"
+                                rows="3"
+                                maxlength="2000"
+                                placeholder="Enter additional observations or remarks"
+                            ></textarea>
+
+                        </div>
+
+
+                        <!-- SUBMIT RESULT -->
+
+                        <div class="form-actions">
+
+                            <button
+                                type="submit"
+                                class="primary-btn"
+                            >
+                                Save Test Result
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-message">
+
+            <p>
+                No completed tests are currently waiting for results.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

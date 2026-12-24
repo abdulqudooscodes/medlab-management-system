@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Test | MEDLAB{% endblock %}
+
+{% block heading %}Edit Laboratory Test{% endblock %}
+
+{% block content %}
+
+<!-- PAGE INTRODUCTION -->
+
+<div class="welcome">
+
+    <h1>Update Laboratory Test</h1>
+
+    <p>
+        Modify laboratory test information, pricing and description.
+    </p>
+
+</div>
+
+
+<!-- EDIT TEST FORM -->
+
+<div class="recent-section">
+
+    <h2>Test Information</h2>
+
+    <form
+        method="POST"
+        action="{{ url_for('edit_test', test_id=test[0]) }}"
+    >
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
+        >
+
+
+        <div class="form-grid">
+
+            <!-- TEST CODE -->
+
+            <div class="form-group">
+
+                <label for="test_code">
+                    Test Code
+                </label>
+
+                <input
+                    type="text"
+                    id="test_code"
+                    name="test_code"
+                    value="{{ test[1] }}"
+                    maxlength="20"
+                    autocomplete="off"
+                    required
+                >
+
+            </div>
+
+
+            <!-- TEST NAME -->
+
+            <div class="form-group">
+
+                <label for="test_name">
+                    Test Name
+                </label>
+
+                <input
+                    type="text"
+                    id="test_name"
+                    name="test_name"
+                    value="{{ test[2] }}"
+                    maxlength="120"
+                    required
+                >
+
+            </div>
+
+
+            <!-- PRICE -->
+
+            <div class="form-group">
+
+                <label for="price">
+                    Price (PKR)
+                </label>
+
+                <input
+                    type="number"
+                    id="price"
+                    name="price"
+                    value="{{ test[4] }}"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label for="description">
+                    Description
+                </label>
+
+                <input
+                    type="text"
+                    id="description"
+                    name="description"
+                    value="{{ test[3] or '' }}"
+                    placeholder="Enter test description"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- FORM ACTIONS -->
+
+        <div class="form-actions">
+
+            <button
+                type="submit"
+                class="primary-btn"
+            >
+                Update Test
+            </button>
+
+            <a
+                href="{{ url_for('test_management') }}"
+                class="cancel-btn"
+            >
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

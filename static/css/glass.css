@@ -1,0 +1,22 @@
+/* Liquid glass: layered on top of dark mode */
+html[data-glass],html[data-glass] body{background:#141036!important}
+html[data-glass] body,html[data-glass] body.app.app.app{background:radial-gradient(circle at 12% 18%,#7c3aed99,transparent 42%),radial-gradient(circle at 88% 12%,#06b6d499,transparent 40%),radial-gradient(circle at 75% 88%,#ec489977,transparent 45%),radial-gradient(circle at 15% 90%,#2563eb88,transparent 42%),#141036!important;background-attachment:fixed!important;color:#f6f4ff!important}
+html[data-glass] body.app.app.app :is(.content,.main-content,.layout){background:transparent!important}
+html[data-glass] body.app.app.app :is(.sidebar,.topbar,.content .box,.content section,.content .card,.content [class*="card"],.content [class*="panel"],.content form:not(td form),.content .table-wrapper,.content .table-container),html[data-glass] body .login-card{background:linear-gradient(135deg,#ffffff26,#ffffff0d)!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid #ffffff3d!important;box-shadow:inset 0 1px 0 #ffffff66,0 20px 50px #05001f55!important;color:#f6f4ff!important}
+html[data-glass] body.app.app.app .content :is(h1,h2,h3,h4,p,label,dt,dd,td,li,strong,b,legend,summary),html[data-glass] body .login-card :is(h2,p,label),html[data-glass] body .brand :is(h1,p){color:#f6f4ff!important}
+html[data-glass] body.app.app.app .content small,html[data-glass] body.app.app.app .content th{color:#cfc8ff!important}
+html[data-glass] body.app.app.app :is(table,thead,tbody,tr,th,td){background:transparent!important;border-color:#ffffff26!important}
+html[data-glass] body.app.app.app tbody tr:hover{background:#ffffff14!important}
+html[data-glass] body.app.app.app :is(input:not([type=checkbox]):not([type=radio]),select,textarea),html[data-glass] body .login-card input{background:#ffffff1f!important;color:#fff!important;border:1px solid #ffffff40!important}
+html[data-glass] ::placeholder{color:#d5d0f5!important}
+html[data-glass] option{background:#1d1748;color:#fff}
+html[data-glass] body.app.app.app .content :is(button[type=submit],.btn-primary),html[data-glass] body.app.app.app .lab nav a:first-child,html[data-glass] body .submit-btn{background:linear-gradient(110deg,#8b5cf6,#06b6d4)!important;color:#fff!important;border:0!important}
+html[data-glass] body.app.app.app .lab .tag{background:#ffffff24!important;color:#fff!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html[data-glass] body.app.app.app .lab .flow li{background:#ffffff14!important}
+html[data-glass] body.app.app.app .lab #main path[stroke="#3b6fe0"]{stroke:#67e8f9}
+html[data-glass] body.app.app.app .sidebar nav a.active{background:linear-gradient(110deg,#8b5cf6,#06b6d4)!important}
+html body.app.app.app .sidebar:not(:hover) .theme-switch{display:block!important;font-size:0!important;width:46px;height:46px;margin:0 auto;padding:0}
+html body.app.app.app .sidebar:not(:hover) .theme-switch::before{content:"\25D0";font-size:20px}
+html[data-glass] body.app.app.app .content :is(.card,.recent-section,.stat-card,.box,.result-entry-section,.result-entry-card,.page-header){background:linear-gradient(135deg,#ffffff26,#ffffff0d)!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid #ffffff3d!important;box-shadow:inset 0 1px 0 #ffffff66,0 20px 50px #05001f55!important}
+html[data-glass] body.app.app.app .content :is(.card,.recent-section,.box) form{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-glass] body.app.app.app .content :is(.delete-btn,button.delete-btn[type=submit]){background:#e11d48!important;color:#fff!important}

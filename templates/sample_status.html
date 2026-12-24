@@ -1,0 +1,302 @@
+{% extends "base.html" %}
+
+{% block title %}Sample Status | MEDLAB{% endblock %}
+
+{% block heading %}Sample Status Tracking{% endblock %}
+
+{% block content %}
+
+<!-- PAGE INTRODUCTION -->
+
+<div class="welcome">
+
+    <h1>Sample Status Tracking</h1>
+
+    <p>
+        Monitor sample progress, manage status updates
+        and review the complete tracking history.
+    </p>
+
+</div>
+
+
+<!-- SAMPLE INFORMATION -->
+
+<div class="recent-section">
+
+    <h2>Sample Information</h2>
+
+    <div class="form-grid">
+
+        <div>
+            <label>Sample ID</label>
+            <p>{{ sample[0] }}</p>
+        </div>
+
+        <div>
+            <label>Sample Code</label>
+            <p><strong>{{ sample[1] }}</strong></p>
+        </div>
+
+        <div>
+            <label>Patient Name</label>
+            <p>{{ sample[2] }}</p>
+        </div>
+
+        <div>
+            <label>Specimen Type</label>
+            <p>{{ sample[3] }}</p>
+        </div>
+
+        <div>
+            <label>Current Status</label>
+            <p>
+                <span class="status-badge">
+                    {{ sample[4] }}
+                </span>
+            </p>
+        </div>
+
+        <div>
+            <label>Collection Date</label>
+            <p>
+                {{ sample[5].strftime('%d %b %Y, %I:%M %p') }}
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- UPDATE SAMPLE STATUS -->
+
+<div class="recent-section">
+
+    <h2>Update Sample Status</h2>
+
+    <form method="POST" class="patient-form">
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
+        >
+
+        <div class="form-grid">
+
+            <div>
+
+                <label for="new_status">New Sample Status *</label>
+
+                {% if allowed_statuses %}
+
+                    <select
+                        name="new_status"
+                        id="new_status"
+                        required
+                    >
+
+                        <option value="">Select New Status</option>
+
+                        {% for status in allowed_statuses %}
+
+                            <option value="{{ status }}">
+                                {{ status }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                {% else %}
+
+                    <p class="workflow-message">
+                        This sample has reached a final status.
+                        No further status updates are available.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        {% if allowed_statuses %}
+
+            <div class="notes-field">
+
+                <label for="status_remarks">Status Remarks</label>
+
+                <textarea
+                    name="remarks"
+                    id="status_remarks"
+                    rows="3"
+                    placeholder="Enter remarks about this status update..."
+                ></textarea>
+
+                <small id="remarks_hint">
+                    Add any additional information about this status update.
+                </small>
+
+            </div>
+
+
+            <button type="submit" class="primary-btn">
+                Update Sample Status
+            </button>
+
+        {% endif %}
+
+    </form>
+
+</div>
+
+
+<!-- SAMPLE TRACKING TIMELINE -->
+
+<div class="recent-section">
+
+    <h2>Sample Tracking Timeline</h2>
+
+    <p style="margin-bottom: 25px; color: #64748b;">
+        Follow the complete journey of this laboratory sample.
+    </p>
+
+    <div class="status-timeline">
+
+        {% for record in history|reverse %}
+
+            <div class="timeline-item {% if loop.first %}current-timeline-item{% endif %}">
+
+                <div class="timeline-marker"></div>
+
+                <div class="timeline-content">
+
+                    <div class="timeline-header">
+
+                        <h3>{{ record[1] }}</h3>
+
+                        <span class="timeline-date">
+                            {{ record[2].strftime('%d %b %Y, %I:%M %p') }}
+                        </span>
+
+                    </div>
+
+                    <p class="timeline-previous">
+
+                        Previous Status:
+
+                        <strong>
+                            {{ record[0] if record[0] else "Initial Registration" }}
+                        </strong>
+
+                    </p>
+
+                    <p class="timeline-remarks">
+                        {{ record[3] if record[3] else "No additional remarks." }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <p>No tracking timeline available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+
+<!-- COMPLETE STATUS HISTORY -->
+
+<div class="recent-section">
+
+    <h2>Complete Status History</h2>
+
+    <div class="table-container">
+
+        <table aria-label="Complete sample status history">
+
+            <thead>
+
+                <tr>
+                    <th scope="col">Previous Status</th>
+                    <th scope="col">New Status</th>
+                    <th scope="col">Date & Time</th>
+                    <th scope="col">Remarks</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for record in history %}
+
+                    <tr>
+
+                        <td>
+                            {{ record[0] if record[0] else "Initial Registration" }}
+                        </td>
+
+                        <td>
+                            <span class="status-badge">
+                                {{ record[1] }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ record[2].strftime('%d %b %Y, %I:%M %p') }}
+                        </td>
+
+                        <td>
+                            {{ record[3] if record[3] else "-" }}
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+                        <td colspan="4">
+                            No status history available.
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- NAVIGATION -->
+
+<div class="form-actions">
+
+    <a
+        href="{{ url_for('sample_management') }}"
+        class="primary-btn"
+    >
+        Back to Samples
+    </a>
+
+    <a
+        href="{{ url_for('sample_tracking') }}"
+        class="cancel-btn"
+    >
+        Back to Sample Tracking
+    </a>
+
+</div>
+
+{% endblock %}

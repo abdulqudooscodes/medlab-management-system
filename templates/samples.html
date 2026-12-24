@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+
+{% block title %}Sample Management | MEDLAB{% endblock %}
+
+{% block heading %}Sample Management{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+
+<div class="welcome">
+
+    <h1>Sample Registration</h1>
+
+    <p>Register patient specimens and assign laboratory tests.</p>
+
+</div>
+
+
+<!-- SAMPLE REGISTRATION -->
+
+<div class="recent-section">
+
+    <h2>Register New Sample</h2>
+
+    <form method="POST" class="patient-form">
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
+        >
+
+        <!-- PATIENT AND SPECIMEN -->
+
+        <div class="form-grid">
+
+            <div>
+
+                <label for="patient_id">Select Patient *</label>
+
+                <select
+                    id="patient_id"
+                    name="patient_id"
+                    required
+                >
+
+                    <option value="">Choose Patient</option>
+
+                    {% for patient in patients %}
+
+                    <option value="{{ patient[0] }}">
+                        {{ patient[1] }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div>
+
+                <label for="specimen_type">Specimen Type *</label>
+
+                <select
+                    id="specimen_type"
+                    name="specimen_type"
+                    required
+                >
+
+                    <option value="">Select Specimen</option>
+                    <option value="Blood">Blood</option>
+                    <option value="Urine">Urine</option>
+                    <option value="Serum">Serum</option>
+                    <option value="Plasma">Plasma</option>
+                    <option value="Stool">Stool</option>
+                    <option value="Other">Other</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- LABORATORY TEST SELECTION -->
+
+        <div class="test-selection">
+
+            <h3>Select Laboratory Tests *</h3>
+
+            <p>Select one or more tests for this sample.</p>
+
+            {% for test in tests %}
+
+            <label class="test-option">
+
+                <input
+                    type="checkbox"
+                    name="test_ids"
+                    value="{{ test[0] }}"
+                >
+
+                <span>
+                    {{ test[2] }} ({{ test[1] }})
+                    — PKR {{ "%.2f"|format(test[3]) }}
+                </span>
+
+            </label>
+
+            {% else %}
+
+            <p>No active laboratory tests available.</p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- ADDITIONAL NOTES -->
+
+        <div class="notes-field">
+
+            <label for="notes">Additional Notes</label>
+
+            <textarea
+                id="notes"
+                name="notes"
+                rows="3"
+                placeholder="Enter sample notes..."
+            ></textarea>
+
+        </div>
+
+
+        <!-- FORM SUBMISSION -->
+
+        <button type="submit" class="primary-btn">
+            Register Sample
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- REGISTERED SAMPLES -->
+
+<div class="recent-section">
+
+    <h2>Registered Samples</h2>
+
+    <div class="table-container">
+
+        <table aria-label="Registered laboratory samples">
+
+            <thead>
+
+                <tr>
+
+                    <th scope="col">Sample ID</th>
+                    <th scope="col">Sample Code</th>
+                    <th scope="col">Patient</th>
+                    <th scope="col">Specimen</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Collection Date</th>
+                    <th scope="col">Actions</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for sample in samples %}
+
+                <tr>
+
+                    <td>{{ sample[0] }}</td>
+
+                    <td>{{ sample[1] }}</td>
+
+                    <td>{{ sample[2] }}</td>
+
+                    <td>{{ sample[3] }}</td>
+
+                    <td>{{ sample[4] }}</td>
+
+                    <td>{{ sample[5] }}</td>
+
+                    <td>
+
+                        <a
+                            href="{{ url_for('sample_status', sample_id=sample[0]) }}"
+                            class="primary-btn"
+                        >
+                            Track Sample
+                        </a>
+
+                    </td>
+
+                </tr>
+
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="7">
+                        No samples registered yet.
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

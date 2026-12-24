@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+
+{% block title %}Test Assignments | MEDLAB{% endblock %}
+
+{% block heading %}Laboratory Test Assignments{% endblock %}
+
+{% block content %}
+
+<!-- PAGE INTRODUCTION -->
+
+<div class="welcome">
+
+    <h1>Laboratory Test Assignments</h1>
+
+    <p>
+        Assign laboratory tests to registered patient samples.
+        Manage assignments and monitor testing progress.
+    </p>
+
+</div>
+
+
+<!-- ASSIGN NEW TESTS -->
+
+<div class="card">
+
+    <h2>Assign New Tests</h2>
+
+    <form
+        method="POST"
+        action="{{ url_for('test_assignments') }}"
+    >
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
+        >
+
+
+        <!-- SAMPLE SELECTION -->
+
+        <div class="form-group">
+
+            <label for="sample_id">
+                Select Patient Sample
+            </label>
+
+            <select
+                name="sample_id"
+                id="sample_id"
+                required
+            >
+
+                <option value="">
+                    -- Select Sample --
+                </option>
+
+                {% for sample in samples %}
+
+                    <option value="{{ sample[0] }}">
+
+                        {{ sample[1] }}
+                        - {{ sample[2] }}
+                        - {{ sample[3] }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- AVAILABLE TESTS -->
+
+        <h3>Available Laboratory Tests</h3>
+
+        <p>
+            Select one or more laboratory tests to assign to the sample.
+        </p>
+
+
+        <div class="test-selection">
+
+            {% for test in tests %}
+
+                <label class="test-option">
+
+                    <input
+                        type="checkbox"
+                        name="test_ids"
+                        value="{{ test[0] }}"
+                    >
+
+                    <span>
+
+                        <strong>{{ test[2] }}</strong>
+
+                        <br>
+
+                        <small>
+                            Code: {{ test[1] }}
+                            | Price: Rs. {{ test[3] }}
+                        </small>
+
+                    </span>
+
+                </label>
+
+            {% else %}
+
+                <p class="empty-message">
+                    No active laboratory tests available.
+                </p>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- FORM ACTION -->
+
+        <div class="form-actions">
+
+            <button
+                type="submit"
+                class="primary-btn"
+            >
+                Assign Selected Tests
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<!-- EXISTING TEST ASSIGNMENTS -->
+
+<div class="card">
+
+    <h2>Existing Test Assignments</h2>
+
+    <div class="table-container">
+
+        <table aria-label="Existing laboratory test assignments">
+
+            <thead>
+
+                <tr>
+
+                    <th scope="col">Assignment ID</th>
+                    <th scope="col">Sample Code</th>
+                    <th scope="col">Patient Name</th>
+                    <th scope="col">Laboratory Test</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Started At</th>
+                    <th scope="col">Completed At</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for assignment in assignments %}
+
+                    <tr>
+
+                        <td>
+                            {{ assignment[0] }}
+                        </td>
+
+                        <td>
+                            <strong>{{ assignment[1] }}</strong>
+                        </td>
+
+                        <td>
+                            {{ assignment[2] }}
+                        </td>
+
+                        <td>
+                            {{ assignment[3] }}
+                        </td>
+
+                        <td>
+
+                            <span class="test-status">
+                                {{ assignment[4] }}
+                            </span>
+
+                        </td>
+
+                        <td>
+                            {{ assignment[5] or 'Not Started' }}
+                        </td>
+
+                        <td>
+                            {{ assignment[6] or 'Not Completed' }}
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="7" class="empty-message">
+                            No test assignments found.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

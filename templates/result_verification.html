@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block title %}Result Verification | MEDLAB{% endblock %}
+
+{% block heading %}Result Verification{% endblock %}
+
+{% block content %}
+
+<!-- PAGE INTRODUCTION -->
+
+<div class="welcome">
+
+    <h1>Laboratory Result Verification</h1>
+
+    <p>
+        Review completed laboratory test results and verify
+        their accuracy before report generation.
+    </p>
+
+</div>
+
+
+<!-- VERIFICATION SUMMARY -->
+
+<div class="card">
+
+    <h2>Pending Result Verification</h2>
+
+    <p>
+        Results must be reviewed and verified by an authorized
+        laboratory administrator before becoming available
+        for official report generation.
+    </p>
+
+    <div class="tracking-results-count">
+
+        Awaiting verification:
+        <strong>{{ pending_results|length }}</strong>
+
+    </div>
+
+</div>
+
+
+<!-- PENDING RESULTS -->
+
+<div class="card">
+
+    <h2>Results Awaiting Verification</h2>
+
+    {% if pending_results %}
+
+        <div class="table-container">
+
+            <table aria-label="Laboratory results awaiting verification">
+
+                <thead>
+
+                    <tr>
+
+                        <th scope="col">Result ID</th>
+                        <th scope="col">Sample Code</th>
+                        <th scope="col">Patient Name</th>
+                        <th scope="col">Laboratory Test</th>
+                        <th scope="col">Result Value</th>
+                        <th scope="col">Unit</th>
+                        <th scope="col">Reference Range</th>
+                        <th scope="col">Remarks</th>
+                        <th scope="col">Entered At</th>
+                        <th scope="col">Verification</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for result in pending_results %}
+
+                        <tr>
+
+                            <td>
+                                <strong>{{ result[0] }}</strong>
+                            </td>
+
+                            <td>{{ result[1] }}</td>
+
+                            <td>{{ result[2] }}</td>
+
+                            <td>{{ result[3] }}</td>
+
+                            <td>
+                                <strong>{{ result[4] }}</strong>
+                            </td>
+
+                            <td>{{ result[5] or '-' }}</td>
+
+                            <td>{{ result[6] or '-' }}</td>
+
+                            <td>{{ result[7] or '-' }}</td>
+
+                            <td>
+                                {{ result[8].strftime('%d %b %Y, %I:%M %p') if result[8] else '-' }}
+                            </td>
+
+
+                            <!-- VERIFICATION FORM -->
+
+                            <td>
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('result_verification') }}"
+                                    class="status-update-form"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="csrf_token"
+                                        value="{{ csrf_token() }}"
+                                    >
+
+                                    <input
+                                        type="hidden"
+                                        name="result_id"
+                                        value="{{ result[0] }}"
+                                    >
+
+
+                                    <select
+                                        name="verifier_id"
+                                        required
+                                        aria-label="Select verifier for result {{ result[0] }}"
+                                    >
+
+                                        <option value="">
+                                            Select Verifier
+                                        </option>
+
+                                        {% for verifier in verifiers %}
+
+                                            <option value="{{ verifier[0] }}">
+
+                                                {{ verifier[1] }}
+                                                ({{ verifier[2] }})
+
+                                            </option>
+
+                                        {% endfor %}
+
+                                    </select>
+
+
+                                    <button
+                                        type="submit"
+                                        class="primary-btn"
+                                        {% if not verifiers %}disabled{% endif %}
+                                    >
+                                        Verify Result
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-message">
+
+            <p>
+                No laboratory results are currently awaiting verification.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

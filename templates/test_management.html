@@ -1,0 +1,281 @@
+{% extends "base.html" %}
+
+{% block title %}Test Management | MEDLAB{% endblock %}
+
+{% block heading %}Laboratory Test Management{% endblock %}
+
+{% block content %}
+
+<!-- PAGE INTRODUCTION -->
+
+<div class="welcome">
+
+    <h1>Laboratory Tests</h1>
+
+    <p>
+        Add, update and manage medical laboratory tests,
+        including their pricing and availability.
+    </p>
+
+</div>
+
+
+<!-- ADD NEW TEST -->
+
+<div class="recent-section">
+
+    <h2>Add New Laboratory Test</h2>
+
+    <form
+        method="POST"
+        action="{{ url_for('test_management') }}"
+    >
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
+        >
+
+
+        <div class="form-grid">
+
+            <!-- TEST CODE -->
+
+            <div class="form-group">
+
+                <label for="test_code">
+                    Test Code *
+                </label>
+
+                <input
+                    type="text"
+                    id="test_code"
+                    name="test_code"
+                    placeholder="Example: CBC"
+                    maxlength="20"
+                    autocomplete="off"
+                    required
+                >
+
+            </div>
+
+
+            <!-- TEST NAME -->
+
+            <div class="form-group">
+
+                <label for="test_name">
+                    Test Name *
+                </label>
+
+                <input
+                    type="text"
+                    id="test_name"
+                    name="test_name"
+                    placeholder="Enter laboratory test name"
+                    maxlength="120"
+                    required
+                >
+
+            </div>
+
+
+            <!-- PRICE -->
+
+            <div class="form-group">
+
+                <label for="price">
+                    Price (PKR)
+                </label>
+
+                <input
+                    type="number"
+                    id="price"
+                    name="price"
+                    min="0"
+                    step="0.01"
+                    value="0"
+                    required
+                >
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label for="description">
+                    Description
+                </label>
+
+                <input
+                    type="text"
+                    id="description"
+                    name="description"
+                    placeholder="Enter test description"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- SUBMIT -->
+
+        <div class="form-actions">
+
+            <button
+                type="submit"
+                class="primary-btn"
+            >
+                Add Laboratory Test
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<!-- AVAILABLE TESTS -->
+
+<div class="recent-section">
+
+    <h2>Available Laboratory Tests</h2>
+
+    <div class="table-container">
+
+        <table aria-label="Laboratory test management">
+
+            <thead>
+
+                <tr>
+
+                    <th scope="col">Test ID</th>
+                    <th scope="col">Test Code</th>
+                    <th scope="col">Test Name</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Price (PKR)</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Actions</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for test in tests %}
+
+                    <tr>
+
+                        <td>
+                            {{ test[0] }}
+                        </td>
+
+                        <td>
+                            <strong>{{ test[1] }}</strong>
+                        </td>
+
+                        <td>
+                            {{ test[2] }}
+                        </td>
+
+                        <td>
+                            {{ test[3] or '-' }}
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(test[4]) }}
+                        </td>
+
+
+                        <!-- TEST STATUS -->
+
+                        <td>
+
+                            {% if test[5] %}
+
+                                <span class="status-active">
+                                    Active
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-inactive">
+                                    Inactive
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ACTIONS -->
+
+                        <td>
+
+                            <a
+                                href="{{ url_for('edit_test', test_id=test[0]) }}"
+                                class="edit-btn"
+                            >
+                                Edit
+                            </a>
+
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('toggle_test', test_id=test[0]) }}"
+                                style="display: inline;"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="{{ csrf_token() }}"
+                                >
+
+                                <button
+                                    type="submit"
+                                    class="delete-btn"
+                                >
+
+                                    {% if test[5] %}
+                                        Deactivate
+                                    {% else %}
+                                        Activate
+                                    {% endif %}
+
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="7" class="empty-message">
+                            No laboratory tests found.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

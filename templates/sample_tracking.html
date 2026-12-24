@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block title %}Sample Tracking | MEDLAB{% endblock %}
+
+{% block heading %}Sample Tracking{% endblock %}
+
+{% block content %}
+
+<!-- PAGE INTRODUCTION -->
+
+<div class="welcome">
+
+    <h1>Sample Tracking Dashboard</h1>
+
+    <p>
+        Monitor sample progress and laboratory testing activities.
+    </p>
+
+</div>
+
+
+<!-- LABORATORY SAMPLES -->
+
+<div class="card">
+
+    <h2>All Laboratory Samples</h2>
+
+
+    <!-- SEARCH AND FILTER TOOLBAR -->
+
+    <div class="tracking-toolbar">
+
+        <div class="tracking-search">
+
+            <label for="sampleSearch">Search Samples</label>
+
+            <input
+                type="search"
+                id="sampleSearch"
+                placeholder="Search by sample code, patient name or specimen..."
+                autocomplete="off"
+            >
+
+        </div>
+
+
+        <div class="tracking-filter">
+
+            <label for="statusFilter">Filter by Status</label>
+
+            <select id="statusFilter">
+
+                <option value="">All Statuses</option>
+                <option value="Registered">Registered</option>
+                <option value="Collected">Collected</option>
+                <option value="Received at Laboratory">Received at Laboratory</option>
+                <option value="Under Testing">Under Testing</option>
+                <option value="Testing Completed">Testing Completed</option>
+                <option value="Report Ready">Report Ready</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Cancelled">Cancelled</option>
+
+            </select>
+
+        </div>
+
+
+        <div class="tracking-clear">
+
+            <button
+                type="button"
+                id="clearTrackingFilters"
+            >
+                Clear Filters
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- RESULTS COUNTER -->
+
+    <div
+        class="tracking-results-count"
+        aria-live="polite"
+    >
+
+        Showing
+        <strong id="visibleSampleCount">0</strong>
+        of
+        <strong id="totalSampleCount">{{ samples|length }}</strong>
+        samples
+
+    </div>
+
+
+    <!-- SAMPLES TABLE -->
+
+    <div class="table-container">
+
+        <table aria-label="Laboratory sample tracking">
+
+            <thead>
+
+                <tr>
+
+                    <th scope="col">Sample Code</th>
+                    <th scope="col">Patient Name</th>
+                    <th scope="col">Specimen Type</th>
+                    <th scope="col">Current Status</th>
+                    <th scope="col">Collection Date</th>
+                    <th scope="col">Total Tests</th>
+                    <th scope="col">Completed Tests</th>
+                    <th scope="col">Testing Progress</th>
+                    <th scope="col">Tracking</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody id="sampleTableBody">
+
+                {% for sample in samples %}
+
+                    {% set progress = ((sample[7] / sample[6]) * 100)|round(0)|int if sample[6] > 0 else 0 %}
+
+                    <tr
+                        class="sample-row"
+                        data-search="{{ (sample[1] ~ ' ' ~ sample[2] ~ ' ' ~ sample[3])|lower }}"
+                        data-status="{{ sample[4]|lower }}"
+                    >
+
+                        <td>
+                            <strong>{{ sample[1] }}</strong>
+                        </td>
+
+                        <td>{{ sample[2] }}</td>
+
+                        <td>{{ sample[3] }}</td>
+
+                        <td>
+
+                            <span class="test-status">
+                                {{ sample[4] }}
+                            </span>
+
+                        </td>
+
+                        <td>
+                            {{ sample[5].strftime('%d %b %Y') if sample[5] else '-' }}
+                        </td>
+
+                        <td>{{ sample[6] }}</td>
+
+                        <td>{{ sample[7] }}</td>
+
+
+                        <!-- TESTING PROGRESS -->
+
+                        <td>
+
+                            <div class="progress-info">
+
+                                <strong>{{ progress }}%</strong>
+
+                            </div>
+
+                            <div class="sample-progress-bar">
+
+                                <div
+                                    class="sample-progress-fill"
+                                    data-progress="{{ progress }}"
+                                ></div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- TRACKING ACTION -->
+
+                        <td>
+
+                            <a
+                                href="{{ url_for('sample_status', sample_id=sample[0]) }}"
+                                class="primary-btn tracking-btn"
+                            >
+                                View History
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="9" class="empty-message">
+                            No laboratory samples found.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+
+                <!-- NO SEARCH RESULTS -->
+
+                <tr
+                    id="noMatchingSamples"
+                    style="display: none;"
+                >
+
+                    <td colspan="9" class="empty-message">
+                        No matching samples found.
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

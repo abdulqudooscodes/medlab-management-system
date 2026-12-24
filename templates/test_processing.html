@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block title %}Test Processing | MEDLAB{% endblock %}
+
+{% block heading %}Test Processing{% endblock %}
+
+{% block content %}
+
+<!-- PAGE INTRODUCTION -->
+
+<div class="welcome">
+
+    <h1>Laboratory Test Processing</h1>
+
+    <p>
+        Monitor and update the processing status of assigned laboratory tests.
+    </p>
+
+</div>
+
+
+<!-- ASSIGNED LABORATORY TESTS -->
+
+<div class="card">
+
+    <h2>Assigned Laboratory Tests</h2>
+
+    <div class="table-container">
+
+        <table aria-label="Assigned laboratory tests">
+
+            <thead>
+
+                <tr>
+
+                    <th scope="col">Assignment ID</th>
+                    <th scope="col">Sample Code</th>
+                    <th scope="col">Patient Name</th>
+                    <th scope="col">Laboratory Test</th>
+                    <th scope="col">Current Status</th>
+                    <th scope="col">Started At</th>
+                    <th scope="col">Completed At</th>
+                    <th scope="col">Update Status</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for assignment in assignments %}
+
+                    <tr>
+
+                        <td>
+                            {{ assignment[0] }}
+                        </td>
+
+                        <td>
+                            <strong>{{ assignment[1] }}</strong>
+                        </td>
+
+                        <td>
+                            {{ assignment[2] }}
+                        </td>
+
+                        <td>
+                            {{ assignment[3] }}
+                        </td>
+
+                        <td>
+
+                            <span class="test-status">
+                                {{ assignment[4] }}
+                            </span>
+
+                        </td>
+
+                        <td>
+                            {{ assignment[5] or 'Not Started' }}
+                        </td>
+
+                        <td>
+                            {{ assignment[6] or 'Not Completed' }}
+                        </td>
+
+
+                        <!-- STATUS UPDATE FORM -->
+
+                        <td>
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('test_processing') }}"
+                                class="status-update-form"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="{{ csrf_token() }}"
+                                >
+
+                                <input
+                                    type="hidden"
+                                    name="sample_test_id"
+                                    value="{{ assignment[0] }}"
+                                >
+
+
+                                <select
+                                    name="test_status"
+                                    required
+                                    aria-label="Select status for assignment {{ assignment[0] }}"
+                                >
+
+                                    {% for status in allowed_statuses %}
+
+                                        <option
+                                            value="{{ status }}"
+                                            {% if status == assignment[4] %}
+                                                selected
+                                            {% endif %}
+                                        >
+
+                                            {{ status }}
+
+                                        </option>
+
+                                    {% endfor %}
+
+                                </select>
+
+
+                                <button
+                                    type="submit"
+                                    class="primary-btn"
+                                >
+                                    Update
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="8" class="empty-message">
+                            No assigned laboratory tests found.
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

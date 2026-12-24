@@ -1,0 +1,54 @@
+<!-- Post-login transition: self-contained, all styles scoped to #mli -->
+<div id="mli" role="dialog" aria-modal="true" aria-label="Opening your workspace">
+<style>
+#mli{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:#1d3254;color:#e6f6ff;font-family:Inter,"Segoe UI",Arial,sans-serif;text-align:center;transition:opacity .6s,visibility .6s}
+#mli.done{opacity:0;visibility:hidden}
+#mli video{width:min(1280px,100%);aspect-ratio:16/9;max-height:72vh;object-fit:contain;filter:none;opacity:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
+#mli-track{width:min(520px,90%);height:4px;border-radius:4px;background:#ffffff26;overflow:hidden}
+#mli-fill{display:block;width:0;height:100%;background:#00f2fe}
+#mli #mli-skip{position:absolute;top:18px;right:18px;width:auto;margin:0;padding:7px 16px;border:1px solid #00f2fe55;border-radius:99px;background:transparent;color:#9fdbea;font:600 12px inherit;cursor:pointer}
+#mli #mli-skip:hover,#mli #mli-skip:focus-visible{background:#00f2fe1a;outline:2px solid #00f2fe}
+#mli-pct{font-size:34px;font-weight:300;font-variant-numeric:tabular-nums}
+#mli-status{font-size:14px;color:#b8d3e6;min-height:20px}
+</style>
+<button type="button" id="mli-skip">Skip</button>
+<video id="mli-video" src="{{ url_for('static', filename='videos/intro.mp4') }}?v=3" muted autoplay playsinline preload="auto" aria-hidden="true"></video>
+<div id="mli-track"><i id="mli-fill"></i></div>
+<div id="mli-pct" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">0%</div>
+<div id="mli-status" aria-live="polite">Verifying Lab Credentials...</div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var el=$('mli'),fill=$('mli-fill'),video=$('mli-video'),pct=$('mli-pct'),status=$('mli-status');
+  var start=null,done=false,oldOverflow=document.documentElement.style.overflow;
+  document.documentElement.style.overflow='hidden';
+  $('mli-skip').focus();
+  /* stretch the clip so it lasts the full 5 seconds */
+  function pace(){video.playbackRate=video.duration/5}
+  if(video.readyState>=1)pace(); else video.addEventListener('loadedmetadata',pace);
+  video.muted=true;
+  var playing=video.play(); if(playing)playing.catch(function(){});
+  function finish(){
+    if(done)return; done=true;
+    el.classList.add('done');
+    document.documentElement.style.overflow=oldOverflow;
+    setTimeout(function(){el.remove()},650);
+  }
+  function frame(now){
+    if(done)return;
+    if(start===null)start=now;
+    var t=Math.min(now-start,5000),p=t/5000;
+    fill.style.width=(p*100)+'%';
+    var n=Math.round(p*100);
+    pct.textContent=n+'%'; pct.setAttribute('aria-valuenow',n);
+    var msg=t<2000?'Verifying Lab Credentials...':t<4000?'Syncing Sample & Patient Records...':'Launching Diagnostic Workspace...';
+    if(status.textContent!==msg)status.textContent=msg;
+    if(p<1)requestAnimationFrame(frame); else setTimeout(finish,150);
+  }
+  $('mli-skip').addEventListener('click',finish);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')finish()});
+  requestAnimationFrame(frame);
+})();
+</script>
+<noscript><style>#mli{display:none}</style></noscript>
+</div>
