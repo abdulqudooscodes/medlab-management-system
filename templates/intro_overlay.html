@@ -20,34 +20,39 @@
 (function(){
   var $=function(i){return document.getElementById(i)};
   var el=$('mli'),fill=$('mli-fill'),video=$('mli-video'),pct=$('mli-pct'),status=$('mli-status');
-  var start=null,done=false,oldOverflow=document.documentElement.style.overflow;
+  var done=false,oldOverflow=document.documentElement.style.overflow;
+  var last=0,movedAt=Date.now(),startedAt=Date.now(),timer;
   document.documentElement.style.overflow='hidden';
   $('mli-skip').focus();
-  /* stretch the clip so it lasts the full 5 seconds */
-  function pace(){video.playbackRate=video.duration/5}
-  if(video.readyState>=1)pace(); else video.addEventListener('loadedmetadata',pace);
-  video.muted=true;
-  var playing=video.play(); if(playing)playing.catch(function(){});
   function finish(){
     if(done)return; done=true;
+    clearInterval(timer);
     el.classList.add('done');
     document.documentElement.style.overflow=oldOverflow;
     setTimeout(function(){el.remove()},650);
   }
-  function frame(now){
-    if(done)return;
-    if(start===null)start=now;
-    var t=Math.min(now-start,5000),p=t/5000;
-    fill.style.width=(p*100)+'%';
+  function show(p){
     var n=Math.round(p*100);
+    fill.style.width=n+'%';
     pct.textContent=n+'%'; pct.setAttribute('aria-valuenow',n);
-    var msg=t<2000?'Verifying Lab Credentials...':t<4000?'Syncing Sample & Patient Records...':'Launching Diagnostic Workspace...';
+    var msg=p<0.4?'Verifying Lab Credentials...':p<0.8?'Syncing Sample & Patient Records...':'Launching Diagnostic Workspace...';
     if(status.textContent!==msg)status.textContent=msg;
-    if(p<1)requestAnimationFrame(frame); else setTimeout(finish,150);
   }
+  /* The bar follows the video, so the dashboard opens only after the video ends */
+  timer=setInterval(function(){
+    var now=Date.now(),t=video.currentTime;
+    if(t>last){last=t;movedAt=now}
+    if(video.duration)show(Math.min(t/video.duration,1));
+    /* safety: never trap the user if the video cannot play */
+    if(now-movedAt>12000||now-startedAt>30000)finish();
+  },100);
+  video.addEventListener('ended',function(){show(1);setTimeout(finish,250)});
+  video.addEventListener('error',finish);
+  video.muted=true;
+  var playing=video.play();
+  if(playing)playing.catch(function(){setTimeout(finish,1500)});
   $('mli-skip').addEventListener('click',finish);
   document.addEventListener('keydown',function(e){if(e.key==='Escape')finish()});
-  requestAnimationFrame(frame);
 })();
 </script>
 <noscript><style>#mli{display:none}</style></noscript>
