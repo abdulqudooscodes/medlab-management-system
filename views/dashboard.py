@@ -2,6 +2,7 @@ from flask import render_template
 from db import get_db_connection
 from core import app
 from chart_data import dashboard_data
+from organ_scan import organ_scan
 
 
 # =========================================
@@ -37,6 +38,7 @@ def dashboard_extras():
 
 
 app.add_template_global(dashboard_extras)
+app.add_template_global(organ_scan)
 
 
 @app.route("/")

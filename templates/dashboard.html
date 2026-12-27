@@ -91,18 +91,7 @@ body.page-dashboard .lab .cal{gap:1px;margin-top:8px}body.page-dashboard .lab .c
 <div class="lab">
 <div class="top">
  <div class="left">
- <div class="stage" data-card="picture"><div class="fig">
-<div class="day"><img class="base" src="{{ url_for('static', filename='images/base_light.webp') }}" alt="">
- <div class="obj" style="left:22.25%;top:11.67%;width:13.00%;--c:#d3354a;--d:0.0s"><img src="{{ url_for('static', filename='images/obj0_light.png') }}" alt=""><span class="tag">Blood test</span></div>
- <div class="obj" style="left:62.50%;top:12.50%;width:13.50%;--c:#e0a524;--d:-0.9s"><img src="{{ url_for('static', filename='images/obj1_light.png') }}" alt=""><span class="tag">Urine test</span></div>
- <div class="obj" style="left:17.25%;top:42.17%;width:16.75%;--c:#4f63d9;--d:-1.8s"><img src="{{ url_for('static', filename='images/obj2_light.png') }}" alt=""><span class="tag">DNA test</span></div>
- <div class="obj" style="left:64.50%;top:47.33%;width:15.50%;--c:#b8323f;--d:-2.7s"><img src="{{ url_for('static', filename='images/obj3_light.png') }}" alt=""><span class="tag">CBC (blood cells)</span></div></div>
-<div class="night"><img class="base" src="{{ url_for('static', filename='images/base_dark.webp') }}" alt="">
- <div class="obj" style="left:21.25%;top:10.83%;width:15.42%;--c:#d3354a;--d:0.0s"><img src="{{ url_for('static', filename='images/obj0_dark.png') }}" alt=""><span class="tag">Blood test</span></div>
- <div class="obj" style="left:62.50%;top:11.33%;width:13.12%;--c:#e0a524;--d:-0.9s"><img src="{{ url_for('static', filename='images/obj1_dark.png') }}" alt=""><span class="tag">Urine test</span></div>
- <div class="obj" style="left:15.62%;top:41.33%;width:20.85%;--c:#4f63d9;--d:-1.8s"><img src="{{ url_for('static', filename='images/obj2_dark.png') }}" alt=""><span class="tag">DNA test</span></div>
- <div class="obj" style="left:64.38%;top:44.67%;width:16.80%;--c:#b8323f;--d:-2.7s"><img src="{{ url_for('static', filename='images/obj3_dark.png') }}" alt=""><span class="tag">CBC (blood cells)</span></div></div>
-</div></div>
+ <div class="stage" data-card="picture">{% include "body_scan.html" %}</div>
  <div class="neo"><section data-card="recent" class="box recent" style="grid-column:1/-1!important"><h2>Recent samples</h2><div class="scroll"><table>
  <thead><tr><th>Code</th><th>Patient</th><th>Specimen</th><th>Status</th><th>Collected</th></tr></thead><tbody>
  {% for r in recent_samples %}<tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td>{{ r[3] }}</td><td>{{ r[4].strftime('%d %b %Y, %H:%M') if r[4] else '-' }}</td></tr>
