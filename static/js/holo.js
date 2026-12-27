@@ -42,3 +42,30 @@
     }
     requestAnimationFrame(frame);
 })();
+
+/* Heart flies smoothly from the chest to its new place */
+(function () {
+    var heart = document.querySelector(".holo .heart");
+    if (!heart) return;
+    heart.addEventListener("click", function () {
+        if (!document.body.classList.contains("splash")) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var a = heart.getBoundingClientRect();
+        /* a copy of the body stays where it was and fades away, so it does not jump */
+        var body = document.querySelector(".holo .stage > img");
+        var r = body.getBoundingClientRect(), copy = body.cloneNode();
+        copy.alt = "";
+        copy.style.cssText = "position:fixed;z-index:1;pointer-events:none;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px";
+        document.body.appendChild(copy);
+        copy.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1500, easing: "ease-in-out", fill: "forwards" }).onfinish = function () { copy.remove(); };
+        requestAnimationFrame(function () {
+            var b = heart.getBoundingClientRect();
+            var x = a.left + a.width / 2 - b.left - b.width / 2;
+            var y = a.top + a.height / 2 - b.top - b.height / 2;
+            heart.animate(
+                [{ translate: x + "px " + y + "px", scale: a.width / b.width }, { translate: "0px 0px", scale: 1 }],
+                { duration: 2400, easing: "cubic-bezier(.45,0,.25,1)" }
+            );
+        });
+    }, true);
+})();

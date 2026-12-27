@@ -178,3 +178,9 @@ body:not(.splash) .holo .heart img{content:url(../images/login_heart_big.webp);o
  body:not(.splash) .holo .heart{left:-45%!important;top:5%!important;width:190%!important;height:90%!important}
 }
 @media(prefers-reduced-motion:reduce){body:not(.splash) .holo .heart{animation:none!important}}
+
+/* No rotation, and a slow smooth flight out of the body */
+html body .holo,html body .holo .stage,html body:not(.splash) .holo .heart{transition:none!important}
+body:not(.splash) .holo .stage>img,body:not(.splash) .holo canvas,body:not(.splash) .holo .ring{transition:none!important}
+html body:not(.app):not(.splash) .holo{overflow:visible!important}
+html body:not(.splash) .holo .heart{animation:heart-thump 1.2s ease-in-out 2.4s infinite!important}
