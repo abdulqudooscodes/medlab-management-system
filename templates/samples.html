@@ -17,6 +17,10 @@
 </div>
 
 
+{% if request.args.get('receipt', '')|int and current_user.role in ['admin', 'receptionist'] %}
+<p><a class="primary-btn" href="{{ url_for('sample_receipt', sample_id=request.args.get('receipt')|int) }}">Download receipt for the new sample</a></p>
+{% endif %}
+
 <!-- SAMPLE REGISTRATION -->
 
 <div class="recent-section">
@@ -199,6 +203,9 @@
                         >
                             Track Sample
                         </a>
+                        {% if current_user.role in ['admin', 'receptionist'] %}
+                        <a href="{{ url_for('sample_receipt', sample_id=sample[0]) }}" class="cancel-btn">Receipt</a>
+                        {% endif %}
 
                     </td>
 

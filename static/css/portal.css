@@ -1,0 +1,58 @@
+/* Signed-in patient pages */
+:root{--ink:#12292f;--muted:#5b7077;--line:#dce8e6;--surface:#fff;--soft:#e8f5f2;--brand:#0f766e}
+html[data-theme=dark]{--ink:#eef6f5;--muted:#a9bfc4;--line:#ffffff24;--surface:#ffffff10;--soft:#2dd4bf22}
+body.app{background:#f3f7f6;color:var(--ink);min-height:100vh}
+.app p{color:var(--muted)}
+.app main{max-width:980px;margin:0 auto;padding:28px 16px;min-width:0}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:26px}
+.avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:transparent;border:2px solid var(--brand);color:var(--brand);font-size:22px;font-weight:700}
+html[data-theme=dark] .avatar{border-color:#5eead4;color:#5eead4}
+.id{min-width:0;margin-right:auto}.who{font-size:18px;font-weight:700;overflow-wrap:anywhere}.pid{font-size:13px;color:var(--muted)}
+.head nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.head a{padding:10px 18px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--ink)!important;text-decoration:none;font-weight:600;font-size:14px}
+.head a[aria-current]{background:#0f766e;border-color:#0f766e;color:#fff!important}
+.app .head button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:99px}
+.app h1{font-size:30px;letter-spacing:-.02em;margin:10px 0 4px}
+.app h2{font-size:17px;margin:0 0 14px}
+.app .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}
+.app button,.app .btn{min-height:44px;border-radius:12px;font-family:inherit;font-size:14px;font-weight:700;line-height:22px;padding:11px 20px}
+.app button:hover,.app .btn:hover{filter:brightness(1.1)}
+.app :focus-visible{outline:3px solid #14b8a6;outline-offset:2px}
+.app input,.app select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:20px 0}
+.stats .card{margin:0}.stats b{display:block;font-size:28px;margin-bottom:2px}.stats span{color:var(--muted);font-size:13px}
+.app .result{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:18px;align-items:center}
+.icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--brand)}
+.value{font-size:26px;font-weight:700;margin:2px 0 6px;overflow-wrap:anywhere}
+.tag{display:inline-block;padding:4px 11px;margin:0 6px 4px 0;border-radius:99px;background:var(--soft);font-size:12px;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start;margin-top:20px}
+.tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.app .tests label{display:grid;grid-template-columns:1fr auto;gap:10px 8px;margin:0;padding:15px;border:2px solid var(--line);border-radius:14px;cursor:pointer;font-size:14px}
+.app .tests label:has(:checked){border-color:#0f9488;background:var(--soft)}
+.app .tests input{width:19px;height:19px;accent-color:#0f766e;grid-area:1/2}
+.tests span{grid-area:1/1}.tests b{grid-area:2/1;font-size:18px;color:var(--brand)}
+html[data-theme=dark] .tests b,html[data-theme=dark] .icon{color:#5eead4}
+.total{font-size:34px;font-weight:700;margin:0 0 14px}
+.app .side button{width:100%}
+.hours{width:100%;border-collapse:collapse;font-size:13px}
+.hours td{padding:8px 0;border-bottom:1px solid var(--line)}.hours td+td{text-align:right}
+@media (max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.stats .icon{display:grid!important}
+.app main{padding:14px 12px}
+.head nav{width:100%}
+.app .result{grid-template-columns:minmax(0,1fr)}.icon{display:none}}
+
+/* Round outline icons and finishing touches */
+.app .icon{width:52px;height:52px;border-radius:50%;background:#0f766e12;border:2px solid var(--brand)}
+html[data-theme=dark] .app .icon{border-color:#5eead4;background:#5eead418}
+.head a,.app .head button{display:inline-flex;align-items:center;justify-content:center;height:42px;min-height:42px;padding:0 20px;line-height:1}
+.head nav form{margin:0}
+.stats .card{display:flex;align-items:center;gap:18px}
+.stats b{font-size:24px}
+.app .card{box-shadow:0 6px 20px #0f3d3a0d}
+.app .result{transition:border-color .15s}.app .result:hover{border-color:#0f948880}
+.app .btn{border-radius:99px}.app .side button{border-radius:99px}
+.app .tests input{appearance:none;width:22px;height:22px;padding:0;margin:0;border:2px solid var(--brand);border-radius:50%}
+.app .tests input:checked{background:var(--brand);box-shadow:inset 0 0 0 4px #fff}
+.side{position:sticky;top:16px}
+@media (max-width:980px){.side{position:static}}

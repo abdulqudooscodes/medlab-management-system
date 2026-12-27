@@ -5,7 +5,7 @@
     button.type = "button";
     button.className = "theme-switch";
     const modes = ["light", "dark", "glass"];
-    const labels = { light: "☀ Light mode", dark: "☾ Dark mode", glass: "◈ Glass mode" };
+    const labels = { light: "☀ White mode", dark: "☾ Dark mode", glass: "◈ Glassmorphism mode" };
     function mode() { return root.dataset.glass ? "glass" : root.dataset.theme === "dark" ? "dark" : "light"; }
     function paint() {
         button.textContent = labels[mode()];
@@ -14,13 +14,58 @@
     button.addEventListener("click", function () {
         const next = modes[(modes.indexOf(mode()) + 1) % modes.length];
         root.dataset.theme = next === "light" ? "light" : "dark";
-        if (next === "glass") root.dataset.glass = "1"; else delete root.dataset.glass;
+        if (next === "glass") root.dataset.glass = savedColor(); else delete root.dataset.glass;
         try { localStorage.setItem("medlab-theme", next); } catch (e) {}
         paint();
     });
     paint();
     const account = document.querySelector(".user-account");
     (document.querySelector(".sidebar") || document.body).appendChild(button);
+
+    // Glassmorphism colours
+    function savedColor() {
+        try { return localStorage.getItem("medlab-glass") || "teal"; } catch (e) { return "teal"; }
+    }
+    const picker = document.createElement("div");
+    picker.className = "glass-colors";
+    const names = { teal: "Teal", blue: "Blue", grey: "Smoke grey" };
+    function mark() {
+        Array.from(picker.children).forEach(function (dot) {
+            dot.setAttribute("aria-pressed", String(dot.dataset.color === savedColor()));
+        });
+    }
+    Object.keys(names).forEach(function (color) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.dataset.color = color;
+        dot.title = names[color] + " glass";
+        dot.setAttribute("aria-label", dot.title);
+        dot.addEventListener("click", function () {
+            try { localStorage.setItem("medlab-glass", color); } catch (e) {}
+            root.dataset.glass = color;
+            mark();
+        });
+        picker.appendChild(dot);
+    });
+    mark();
+    button.after(picker);
+    // Where the mode button floats (login, patient portal), keep the colours beside it.
+    function place() {
+        const floating = getComputedStyle(button).position !== "static" && getComputedStyle(button).position !== "relative";
+        picker.classList.toggle("floating", floating);
+        picker.style.visibility = button.getBoundingClientRect().width ? "" : "hidden";
+        if (!floating) return;
+        const box = button.getBoundingClientRect();
+        const below = box.top < window.innerHeight / 2;
+        picker.style.top = (below ? box.bottom : box.top - 36) + "px";
+        picker.style.right = (document.documentElement.clientWidth - box.right) + "px";
+    }
+    button.addEventListener("click", function () { setTimeout(place, 0); });
+    window.addEventListener("resize", place);
+    window.addEventListener("load", place);
+    setTimeout(place, 0);
+    new ResizeObserver(place).observe(button);
+    document.addEventListener("transitionend", place);
 
     document.querySelectorAll(".content table").forEach(function (table) {
         const body = table.tBodies[0];
@@ -110,12 +155,13 @@
         const trigger = document.createElement("button");
         trigger.type = "button";
         trigger.className = "theme-switch top-search";
-        trigger.textContent = "\uD83D\uDD0D  Search pages";
+        trigger.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;opacity:.65"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search pages</span>';
         trigger.addEventListener("click", open);
         const account = document.querySelector(".user-account");
         if (account) account.before(trigger);
     }
-    document.querySelectorAll(".content table").forEach(function (table) {
+    // Export is for staff pages only, not the patient portal.
+    if (document.querySelector(".sidebar")) document.querySelectorAll(".content table").forEach(function (table) {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "theme-switch export";
@@ -136,7 +182,7 @@
             a.click();
             URL.revokeObjectURL(a.href);
         });
-        (table.parentElement).before(button);
+        (table.closest(".table-container") || table).before(button);
     });
 })();
 

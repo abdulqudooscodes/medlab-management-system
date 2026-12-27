@@ -653,3 +653,6 @@ html[data-theme=dark]{--track:#24335c}
 /* Search bar in the top bar */
 .topbar button.top-search{width:min(340px,32vw);margin:0 auto 0 32px;padding:11px 16px;text-align:left;border-radius:10px}
 @media(max-width:700px){.topbar button.top-search{width:auto;margin:0 8px 0 auto}}
+
+/* Delete stays red in dark mode, so it is not mistaken for a normal action */
+html[data-theme=dark] body.app.app.app .content form[action*="delete"] button { background: #b4232c !important; color: #fff !important; }

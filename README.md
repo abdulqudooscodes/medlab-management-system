@@ -11,6 +11,8 @@ A web application that manages a medical laboratory's workflow, from patient reg
 - Result entry and verification
 - PDF report download
 - User management with role-based access
+- Result correction with a saved history
+- Patient portal where patients view and download their own reports
 
 ## Workflow
 
@@ -23,7 +25,7 @@ Patient → Sample → Test Assignment → Processing → Result → Verificatio
 | Admin | Full management, including users and tests |
 | Receptionist | Front desk work such as patient registration |
 | Technician | Laboratory work |
-| Viewer | Read-only access for demonstrations |
+| Viewer | Read-only access |
 
 ## Tech Stack
 
@@ -34,6 +36,10 @@ Patient → Sample → Test Assignment → Processing → Result → Verificatio
 | Frontend | HTML, CSS, JavaScript |
 | Reports | ReportLab |
 | Server | Gunicorn (for deployment) |
+
+## Code Layout
+
+`app.py` starts the app, `core.py` creates it, and `views/` holds one file for each part of the lab. Upload all of them when deploying.
 
 ## Run Locally
 
@@ -51,7 +57,7 @@ Patient → Sample → Test Assignment → Processing → Result → Verificatio
    pip install -r requirements.txt
    ```
 
-4. Create a PostgreSQL database, then run `database/schema.sql`. For sample data in a new, empty database, also run `database/demo_data.sql`.
+4. Create an empty PostgreSQL database (UTF8 encoding). The app creates its tables on start.
 5. Create a `.env` file in the project folder:
 
    ```env
@@ -72,9 +78,18 @@ Patient → Sample → Test Assignment → Processing → Result → Verificatio
 ## Security Notes
 
 - Never commit the `.env` file.
-- Change or disable the demo admin account before putting the app online.
-- Use only fictional data in public demonstrations.
+- Use a strong admin password before putting the app online.
+- Protect patient data and keep regular backups.
+
+## Online Deployment
+
+- Set `PUBLIC_URL=https://your-domain` (used in password reset messages).
+- Create the first admin: `flask --app app create-admin admin`.
+- Open each test once (Edit) and save its unit and reference ranges.
+
+- Set `SESSION_COOKIE_SECURE=True` (HTTPS only).
+- Behind one hosting proxy, such as Render, set `TRUSTED_PROXIES=1`.
 
 ## Author
 
-**Abdul Qudoos**, BS Data Science, The Islamia University of Bahawalpur
+**Abdul Qudoos**, Digital Marketing & AI Specialist

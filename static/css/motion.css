@@ -1,0 +1,105 @@
+/* Animations the admin picks in Settings. Nothing runs until one is chosen. */
+@media (prefers-reduced-motion:no-preference){
+body{--speed:.6s}body[data-a-speed=slow]{--speed:1.2s}body[data-a-speed=fast]{--speed:.3s}
+
+/* Cards appear */
+body[data-a-enter]:where(:not([data-a-enter=none])) .content :is(.card,.box,.nc){animation:var(--speed) ease backwards}
+body[data-a-enter=fade] .content :is(.card,.box,.nc){animation-name:a-fade}
+body[data-a-enter=up] .content :is(.card,.box,.nc){animation-name:a-up}
+body[data-a-enter=down] .content :is(.card,.box,.nc){animation-name:a-down}
+body[data-a-enter=left] .content :is(.card,.box,.nc){animation-name:a-left}
+body[data-a-enter=right] .content :is(.card,.box,.nc){animation-name:a-right}
+body[data-a-enter=zoom] .content :is(.card,.box,.nc){animation-name:a-zoom}
+body[data-a-enter=flip] .content :is(.card,.box,.nc){animation-name:a-flip}
+body[data-a-enter=bounce] .content :is(.card,.box,.nc){animation-name:a-bounce}
+body[data-a-enter=blur] .content :is(.card,.box,.nc){animation-name:a-blur}
+body[data-a-stagger=one-by-one] .content :is(.card,.box,.nc):nth-of-type(2){animation-delay:calc(var(--speed)*.2)}
+body[data-a-stagger=one-by-one] .content :is(.card,.box,.nc):nth-of-type(3){animation-delay:calc(var(--speed)*.4)}
+body[data-a-stagger=one-by-one] .content :is(.card,.box,.nc):nth-of-type(4){animation-delay:calc(var(--speed)*.6)}
+body[data-a-stagger=one-by-one] .content :is(.card,.box,.nc):nth-of-type(5){animation-delay:calc(var(--speed)*.8)}
+body[data-a-stagger=one-by-one] .content :is(.card,.box,.nc):nth-of-type(n+6){animation-delay:var(--speed)}
+
+/* Mouse over a card */
+body[data-a-hover]:where(:not([data-a-hover=none])) .content :is(.card,.box,.nc){transition:translate .25s,scale .25s,rotate .25s,filter .25s,outline-color .25s}
+body[data-a-hover=lift] .content :is(.card,.box,.nc):hover{translate:0 -6px}
+body[data-a-hover=grow] .content :is(.card,.box,.nc):hover{scale:1.02}
+body[data-a-hover=glow] .content :is(.card,.box,.nc):hover{filter:drop-shadow(0 0 14px #22d3ee88)}
+body[data-a-hover=tilt] .content :is(.card,.box,.nc):hover{rotate:.6deg}
+body[data-a-hover=border] .content :is(.card,.box,.nc):hover{outline:2px solid #19b8c4;outline-offset:2px}
+
+/* Charts */
+body[data-a-charts]:where(:not([data-a-charts=none])) .content :is([data-chart]>svg,#main,.bars i,.meter-row i){animation:calc(var(--speed)*2) ease backwards;transform-origin:50% 100%}
+body[data-a-charts=grow] .content :is([data-chart]>svg,#main,.bars i){animation-name:a-grow}
+body[data-a-charts=grow] .content .meter-row i{animation-name:a-width;transform-origin:0 50%}
+body[data-a-charts=fade] .content :is([data-chart]>svg,#main,.bars i,.meter-row i){animation-name:a-fade}
+body[data-a-charts=wipe] .content :is([data-chart]>svg,#main,.bars i,.meter-row i){animation-name:a-wipe}
+body[data-a-charts=pop] .content :is([data-chart]>svg,#main,.bars i,.meter-row i){animation-name:a-bounce}
+
+/* Buttons */
+body[data-a-buttons]:where(:not([data-a-buttons=none])) :is(.primary-btn,.content button,.lab nav a){transition:scale .15s,filter .2s}
+body[data-a-buttons=press] :is(.primary-btn,.content button,.lab nav a):active{scale:.93}
+body[data-a-buttons=grow] :is(.primary-btn,.content button,.lab nav a):hover{scale:1.07}
+body[data-a-buttons=pulse] :is(.primary-btn,.lab nav a:first-child){animation:a-pulse 2s infinite}
+body[data-a-buttons=shine] :is(.primary-btn,.content button,.lab nav a):hover{filter:brightness(1.2)}
+body[data-a-buttons=bounce] :is(.primary-btn,.content button,.lab nav a):hover{animation:a-hop .5s}
+
+/* Table rows */
+body[data-a-rows=fade] .content tbody tr{animation:a-fade var(--speed) ease backwards}
+body[data-a-rows=slide] .content tbody tr{animation:a-left var(--speed) ease backwards}
+body:is([data-a-rows=fade],[data-a-rows=slide]) .content tbody tr:nth-child(2){animation-delay:.08s}
+body:is([data-a-rows=fade],[data-a-rows=slide]) .content tbody tr:nth-child(3){animation-delay:.16s}
+body:is([data-a-rows=fade],[data-a-rows=slide]) .content tbody tr:nth-child(4){animation-delay:.24s}
+body:is([data-a-rows=fade],[data-a-rows=slide]) .content tbody tr:nth-child(n+5){animation-delay:.32s}
+body[data-a-rows=highlight] .content tbody tr:hover td{background:#19b8c422!important}
+
+/* Icons and side menu */
+body[data-a-icons=bounce] :is(a,tr):hover .med-ico,body[data-a-icons=bounce] a:hover>svg{animation:a-hop .5s}
+body[data-a-icons=spin] :is(a,tr):hover .med-ico,body[data-a-icons=spin] a:hover>svg{animation:a-spin .7s}
+body[data-a-icons=swing] :is(a,tr):hover .med-ico,body[data-a-icons=swing] a:hover>svg{animation:a-swing .6s}
+body[data-a-menu=slide] .sidebar a{transition:translate .2s}body[data-a-menu=slide] .sidebar a:hover{translate:5px 0}
+body[data-a-menu=grow] .sidebar a{transition:scale .2s}body[data-a-menu=grow] .sidebar a:hover{scale:1.12}
+}
+/* Body picture parts */
+body[data-a-picture=still] .lab .obj,body[data-a-picture=still] .lab .stage .fig .obj img{animation:none!important}
+@media (prefers-reduced-motion:no-preference){
+body[data-a-picture=pulse] .lab .stage .fig .obj img{animation:a-zoomy 1.8s ease-in-out infinite alternate!important}
+body[data-a-picture=glow] .lab .stage .fig .obj img{animation:a-glow 1.8s ease-in-out infinite alternate!important}
+}
+@keyframes a-fade{from{opacity:0}}
+@keyframes a-up{from{opacity:0;transform:translateY(40px)}}
+@keyframes a-down{from{opacity:0;transform:translateY(-40px)}}
+@keyframes a-left{from{opacity:0;transform:translateX(-50px)}}
+@keyframes a-right{from{opacity:0;transform:translateX(50px)}}
+@keyframes a-zoom{from{opacity:0;transform:scale(.8)}}
+@keyframes a-flip{from{opacity:0;transform:perspective(900px) rotateX(-55deg)}}
+@keyframes a-bounce{0%{opacity:0;transform:scale(.7)}60%{opacity:1;transform:scale(1.04)}80%{transform:scale(.98)}}
+@keyframes a-blur{from{opacity:0;filter:blur(14px)}}
+@keyframes a-grow{from{transform:scaleY(0)}}
+@keyframes a-width{from{transform:scaleX(0)}}
+@keyframes a-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes a-pulse{50%{box-shadow:0 0 0 8px #19b8c400}0%{box-shadow:0 0 0 0 #19b8c488}}
+@keyframes a-hop{40%{translate:0 -6px}}
+@keyframes a-spin{to{rotate:360deg}}
+@keyframes a-swing{25%{rotate:15deg}75%{rotate:-15deg}}
+@keyframes a-zoomy{to{scale:1.12}}
+@keyframes a-glow{to{filter:drop-shadow(0 0 16px #22d3ee) brightness(1.15)}}
+
+/* Page opening: on for every page unless the admin turns it off. */
+@media (prefers-reduced-motion:no-preference){
+@view-transition{navigation:auto}
+::view-transition-old(root){animation-duration:.18s}
+::view-transition-new(root){animation-duration:.28s}
+html body:not([data-a-page=off]) .content.content.content>:not(style,script,.lab),
+html body:not([data-a-page=off]):is(:not([data-a-enter]),[data-a-enter=none]) .content.content.content .lab :is(.top>*,.neo>*){animation:page-open .5s cubic-bezier(.2,.7,.2,1) backwards}
+html body:not([data-a-page=off]) .content.content.content>:nth-child(2),
+html body:not([data-a-page=off]) .content.content.content .lab :is(.top>*,.neo>*):nth-child(2){animation-delay:.06s}
+html body:not([data-a-page=off]) .content.content.content>:nth-child(3),
+html body:not([data-a-page=off]) .content.content.content .lab .neo>:nth-child(3){animation-delay:.12s}
+html body:not([data-a-page=off]) .content.content.content>:nth-child(n+4),
+html body:not([data-a-page=off]) .content.content.content .lab .neo>:nth-child(n+4){animation-delay:.18s}
+html body[data-a-page=fade] .content.content.content>*,
+html body[data-a-page=fade] .content.content.content .lab :is(.top>*,.neo>*){animation-name:page-fade}
+html body[data-a-page=off] .content.content.content>*{animation:none}
+}
+@keyframes page-open{from{opacity:0;translate:0 14px}}
+@keyframes page-fade{from{opacity:0}}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Lab Timings | MEDLAB{% endblock %}
+{% block heading %}Lab Timings{% endblock %}
+{% macro hidden(action) %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="action" value="{{ action }}">{% endmacro %}
+{% macro t(name, value) %}<input type="time" name="{{ name }}" aria-label="{{ name }}" value="{{ value.strftime('%H:%M') if value else '' }}">{% endmacro %}
+{% block content %}
+<form method="POST" class="card">{{ hidden('limit') }}
+<h2>Patients per hour</h2><p>0 means no limit.</p>
+<input type="number" name="per_hour" min="0" max="500" value="{{ per_hour }}" aria-label="Patients per hour" required>
+<button class="primary-btn">Save limit</button>
+</form>
+<form method="POST" class="card">{{ hidden('hours') }}
+<h2>Opening hours</h2><p>Leave both times empty for a closed day.</p>
+{% for d, opens, closes in hours %}<div class="day-row"><b>{{ days[d] }}</b>{{ t('opens%d'|format(d), opens) }}{{ t('closes%d'|format(d), closes) }}</div>{% endfor %}
+<button class="primary-btn">Save hours</button>
+</form>
+<div class="card"><h2>Holidays</h2>
+<form method="POST">{{ hidden('holiday') }}<div class="row-form"><input type="date" name="day" required><input name="reason" placeholder="Reason, for example Eid"><button class="primary-btn">Add holiday</button></div></form>
+{% for day, reason in holidays %}<form method="POST">{{ hidden('unholiday') }}<input type="hidden" name="day" value="{{ day }}">{{ day.strftime('%d %b %Y') }} {{ reason }} <button class="cancel-btn">Remove</button></form>{% endfor %}
+</div>
+<div class="card"><h2>Doctors</h2>
+<form method="POST">{{ hidden('doctor') }}<input name="name" placeholder="Doctor name" required><input name="specialty" placeholder="Specialty">
+<p>{% for d in days %}<label style="display:inline-block;margin-right:10px"><input type="checkbox" name="weekdays" value="{{ loop.index0 }}"> {{ d[:3] }}</label>{% endfor %}</p>
+<div class="form-grid">{{ t('starts', none) }}{{ t('ends', none) }}</div><button class="primary-btn">Add doctor</button></form>
+{% for id, name, specialty, wd, starts, ends in doctors %}<form method="POST">{{ hidden('remove_doctor') }}<input type="hidden" name="id" value="{{ id }}"><b>{{ name }}</b> {{ specialty }}: {% for d in wd %}{{ days[d][:3] }} {% endfor %}{{ starts.strftime('%I:%M %p') }} to {{ ends.strftime('%I:%M %p') }} <button class="cancel-btn">Remove</button></form>{% endfor %}
+</div>
+<div class="card"><h2>Test timings</h2><p>Empty times mean any time the lab is open.</p>
+{% for id, name, start, end, report, prep in timings %}
+<form method="POST">{{ hidden('test') }}<input type="hidden" name="id" value="{{ id }}"><h3>{{ name }}</h3>
+<div class="form-grid">{{ t('from_time', start) }}{{ t('to_time', end) }}<input type="number" name="report_hours" min="0" max="2000" placeholder="Report ready in (hours)" value="{{ '' if report is none else report }}"><input name="preparation" maxlength="200" placeholder="Preparation instructions" value="{{ prep or '' }}"></div>
+<button class="primary-btn">Save {{ name }}</button></form>
+{% endfor %}
+</div>
+{% endblock %}

@@ -6,6 +6,18 @@
 
 {% block content %}
 
+<style>
+.user-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.user-actions form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
+.user-actions details form{margin-top:8px}
+.user-actions input[type=password]{width:170px !important;height:36px;margin:0;padding:0 12px}
+html body.app.app.app.app .content .user-actions :is(summary,button){box-sizing:border-box;height:36px !important;min-height:0 !important;margin:0 !important;padding:0 14px !important;border-radius:10px !important;font-size:14px;font-weight:600;line-height:34px !important;box-shadow:none !important;transform:none !important;cursor:pointer}
+html body.app.app.app.app .content .user-actions :is(summary,button:not(.delete-btn):not(.primary-btn)){background:transparent !important;color:inherit !important;border:1px solid rgba(100,116,139,.45) !important}
+html body.app.app.app.app .content .user-actions button.delete-btn{background:#c81e3a !important;color:#fff !important;border:1px solid #c81e3a !important}
+.user-actions summary{list-style:none}
+.user-actions summary::-webkit-details-marker{display:none}
+</style>
+
 <div class="welcome">
     <h1>User Management</h1>
     <p>Create staff accounts and assign their roles.</p>
@@ -71,7 +83,7 @@
 
     <table>
         <thead>
-            <tr><th>Full Name</th><th>Username</th><th>Role</th><th>Status</th></tr>
+            <tr><th>Full Name</th><th>Username</th><th>Role</th><th>Status</th><th>Actions</th></tr>
         </thead>
         <tbody>
             {% for user in users %}
@@ -80,6 +92,39 @@
                 <td>{{ user[1] }}</td>
                 <td>{{ user[2]|title }}</td>
                 <td>{{ 'Active' if user[3] else 'Inactive' }}</td>
+                <td>
+                <div class="user-actions">
+                    <details>
+                        <summary>Edit</summary>
+                        <form method="POST" action="{{ url_for('edit_user', user_id=user[4]) }}" style="flex-wrap:wrap">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <input type="text" name="full_name" value="{{ user[0] }}" maxlength="120" aria-label="Full name" required>
+                            <input type="text" name="username" value="{{ user[1] }}" maxlength="80" aria-label="Username" required>
+                            <select name="role" aria-label="Role" {% if user[4] == current_user.user_id %}disabled{% endif %}>
+                                {% for role in roles %}<option value="{{ role }}" {% if user[2] == role %}selected{% endif %}>{{ role|title }}</option>{% endfor %}
+                            </select>
+                            <button type="submit" class="primary-btn">Save</button>
+                        </form>
+                    </details>
+                    {% if user[4] != current_user.user_id %}
+                    <form method="POST" action="{{ url_for('toggle_user', user_id=user[4]) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="submit">{{ 'Deactivate' if user[3] else 'Activate' }}</button>
+                    </form>
+                    {% endif %}
+                    <details>
+                        <summary>Reset password</summary>
+                        <form method="POST" action="{{ url_for('reset_user_password', user_id=user[4]) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="password" name="password" minlength="8" placeholder="New password" autocomplete="new-password" required>
+                        <button type="submit" class="primary-btn">Save password</button>
+                    </form>
+                    </details>
+{% if user[4] != current_user.user_id %}<form method="POST" action="{{ url_for('delete_user', user_id=user[4]) }}" style="display:inline" onsubmit="return confirm('Delete permanently?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="delete-btn">Delete</button></form>
+{% endif %}
+
+                </div>
+                </td>
             </tr>
             {% endfor %}
         </tbody>

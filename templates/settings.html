@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block heading %}Settings{% endblock %}
+{% block content %}
+<form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="card fields"><h2>Lab details</h2>
+{% for k, label in text.items() %}<label>{{ label }}<input name="{{ k }}" maxlength="200" value="{{ values[k] }}"></label>{% endfor %}
+<label>Time zone<select name="timezone">{% for z in zones %}<option {% if z == values.timezone %}selected{% endif %}>{{ z }}</option>{% endfor %}</select></label></div>
+<div class="card fields"><h2>Payment accounts</h2><p>Leave empty to hide a method.</p>
+{% for k, label in pay.items() %}<label>{{ label }}<input name="{{ k }}" maxlength="200" value="{{ values[k] }}"></label>{% endfor %}
+<label>Your password (only needed if you change an account)<input type="password" name="password" autocomplete="current-password"></label></div>
+<div class="card"><h2>Online services</h2>
+{% for k, label in switches.items() %}<label style="display:block"><input type="checkbox" name="{{ k }}" style="width:auto" {% if values[k] == '1' %}checked{% endif %}> {{ label }}</label>{% endfor %}
+{% for k, n in numbers.items() %}<label>{{ n[0] }}<input type="number" name="{{ k }}" min="{{ n[1] }}" max="{{ n[2] }}" value="{{ values[k] }}" required></label>{% endfor %}</div>
+<button class="primary-btn">Save settings</button>
+</form>
+<form method="POST" action="{{ url_for('change_my_password') }}" class="card fields">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<h2>Change my password</h2>
+<label>Current password<input type="password" name="current_password" autocomplete="current-password" required></label>
+<label>New password (minimum 8 characters)<input type="password" name="new_password" minlength="8" autocomplete="new-password" required></label>
+<label>Confirm new password<input type="password" name="confirm_password" minlength="8" autocomplete="new-password" required></label>
+<button class="primary-btn">Change password</button>
+</form>
+<style>
+.admin-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.admin-links a{display:block;padding:16px 18px;border:1px solid rgba(127,140,160,.35);border-radius:14px;color:inherit;text-decoration:none}
+.admin-links a:hover,.admin-links a:focus-visible{border-color:#0f766e;background:rgba(15,118,110,.08)}
+.admin-links b{display:block;margin-bottom:4px}
+.admin-links span{font-size:.88em;opacity:.7}
+</style>
+<div class="card"><h2>Other admin pages</h2>
+<div class="admin-links">
+<a href="{{ url_for('appearance') }}"><b>Dashboard and animations &rarr;</b><span>Show or hide cards, sizes, colours and animations</span></a>
+<a href="{{ url_for('lab_timings') }}"><b>Lab timings &rarr;</b><span>Hours, holidays, doctors and patients per hour</span></a>
+<a href="{{ url_for('test_management') }}"><b>Tests and prices &rarr;</b><span>Add, edit or remove lab tests</span></a>
+<a href="{{ url_for('user_management') }}"><b>Staff accounts &rarr;</b><span>Users, roles and passwords</span></a>
+</div></div>
+{% endblock %}

@@ -1,0 +1,45 @@
+/* Loaded last: one button colour and tidier forms. */
+body.app .content .primary-btn,
+body.app .content a[class*="-btn"]:not(.cancel-btn):not(.delete-btn):not(.edit-btn):not([class*="secondary"]){
+  background:#0f766e !important;border-color:#0f766e !important;color:#fff !important}
+body.app .content .primary-btn:hover{filter:brightness(1.1)}
+body.app .content .card{margin-bottom:18px}
+
+/* Settings and Lab Timings */
+body.app .content .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 18px;align-items:end}
+body.app .content .fields > h2,body.app .content .fields > p{grid-column:1/-1}
+body.app .content .day-row{display:grid;grid-template-columns:130px minmax(0,220px) minmax(0,220px);gap:12px;align-items:center;margin-bottom:8px}
+body.app .content .day-row input{margin:0}
+body.app .content .row-form{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+body.app .content .row-form input:not([type=hidden]){width:auto;flex:1 1 200px;margin:0}
+body.app .content .card a:not([class]){color:#0f766e;font-weight:600}
+
+/* Users: compact edit form */
+.user-actions details[open]{flex-basis:100%}
+.user-actions details form{margin-top:8px}
+.user-actions details input,.user-actions details select{width:170px !important;margin:0;padding:8px 12px}
+.user-actions summary{cursor:pointer;font-weight:600}
+
+@media (max-width:640px){
+  body.app .content .day-row{grid-template-columns:1fr 1fr}
+  body.app .content .day-row b{grid-column:1/-1}
+}
+body.app .content .card form > input:not([type=hidden]){margin-bottom:10px}
+body.app .content .card .row-form input{margin:0}
+
+/* Top-right account pill */
+html body.app.app.app .topbar .user-account{display:flex;align-items:center;gap:12px;
+  padding:6px 8px 6px 20px !important;border-radius:999px !important;
+  border:1px solid rgba(15,118,110,.22) !important;box-shadow:0 8px 24px -14px rgba(10,23,51,.35)}
+html body.app.app.app .topbar .user-account .user-avatar{width:auto;height:auto;min-width:0;
+  background:none !important;box-shadow:none;border:0;border-radius:0;color:#0f766e !important;
+  font:italic 700 26px/1 Georgia,'Times New Roman',serif}
+html body.app.app.app .topbar .user-account .logout-button{border:0 !important;border-radius:999px !important;
+  background:rgba(180,35,44,.09) !important;color:#b4232c !important;padding:10px 18px;font-weight:700}
+html body.app.app.app .topbar .user-account .logout-button:hover{background:#b4232c !important;color:#fff !important}
+html[data-theme=dark] body.app.app.app .topbar .user-account .user-avatar{color:#5eead4 !important}
+html[data-theme=dark] body.app.app.app .topbar .user-account .logout-button{color:#fda4af !important}
+html body.app.app.app .topbar .user-account .user-avatar{display:grid;place-items:center;
+  width:40px;height:40px;min-width:40px;border:1.5px solid currentColor !important;
+  border-radius:50% !important;font-size:22px}
+@media (max-width:640px){html body.app.app.app .topbar .user-account .user-avatar{display:none}}

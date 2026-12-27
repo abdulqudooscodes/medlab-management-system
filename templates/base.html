@@ -125,11 +125,16 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/dark.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/pro.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/nav.css') }}">
-<script>try{var t=localStorage.getItem('medlab-theme')||'light',d=document.documentElement.dataset;d.theme=t==='glass'?'dark':t;if(t==='glass')d.glass='1'}catch(e){}</script>
+<script>try{var t=localStorage.getItem('medlab-theme')||'light',d=document.documentElement.dataset;d.theme=t==='glass'?'dark':t;if(t==='glass')d.glass=localStorage.getItem('medlab-glass')||'teal'}catch(e){}</script>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/glass.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/polish.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/clean.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/motion.css') }}">
+    {% set look = ui() %}
 </head>
 
-<body data-page="{{ request.endpoint }}" class="app {% block body_class %}{% endblock %}">
+<body data-page="{{ request.endpoint }}" data-photos="{{ test_photos }}" class="app {% block body_class %}{% endblock %}" {{ look.attrs }}>
 
     {% if session.pop('show_intro', none) %}{% include 'intro_overlay.html' %}{% endif %}
 
@@ -189,6 +194,8 @@
 <a href="{{ url_for('result_verification') }}" class="{% if request.endpoint in ['result_verification'] %}active{% endif %}">Result Verification</a>
 {% endif %}
 </details>
+{% if current_user and current_user.role in ['admin', 'receptionist'] %}<a href="{{ url_for('appointments') }}" class="{% if request.endpoint == 'appointments' %}active{% endif %}">Appointments</a>{% endif %}
+{% if current_user and current_user.role == 'admin' %}<a href="{{ url_for('lab_timings') }}" class="{% if request.endpoint == 'lab_timings' %}active{% endif %}">Lab Timings</a>{% endif %}
 <a href="{{ url_for('reports') }}" class="{% if request.endpoint in ['reports', 'download_report'] %}active{% endif %}">Reports</a>
 <details {% if request.endpoint in ['test_management', 'edit_test'] %}open{% endif %}><summary>Master data</summary>
 <a href="{{ url_for('test_management') }}" class="{% if request.endpoint in ['test_management', 'edit_test'] %}active{% endif %}">Test Management</a>
@@ -196,6 +203,7 @@
 {% if current_user and current_user.role == 'admin' %}
 <a href="{{ url_for('user_management') }}" class="{% if request.endpoint == 'user_management' %}active{% endif %}">Users</a>
 {% endif %}
+{% if current_user and current_user.role == 'admin' %}<a href="{{ url_for('settings') }}" class="{% if request.endpoint == 'settings' %}active{% endif %}">Settings</a>{% endif %}
 </nav>
 
 
@@ -227,6 +235,28 @@
                 </div>
 
                 {% if current_user %}
+
+                {% set notes = lab_notes() %}
+                <details class="bell">
+                    <summary aria-label="Notifications" title="Notifications">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+                        {% if notes %}<b>{{ notes|length }}</b>{% endif %}
+                    </summary>
+                    <div class="panel">
+                        <header><strong>Notifications</strong><small>{{ notes|sum(attribute=1) }} items</small></header>
+                        {% set about = {"Pending test results": ("Results still to be entered", "M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"),
+                                        "Reports ready": ("Ready to hand over", "M6 3h9l4 4v14H6zM9 14l2 2 4-4"),
+                                        "Awaiting collection": ("Samples not yet collected", "M12 7v5l3 2M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18"),
+                                        "Rejected samples": ("Please check these samples", "M12 8v5M12 16.5v.5M12 3l10 18H2z")} %}
+                        {% for text, n, url, color in notes %}
+                        <a href="{{ url_for(url) }}" style="--c:{{ color }}">
+                            <i><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ about[text][1] }}"/></svg></i>
+                            <span><b>{{ text }}</b><small>{{ about[text][0] }}</small></span>
+                            <em>{{ n }}</em>
+                        </a>
+                        {% else %}<p>You are all caught up.</p>{% endfor %}
+                    </div>
+                </details>
 
                 <div class="user-account">
 
@@ -303,8 +333,12 @@
 
     <script src="{{ url_for('static', filename='js/mode.js') }}"></script>
     <script src="{{ url_for('static', filename='js/icons.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/tables.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/collapse.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/contrast.js') }}"></script>
     {% block scripts %}{% endblock %}
 
+<style>{{ look.css }}</style>
 </body>
 
 </html>

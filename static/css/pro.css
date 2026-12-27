@@ -70,3 +70,6 @@ html body.app.app.app .topbar .user-account *{line-height:1.2}
 html body.app.app.app .topbar .user-account :is(a,button){padding:6px 12px}
 html body.app.app.app .topbar .user-account [class*=avatar]{width:30px;height:30px;min-width:30px}
 html body.app.app.app .topbar [class*=date]{padding:7px 12px}
+
+html body.app.app.app .topbar button.top-search{display:flex;align-items:center;gap:10px}
+@media(max-width:700px){html body.app.app.app .topbar button.top-search{display:none}}

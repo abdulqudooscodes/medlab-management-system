@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}MEDLAB Patient Portal{% endblock %}</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f6f8;color:#1f2937;font-family:Inter,"Segoe UI",Arial,sans-serif}
+main{max-width:920px;margin:28px auto;padding:0 16px}
+.card{background:#fff;border:1px solid #d8e2e8;border-radius:12px;padding:22px;margin-bottom:16px}
+.narrow{max-width:420px;margin-inline:auto}
+h1{font-size:22px;margin:0 0 6px}
+p{color:#64748b;margin:0 0 14px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+input{width:100%;padding:11px;border:1px solid #c5d3dc;border-radius:8px;font:inherit}
+button,.btn{display:inline-block;border:0;border-radius:8px;background:#0f766e;color:#fff;padding:10px 18px;font:700 14px inherit;text-decoration:none;cursor:pointer}
+.narrow button{width:100%;margin-top:18px}
+a{color:#0f766e}
+.flash{padding:11px 14px;border-radius:8px;margin-bottom:12px;font-size:14px;font-weight:600;background:#fff0f0;color:#a32129;border:1px solid #f0c2c2}
+.flash-success{background:#e9f8ef;color:#176b3a;border-color:#b8e5c8}
+.result{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.result strong{display:block;margin-bottom:4px}
+.result p{margin:0;font-size:13px}
+.theme-switch{position:fixed;right:16px;bottom:16px;background:#1f2937;color:#fff;border:1px solid #ffffff40;border-radius:99px}
+html[data-theme=dark]:not([data-glass]) body{background:#0b1220;color:#e5e7eb}
+html[data-theme=dark]:not([data-glass]) .card{background:#131d30;border-color:#27344d}
+html[data-theme=dark] p{color:#b6c2d6}
+html[data-theme=dark] a{color:#5eead4}
+html[data-theme=dark] :is(input,select){background:#0f1729;color:#fff;border-color:#33415c}
+html[data-glass]{background:#06201f}
+html[data-glass] body{min-height:100vh;color:#fff;background:radial-gradient(circle at 15% 20%,#0f766eaa,transparent 40%),radial-gradient(circle at 85% 15%,#0891b2aa,transparent 38%),radial-gradient(circle at 70% 85%,#10b98188,transparent 42%),#06201f;background-attachment:fixed}
+html[data-glass] :is(header,.card){background:linear-gradient(135deg,#ffffff29,#ffffff0f);border:1px solid #ffffff40;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:0 18px 40px #01141255}
+html[data-glass] :is(input,select){background:#ffffff1f;color:#fff;border-color:#ffffff40}
+html[data-glass] option{background:#0b302e}
+html[data-glass] p{color:#d3f3ee}
+html[data-glass] a{color:#a5f3fc}
+/* blue glass */
+html[data-glass="blue"]{background:#081226}
+html[data-glass="blue"] body{min-height:100vh;color:#fff;background:radial-gradient(circle at 15% 20%,#1d4ed8aa,transparent 40%),radial-gradient(circle at 85% 15%,#0284c7aa,transparent 38%),radial-gradient(circle at 70% 85%,#3b82f688,transparent 42%),#081226;background-attachment:fixed}
+html[data-glass="blue"] :is(header,.card){background:linear-gradient(135deg,#ffffff29,#ffffff0f);border:1px solid #ffffff40;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:0 18px 40px #02081755}
+html[data-glass="blue"] :is(input,select){background:#ffffff1f;color:#fff;border-color:#ffffff40}
+html[data-glass="blue"] option{background:#0f1f3d}
+html[data-glass="blue"] p{color:#d8e6ff}
+html[data-glass="blue"] a{color:#a5f3fc}
+
+/* grey glass */
+html[data-glass="grey"]{background:#0b0f17}
+html[data-glass="grey"] body{min-height:100vh;color:#fff;background:radial-gradient(circle at 15% 20%,#475569aa,transparent 40%),radial-gradient(circle at 85% 15%,#64748baa,transparent 38%),radial-gradient(circle at 70% 85%,#33415588,transparent 42%),#0b0f17;background-attachment:fixed}
+html[data-glass="grey"] :is(header,.card){background:linear-gradient(135deg,#ffffff29,#ffffff0f);border:1px solid #ffffff40;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);box-shadow:0 18px 40px #00000055}
+html[data-glass="grey"] :is(input,select){background:#ffffff1f;color:#fff;border-color:#ffffff40}
+html[data-glass="grey"] option{background:#1e293b}
+html[data-glass="grey"] p{color:#e2e8f0}
+html[data-glass="grey"] a{color:#a5f3fc}
+
+
+.glass-colors{display:none;justify-content:center;gap:6px;margin:8px auto;flex:none}
+html[data-glass] .glass-colors{display:flex}
+.glass-colors button{width:18px!important;height:18px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border-radius:50%!important;border:2px solid #ffffff80!important;cursor:pointer;box-shadow:none!important}
+.glass-colors button[aria-pressed=true]{border-color:#fff!important;outline:2px solid #fff;outline-offset:1px}
+.glass-colors button[data-color=teal]{background:#0d9488!important}
+.glass-colors button[data-color=blue]{background:#2563eb!important}
+.glass-colors button[data-color=grey]{background:#64748b!important}
+.glass-colors.floating{position:fixed;z-index:60}
+</style>
+<script>try{var t=localStorage.getItem('medlab-theme')||'light',d=document.documentElement.dataset;d.theme=t==='glass'?'dark':t;if(t==='glass')d.glass=localStorage.getItem('medlab-glass')||'teal'}catch(e){}</script>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/auth-links.css') }}">
+{% if g.patient %}<link rel="stylesheet" href="{{ url_for('static', filename='css/portal.css') }}">{% endif %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/motion.css') }}">
+<style>html[data-glass] body main.content.content .card{background:rgba(3,18,24,.78)!important}</style>
+</head>
+<body{% if g.patient %} class="app"{% endif %} {{ ui().attrs }}>
+<main class="content">
+{% if g.patient %}
+<div class="head">
+<div class="avatar" aria-hidden="true">{{ g.patient.full_name[:1]|upper }}</div>
+<div class="id"><div class="who">{{ g.patient.full_name }}</div><div class="pid">Patient ID {{ g.patient.patient_id }}</div></div>
+<nav>
+<a href="{{ url_for('portal.home') }}"{% if request.endpoint == 'portal.home' %} aria-current="page"{% endif %}>My reports</a>
+<a href="{{ url_for('portal.appointments') }}"{% if request.endpoint == 'portal.appointments' %} aria-current="page"{% endif %}>Book appointment</a>
+<form method="POST" action="{{ url_for('portal.logout') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button type="submit">Log out</button>
+</form>
+</nav>
+</div>
+{% endif %}
+{% for category, message in get_flashed_messages(with_categories=true) %}
+<div class="flash flash-{{ category }}">{{ message }}</div>
+{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<script src="{{ url_for('static', filename='js/mode.js') }}"></script>
+<script src="{{ url_for('static', filename='js/contrast.js') }}"></script>
+</body>
+</html>

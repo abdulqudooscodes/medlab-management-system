@@ -253,6 +253,8 @@
                                 </button>
 
                             </form>
+<form method="POST" action="{{ url_for('delete_test', test_id=test[0]) }}" style="display:inline" onsubmit="return confirm('Delete permanently?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="cancel-btn">Delete</button></form>
+
 
                         </td>
 

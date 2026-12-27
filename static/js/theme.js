@@ -7,6 +7,14 @@ document.addEventListener("DOMContentLoaded", function () {
         "Pending": "#94651a", "In Progress": "#1c6f9e", "Completed": "#137f78"
     };
 
+    // Brighter shades of the same colours for rings and bars. The darker ones above are for text.
+    const fills = {
+        "Registered": "#8b6cff", "Collected": "#d65db1", "Received at Laboratory": "#6366f1",
+        "Under Testing": "#fb923c", "Testing Completed": "#19d3cf", "Report Ready": "#2f80ff",
+        "Delivered": "#22c55e", "Rejected": "#f43f5e", "Cancelled": "#94a3b8",
+        "Pending": "#fbbf24", "In Progress": "#2f80ff", "Completed": "#14b8a6"
+    };
+
     // Database timestamps such as 2026-12-24 11:15:16.892584 become 24 Dec 2026, 11:15
     const stamp = /^(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)(:[\d.]+)?([+-][\d:]+)?$/;
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -38,6 +46,8 @@ document.addEventListener("DOMContentLoaded", function () {
         date.className = "top-date";
         date.textContent = new Date().toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
         account.before(date);
+        const bell = document.querySelector(".topbar .bell");
+        if (bell) date.after(bell);
         const name = account.querySelector(".user-name");
         const avatar = document.createElement("span");
         avatar.className = "user-avatar";
@@ -105,14 +115,14 @@ document.addEventListener("DOMContentLoaded", function () {
     const slices = [];
     Object.keys(tones).filter(function (k) { return counts[k]; }).forEach(function (k) {
         const share = counts[k] / total * 100;
-        slices.push(tones[k] + " " + start + "% " + (start + share) + "%");
+        slices.push(fills[k] + " " + start + "% " + (start + share) + "%");
         start += share;
         const part = make("i");
-        part.style.cssText = "width:" + share + "%;background:" + tones[k];
+        part.style.cssText = "width:" + share + "%;background:" + fills[k];
         stack.appendChild(part);
         const key = make("span");
         const dot = make("i");
-        dot.style.background = tones[k];
+        dot.style.background = fills[k];
         key.append(dot, document.createTextNode(k + ": " + counts[k]));
         keys.appendChild(key);
     });

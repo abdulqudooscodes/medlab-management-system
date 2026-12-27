@@ -1,0 +1,23 @@
+{% extends "portal/base.html" %}
+{% block title %}New Patient | MEDLAB{% endblock %}
+{% block content %}
+<form method="POST" class="card narrow">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<h1>New patient</h1>
+<p>Been to our lab before? Do not register again. Ask reception for an access code.</p>
+<label>Full name</label><input name="full_name" maxlength="120" value="{{ request.form.full_name }}" required>
+<label>Phone number</label><input type="tel" name="phone" maxlength="30" value="{{ request.form.phone }}" required>
+<label>Date of birth</label><input type="date" name="dob" value="{{ request.form.dob }}" required>
+<label>Gender</label>
+<select name="gender" style="width:100%;padding:11px" required>
+<option value="">Select</option>
+{% for g in ['Male', 'Female', 'Other', 'Prefer not to say'] %}<option {% if request.form.gender == g %}selected{% endif %}>{{ g }}</option>{% endfor %}
+</select>
+<label>Email</label><input type="email" name="email" maxlength="120" value="{{ request.form.email }}" required>
+<label>Password (8 or more characters)</label><input type="password" name="password" minlength="8" required>
+<button type="submit">Create account</button>
+<nav class="auth-links">
+<a href="{{ url_for('portal.login') }}">I already have an account</a>
+</nav>
+</form>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "portal/base.html" %}
+{% block title %}Appointments | MEDLAB{% endblock %}
+{% macro payment() %}
+<label>Payment</label>
+<select name="method">
+<option value="">{{ 'Choose method' if advance else 'Pay at the lab' }}</option>
+{% for name in accounts %}<option>{{ name }}</option>{% endfor %}
+</select>
+<label>Transaction ID (only if you have already paid)</label>
+<input name="txn_id" maxlength="40">
+<label>Payment screenshot or saved image (required with a Transaction ID)</label>
+<input type="file" name="proof" accept="image/png,image/jpeg,image/webp">
+{% endmacro %}
+{% block content %}
+<h1>Book an appointment</h1>
+<p style="margin:0">Pick a time, choose your tests, then book.</p>
+<form method="POST" class="grid" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div>
+<div class="card">
+<h2>When would you like to come?</h2>
+{% if doctors %}<label for="doctor">Doctor (optional)</label><select id="doctor" name="doctor_id"><option value="">No doctor needed</option>
+{% for id, name, specialty, wd, starts, ends in doctors %}<option value="{{ id }}">{{ name }} {{ specialty }} ({% for d in wd %}{{ days[d][:3] }} {% endfor %}{{ starts.strftime('%I:%M %p') }} to {{ ends.strftime('%I:%M %p') }})</option>{% endfor %}</select>{% endif %}
+<label for="visit">Date and time</label><input id="visit" type="datetime-local" name="visit_at" required>
+</div>
+<div class="card">
+<h2>Choose your tests</h2>
+<div class="tests">
+{% for t in tests %}
+<label><input type="checkbox" name="test_ids" value="{{ t[0] }}" data-price="{{ t[2] }}"><span>{{ t[1] }}</span> <b>PKR {{ '{:,.0f}'.format(t[2]) if t[2] == t[2]|int else t[2] }}</b></label>
+{% endfor %}
+</div>
+{% for id, name, start, end, report, prep in timings if start or prep or report is not none %}<p style="margin:12px 0 0"><b>{{ name }}:</b>{% if start %} {{ start.strftime('%I:%M %p') }} to {{ end.strftime('%I:%M %p') }}.{% endif %}{% if report is not none %} Report in about {{ report }} hours.{% endif %} {{ prep or '' }}</p>{% endfor %}
+</div>
+{% if not advance and accounts %}
+<div class="card">
+<h2>Pay in advance (optional)</h2>
+<p>Send the total to one of these, then enter the Transaction ID.</p>
+{% for name, account in accounts.items() %}<p><b>{{ name }}:</b> {{ account }}</p>{% endfor %}
+{{ payment() }}
+</div>
+{% endif %}
+</div>
+<div class="side">
+<div class="card">
+<h2>Your total</h2>
+<div class="total">PKR <span id="total">0</span></div>
+{% if advance %}<p>Advance payment is required. Book your time first, then send the money and enter the Transaction ID. Do not send money before booking. The lab confirms your appointment after checking the payment.</p>{% endif %}
+<button type="submit">Book appointment</button>
+</div>
+<div class="card">
+<h2>Lab hours</h2>
+<table class="hours">
+{% for d, o, c in hours %}<tr><td>{{ days[d] }}</td><td>{% if o %}{{ o.strftime('%I:%M %p') }} to {{ c.strftime('%I:%M %p') }}{% else %}Closed{% endif %}</td></tr>{% endfor %}
+{% for day, reason in holidays %}<tr><td>{{ day.strftime('%d %b') }}</td><td>Closed {{ reason }}</td></tr>{% endfor %}
+</table>
+</div>
+</div>
+</form>
+{% if mine %}<h2 style="margin-top:14px">Your appointments</h2>{% endif %}
+{% for a in mine %}
+<div class="card">
+<b>{{ a[1].strftime('%d %b %Y, %I:%M %p') }}</b>
+<p style="margin:8px 0 0">PKR {{ a[2] }} &nbsp; <span class="tag">{{ a[3] }}</span><span class="tag">Payment: {{ a[4] }}</span></p>
+{% if accounts and a[3] != 'Cancelled' and a[4] in ['Unpaid', 'Rejected'] %}<p style="margin:12px 0 0">Send PKR {{ a[2] }} to:{% for name, account in accounts.items() %}<br><b>{{ name }}:</b> {{ account }}{% endfor %}</p>{% endif %}
+{% if accounts and a[3] != 'Cancelled' and a[4] in ['Unpaid', 'Rejected'] %}
+<form method="POST" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="id" value="{{ a[0] }}">
+{{ payment() }}
+<p></p><button type="submit">Send payment details</button>
+</form>
+{% endif %}
+</div>
+{% endfor %}
+<script>
+document.addEventListener('change', function () {
+  var sum = 0;
+  document.querySelectorAll('[data-price]:checked').forEach(function (b) { sum += Number(b.dataset.price); });
+  document.getElementById('total').textContent = sum.toFixed(2);
+});
+</script>
+{% endblock %}

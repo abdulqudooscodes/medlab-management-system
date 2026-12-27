@@ -117,6 +117,18 @@
                         >
 
 
+                        {% if test[6] in panels %}
+                        <input type="hidden" name="panel" value="{{ test[6] }}">
+                        {% for name, unit, ref in panels[test[6]] %}
+                        <div class="form-group">
+                            <label for="pv_{{ test[0] }}_{{ loop.index }}">{{ name }}{% if unit %} ({{ unit }}){% endif %}: result and reference range</label>
+                            <div style="display:flex;gap:12px">
+                                <input type="text" id="pv_{{ test[0] }}_{{ loop.index }}" name="pv" maxlength="60" placeholder="Result" autocomplete="off" style="flex:2;min-width:0">
+                                <input type="text" name="pr" value="{{ ref }}" maxlength="60" aria-label="{{ name }} reference range" title="Reference range" style="flex:1;min-width:0">
+                            </div>
+                        </div>
+                        {% endfor %}
+                        {% else %}
                         <!-- RESULT VALUE -->
 
                         <div class="form-group">
@@ -150,7 +162,8 @@
                                 type="text"
                                 id="unit_{{ test[0] }}"
                                 name="unit"
-                                maxlength="50"
+                                value="{{ test[4] or '' }}"
+                                maxlength="40"
                                 placeholder="e.g. g/dL, mg/dL, mmol/L"
                             >
 
@@ -169,12 +182,15 @@
                                 type="text"
                                 id="reference_range_{{ test[0] }}"
                                 name="reference_range"
-                                maxlength="100"
+                                value="{{ test[5] or '' }}"
+                                maxlength="80"
                                 placeholder="Enter reference range"
                             >
 
                         </div>
 
+
+                        {% endif %}
 
                         <!-- REMARKS -->
 

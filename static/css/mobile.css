@@ -1,0 +1,124 @@
+/* Phone and small tablet layout. Loaded last. Desktop is not affected. */
+@media (max-width: 900px) {
+  html, body.app { overflow-x: hidden; }
+  html body.app.app.app .layout { display: block; min-height: 0; }
+
+  /* Compact header instead of a full-height sticky side panel */
+  html body.app.app.app .sidebar {
+    position: relative !important; top: 0 !important;
+    width: 100% !important; min-width: 0 !important;
+    height: auto !important; min-height: 0 !important; max-height: none !important;
+    margin: 0 !important; padding: 10px 14px !important;
+    overflow: visible !important; border-radius: 0 0 16px 16px !important;
+    display: flex; flex-direction: row; flex-wrap: wrap;
+    align-items: center; justify-content: space-between;
+  }
+  html body.app.app.app .sidebar .brand { margin: 0; padding: 0; border: 0; min-height: 0; flex: 1; }
+  html body.app.app.app .sidebar .brand img { max-height: 44px; width: auto; }
+  html body.app.app.app .sidebar .mobile-nav-toggle { position: static; transform: none; margin: 0; flex: none; }
+  html body.app.app.app .sidebar .sidebar-footer { display: none; }
+  html body.app.app.app .sidebar:not(.is-open) nav { display: none !important; }
+  html body.app.app.app .sidebar.is-open nav {
+    display: flex !important; flex-direction: column; width: 100%; flex-basis: 100%;
+    max-height: none; margin-top: 10px; gap: 4px;
+  }
+  html body.app.app.app .sidebar.is-open nav :is(a, summary) {
+    font-size: 15px !important; justify-content: flex-start !important;
+    gap: 11px !important; min-height: 44px; padding: 10px 14px !important;
+  }
+  html body.app.app.app .sidebar.is-open nav details[open] > a { display: flex !important; padding-left: 42px !important; }
+  html body.app.app.app .sidebar:not(.is-open) .theme-switch { display: none !important; }
+  html body.app.app.app .sidebar.is-open > .theme-switch {
+    display: block !important; width: 100%; height: auto; margin: 10px 0 0; padding: 10px; font-size: 13px !important;
+  }
+  html body.app.app.app .sidebar.is-open > .theme-switch::before { content: none; }
+
+  html body.app.app.app .main-content { width: 100%; min-width: 0; margin: 0; padding: 0; }
+  html body.app.app.app .content { padding: 12px 10px 24px; min-width: 0; }
+
+  /* Title, user and logout on two tidy lines */
+  html body.app.app.app .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; height: auto; margin: 8px 10px 0; padding: 10px 12px;
+  }
+  html body.app.app.app .topbar > h2 { flex: 1 1 100%; font-size: 18px; }
+  html body.app.app.app .topbar .topbar-brand,
+  html body.app.app.app .topbar .top-date,
+  html body.app.app.app .topbar .top-search { display: none !important; }
+  html body.app.app.app .topbar .user-account {
+    display: flex; width: 100%; margin: 0; justify-content: flex-start; gap: 10px; border: 0 !important;
+  }
+  html body.app.app.app .topbar .user-account form { margin: 0 0 0 auto; }
+  html body.app.app.app .topbar .user-details { align-items: flex-start; }
+
+  /* No entrance effects: they can leave long pages blank on some phones */
+  html body.app.app.app .content > *,
+  html body.app.app.app .content .reveal { animation: none !important; opacity: 1; transform: none; translate: none; }
+
+  html body.app.app.app .content :is(.welcome, .recent-section, .page-header) { padding: 16px; }
+  html body.app.app.app .content .form-grid { grid-template-columns: 1fr; }
+  html body.app.app.app .content :is(input:not([type=checkbox]):not([type=radio]), select, textarea) {
+    width: 100%; max-width: 100%; min-width: 0; font-size: 16px; box-sizing: border-box;
+  }
+  html body.app.app.app .content .insight { flex-direction: column; grid-template-columns: 1fr; }
+
+  /* Tables as short cards: label on the left, value on the right */
+  html body.app.app.app .content table.stacked tr { display: block; padding: 6px 12px; margin-bottom: 10px; }
+  html body.app.app.app .content table.stacked td {
+    display: flex; gap: 8px; align-items: center; padding: 6px 0; border: 0; text-align: left;
+  }
+  html body.app.app.app .content table.stacked td::before { flex: 0 0 104px; margin: 0; }
+  html body.app.app.app .content table.stacked td > * { max-width: 100%; }
+  html body.app.app.app .content table.stacked td[colspan] { display: block; }
+  html body.app.app.app .content table.stacked td:has(form) { display: block; }
+  html body.app.app.app .content table.stacked td:has(form)::before { display: block; margin-bottom: 6px; }
+  html body.app.app.app .content table.stacked td form { display: flex !important; flex-wrap: wrap; gap: 8px; width: 100%; margin-bottom: 6px; }
+  html body.app.app.app .content table.stacked td form :is(input:not([type=hidden]), select) { flex: 1 1 140px; width: auto !important; }
+
+  /* Header logo and signed-in user */
+  html body.app.app.app .sidebar .brand .logo-box { width: 44px !important; height: 44px !important; margin: 0; border-radius: 8px; }
+  html body.app.app.app .sidebar .brand .logo-box img {
+    position: static !important; width: 100% !important; height: 100% !important; margin: 0 !important; object-fit: contain;
+  }
+  html body.app.app.app .topbar .user-account { background: transparent !important; padding: 0; }
+  html body.app.app.app .topbar .user-account .user-details { display: flex !important; }
+  html body.app.app.app .topbar .user-account :is(.user-name, .user-role) { display: block !important; }
+
+  /* Dashboard: numbers first, then a compact body picture */
+  html body.app.app.app .content .lab { grid-template-columns: minmax(0, 1fr); }
+  html body.app.app.app .content .lab :is(.neo, .quad, .side) > * { min-width: 0; }
+  html body.app.app.app .content .lab .top { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+  html body.app.app.app .content .lab .top > * { min-width: 0; max-width: 100%; }
+  html body.app.app.app .content .lab .side { order: -1; width: 100%; }
+  html body.app.app.app .content .lab .stage { position: relative; min-height: 0; width: 100%; padding: 8px 0 34px; }
+  html body.app.app.app .content .lab .stage .fig { position: static; width: 100%; transform: none; }
+  html body.app.app.app .content .lab .tag { font-size: 11px; padding: 6px 9px; }
+  html body.app.app.app .content .lab h1 { font-size: 30px; }
+
+  /* Sign-in page: keep the theme button clear of the title */
+  body:not(.app) .theme-switch { position: absolute !important; top: 8px !important; right: 8px !important; left: auto !important; transform: none !important; translate: none !important; animation: none !important; }
+  /* Stop the sign-in artwork from widening the page */
+  html:has(body:not(.app)), html body:not(.app) { overflow-x: hidden !important; max-width: 100%; }
+  html body:not(.app) .holo { left: 0 !important; right: 0 !important; width: 100% !important; max-width: 100% !important; margin-inline: 0 !important; overflow: hidden !important; }
+  html body .login-shell > .brand .logo-box { margin: 0 auto 14px !important; }
+}
+
+/* Reports: five equal boxes; on small screens the last one fills its row */
+html body.app.app.app .content .stats-grid:has(> :nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  html body.app.app.app .content .stats-grid:has(> :nth-child(5):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html body.app.app.app .content .stats-grid > :nth-child(5):last-child { grid-column: 1 / -1; }
+}
+
+/* Small test labels on the dashboard picture, so they do not cover it on phones */
+@media (max-width: 600px) {
+  html body.app.app.app.app .content .lab .stage .fig .obj .tag { margin-top: 3px; padding: 2px 7px; gap: 4px; border-width: 1px; font-size: 10px; line-height: 1.4; }
+  html body.app.app.app.app .content .lab .stage .fig .obj .tag::before { width: 5px; height: 5px; flex: none; }
+  html body.app.app.app.app .content .lab .stage .fig .obj .tag::after { width: 1px; height: 4px; }
+}
+
+/* Phones: the three dashboard totals share one row without being cut off */
+@media (max-width: 600px) {
+  html body.app.app.app .content .lab dl:has(> .kpi) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-inline: 0; }
+  html body.app.app.app .content .lab dl > .kpi { min-width: 0; flex-direction: column; justify-content: center; text-align: center; gap: 2px; padding: 10px 6px; }
+}

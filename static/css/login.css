@@ -147,3 +147,11 @@ body:not(.splash) .holo .heart::before,body:not(.splash) .holo .heart::after{dis
 body.splash .holo{bottom:4vh}
 body.splash .holo .stage{height:92vh}
 @media(max-width:849px){body.splash .holo{bottom:0}body.splash .holo .stage{height:auto}}
+
+/* No logo block above the staff sign-in form. */
+body .login-shell header.brand,body header.brand{display:none !important}
+body .login-card .patient-link{display:block;padding:12px;border:1px solid rgba(15,118,110,.3);border-radius:999px;color:#0f766e;font-weight:600;text-decoration:none;font-size:13px}
+
+/* Hint under the body on the intro screen */
+.splash-hint{display:none}
+body.splash .splash-hint{display:block;position:fixed;left:50%;bottom:6px;translate:-50% 0;z-index:20;margin:0;padding:6px 14px;border-radius:999px;background:#0f766e;color:#fff;font:600 14px/1.3 system-ui,sans-serif;white-space:nowrap;pointer-events:none}

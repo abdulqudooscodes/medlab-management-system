@@ -25,7 +25,9 @@ document.addEventListener("DOMContentLoaded", function () {
         const photo = new Image();
         photo.alt = "";
         photo.onload = function () { s.replaceChildren(photo); };
-        photo.src = "/static/images/tests/" + (keys[rules.indexOf(r)] || "lab") + ".jpg";
+        const key = keys[rules.indexOf(r)] || "lab";
+        // Ask only for photos that are really there, so there are no 404 errors.
+        if ((document.body.dataset.photos || "").split(" ").includes(key)) photo.src = "/static/images/tests/" + key + ".jpg";
         return s;
     }
     document.querySelectorAll("[data-med]").forEach(function (el) { el.prepend(icon(el.dataset.med)); });

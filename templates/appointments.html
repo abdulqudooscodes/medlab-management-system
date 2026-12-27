@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Appointments | MEDLAB{% endblock %}
+{% block heading %}Appointments{% endblock %}
+{% block content %}
+<div class="card">
+<p>Mark a payment as Paid only after you see the money in your own account. A Transaction ID or screenshot is not proof.</p>
+<div class="table-container"><table>
+<thead><tr><th>Patient</th><th>Visit</th><th>Tests</th><th>Payment</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody>
+{% for r in rows %}
+<tr>
+<td>{{ r[1] }}<br>{{ r[2] or '' }}</td>
+<td>{{ r[3].strftime('%d %b %Y, %I:%M %p') }}</td>
+<td>{{ r[4] }}</td>
+<td>PKR {{ r[5] }}<br>{{ r[8] }}{% if r[6] %}<br>{{ r[6] }}: {{ r[7] }}{% endif %}{% if r[0] in proofs %}<br><a href="{{ url_for('payment_proof', appointment_id=r[0]) }}" target="_blank">View screenshot</a>{% endif %}</td>
+<td>{{ r[9] }}{% if problems.get(r[0]) %}<br><b style="color:#b91c1c">Call patient to change time: {{ problems[r[0]] }}</b>{% endif %}</td>
+<td><form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="id" value="{{ r[0] }}">
+{% if r[8] == 'Checking' %}
+<button class="primary-btn" name="action" value="paid">Paid</button>
+<button class="cancel-btn" name="action" value="reject">Reject payment</button>
+{% endif %}
+{% if r[9] == 'Requested' %}<button class="primary-btn" name="action" value="confirm">Confirm</button>{% endif %}
+{% if r[9] == 'Confirmed' and not r[10] %}
+<select name="specimen" aria-label="Specimen type">{% for s in ['Blood','Urine','Serum','Plasma','Stool','Other'] %}<option>{{ s }}</option>{% endfor %}</select>
+<button class="primary-btn" name="action" value="sample">Register sample</button>
+{% endif %}
+{% if r[9] != 'Cancelled' and not r[10] %}<button class="cancel-btn" name="action" value="cancel">Cancel</button>{% endif %}
+{% if r[10] %}<a class="cancel-btn" href="{{ url_for('sample_receipt', sample_id=r[10]) }}">Receipt</a>{% endif %}
+</form></td>
+</tr>
+{% else %}
+<tr><td colspan="6">No appointments yet.</td></tr>
+{% endfor %}
+</tbody></table></div>
+</div>
+{% endblock %}

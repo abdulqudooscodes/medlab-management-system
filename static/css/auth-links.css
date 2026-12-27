@@ -1,0 +1,5 @@
+.auth-links{display:flex;flex-direction:column;gap:10px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(128,140,160,.25);text-align:center}
+.auth-links a{display:block;padding:11px 14px;border-radius:999px;border:1px solid rgba(15,118,110,.3);color:#0f766e;font-weight:600;text-decoration:none}
+.auth-links a:hover{background:#0f766e;color:#fff}
+html[data-theme=dark] .auth-links a{color:#5eead4}
+html[data-theme=dark] .auth-links a:hover{color:#fff}

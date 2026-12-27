@@ -1,0 +1,205 @@
+/* One calm look for all three modes: flat surfaces, one accent colour. */
+html body.app.app.app .content :is(.card,.recent-section,.result-entry-section,.welcome,.box){
+  border-radius:16px!important;box-shadow:0 1px 3px rgba(15,31,51,.08)!important;
+  background-image:none!important;transform:none!important}
+html body.app.app.app .content .fold:not(.open){padding-top:16px!important;padding-bottom:16px!important;margin-bottom:12px!important}
+html body.app.app.app .content .fold:not(.open)>.fold-head{min-height:0;padding:0!important;border:0!important}
+html body.app.app.app .content form>.primary-btn{margin-top:8px;margin-bottom:16px}
+html body.app.app.app .content .admin-links a{color:inherit!important}
+/* Light */
+html:not([data-theme=dark]) body.app.app.app,html:not([data-theme=dark]) body.app.app.app .content{background:#f3f6f8!important}
+/* Dark */
+html[data-theme=dark]:not([data-glass]) body.app.app.app,html[data-theme=dark]:not([data-glass]) body.app.app.app .content{background:#0e1726!important}
+html[data-theme=dark]:not([data-glass]) body.app.app.app .content :is(.card,.recent-section,.result-entry-section,.welcome,.box){
+  background-color:#162235!important;border:1px solid #25344b!important}
+/* Glass: one soft gradient, no coloured blobs behind the text */
+html[data-glass] body.app.app.app{background:linear-gradient(160deg,#0b2e33,#0a1a26)!important;background-attachment:fixed!important}
+html[data-glass] body.app.app.app :is(.sidebar,.topbar,.content .card,.content .recent-section,.content .result-entry-section,.content .welcome,.content .box){
+  background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:none!important}
+html[data-glass] body.app.app.app .content form.card:not(td form),html[data-glass] body.app.app.app .content .recent-section form{box-shadow:none!important}
+html[data-glass] body.app.app.app .content .recent-section form{background:transparent!important;border:0!important}
+
+/* Side bar: round icons and a softer colour for the open page. */
+html body.app.app.app .sidebar nav :is(a,summary){border-radius:999px!important}
+html body.app.app.app .sidebar:not(:hover):not(:focus-within) nav :is(a,summary){
+  width:46px!important;height:46px!important;min-height:46px!important;margin:2px auto!important;padding:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important}
+html:not([data-theme=dark]) body.app.app.app .sidebar nav a.active{background:#dcefec!important;color:#0f5f59!important;box-shadow:none!important}
+html[data-theme=dark] body.app.app.app .sidebar nav a.active{background:rgba(45,212,191,.16)!important;color:#c4f5ed!important;box-shadow:none!important}
+
+/* Dashboard: extra charts */
+html body.app.page-dashboard .lab .left{display:grid;gap:16px;min-width:0;align-content:start}
+html body.app.page-dashboard .lab .left .stage{position:relative;top:0}
+.lab .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.lab .bars{display:flex;align-items:flex-end;gap:6px;margin-top:14px}
+.lab .bars>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px}
+.lab .bars i{display:block;width:70%;max-width:34px;min-height:3px;border-radius:6px 6px 0 0;background:#14877c}
+.lab .meter{display:flex;align-items:center;gap:14px;margin-top:12px}
+.lab .meter b{font-size:28px;font-weight:600}
+.lab .meter>div{flex:1;height:12px;border-radius:99px;background:rgba(127,140,160,.22);overflow:hidden}
+.lab .meter i{display:block;height:100%;background:#14877c}
+html[data-theme=dark] .lab .bars i,html[data-theme=dark] .lab .meter i{background:#2dbfae}
+
+/* Dashboard charts: transparent background, text follows the theme. */
+html body.app.app.app.page-dashboard .content .lab .box.chartbox.chartbox,
+html body.app.app.app.page-dashboard .content .lab .neo .nc{
+  background:transparent!important;box-shadow:none!important;border:1px solid rgba(127,140,160,.25)!important}
+html body.page-dashboard .lab .neo .nc,html body.page-dashboard .lab .neo h2{color:var(--txt)!important}
+html body.page-dashboard .lab .neo :is(small,p){color:var(--mute)!important}
+html body.page-dashboard .lab .neo text{fill:var(--mute)}
+html body.page-dashboard .lab .neo text.big{fill:#0e7490}
+html[data-theme=dark] body.page-dashboard .lab .neo text.big{fill:#22d3ee}
+html body.page-dashboard .lab .neo :is(.track,.grid){stroke:rgba(127,140,160,.25)}
+html body.page-dashboard .lab .neo .meter-row div{background:rgba(127,140,160,.22)}
+
+/* One blue and teal family for every chart, in every mode. */
+html body.app.app.app.page-dashboard .lab .bars i{background:linear-gradient(180deg,#19d3cf,#2f80ff)!important}
+html body.app.app.app.page-dashboard .lab #main path[stroke="#3b6fe0"]{stroke:#2f80ff}
+html body.app.app.app.page-dashboard .lab #main path[stroke="#8b96ad"]{stroke:#19d3cf}
+html body.app.app.app.page-dashboard .lab #main path[fill="#3b6fe01a"]{fill:#2f80ff;fill-opacity:.12}
+html body.app.app.app.page-dashboard .lab #main circle{stroke:#2f80ff}
+
+/* Glass modes: soft colour glows behind, and the same frosted panel for every card. */
+html[data-glass]{--a:#14b8a655;--b:#0891b244;--base:#08222a}
+html[data-glass=blue]{--a:#3b82f655;--b:#6366f144;--base:#0a1530}
+html[data-glass=grey]{--a:#94a3b844;--b:#64748b3d;--base:#141a24}
+html[data-glass] body.app.app.app.page-dashboard{
+  background:radial-gradient(ellipse 70% 60% at 15% 15%,var(--a),transparent 70%),
+    radial-gradient(ellipse 65% 65% at 90% 80%,var(--b),transparent 70%),var(--base)!important;
+  background-attachment:fixed!important}
+html[data-glass] body.app.app.app.page-dashboard .content{background:transparent!important}
+html[data-glass] body.page-dashboard::after{display:none!important}
+html[data-glass] body.app.app.app.page-dashboard .content .lab .box.box.box,
+html[data-glass] body.app.app.app.page-dashboard .content .lab .neo .nc.nc{
+  background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.04))!important;
+  border:1px solid rgba(255,255,255,.16)!important;border-radius:18px!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 32px rgba(0,0,0,.22)!important;
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+
+/* Notifications and calendar sit under the picture. */
+@media(max-width:1000px){
+  html body.app.page-dashboard .lab .left{display:contents}
+  body.page-dashboard .lab .top .side{order:1}
+  body.page-dashboard .lab .top .quad{order:2}}
+/* Light: every card, charts included, has the same soft white surface. */
+html:not([data-theme=dark]) body.app.app.app.page-dashboard .content .lab .box.box.box,
+html:not([data-theme=dark]) body.app.app.app.page-dashboard .content .lab .neo .nc.nc{
+  background:rgba(255,255,255,.75)!important;border:1px solid #e1e9ef!important;
+  border-radius:18px!important;box-shadow:0 2px 10px rgba(15,31,51,.05)!important}
+@media(max-width:1000px){html body.app.page-dashboard .lab .top .quad{width:100%!important;justify-self:stretch;grid-column:1/-1;grid-template-columns:minmax(0,1fr)}}
+
+/* Top bar: round date box and notification bell. */
+html body.app.app.app .topbar .top-date{border-radius:999px!important;padding-left:16px!important;padding-right:16px!important}
+.topbar .bell{position:relative;flex:none;--bg:#fff;--fg:#152536;--ln:#dde6ec;--row:#f1f5f8}
+html[data-theme=dark] .topbar .bell{--bg:#162235;--fg:#eef7ff;--ln:#2a3b55;--row:#1d2c44}
+.topbar .bell summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--ln);background:var(--bg);color:var(--fg)}
+.topbar .bell summary::-webkit-details-marker{display:none}
+.topbar .bell summary::after,.topbar .bell summary::before{display:none!important}
+.topbar .bell summary b{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;border-radius:99px;background:#e5484d;color:#fff;font-size:10px;line-height:17px;text-align:center}
+.topbar .bell .panel{position:absolute;right:0;top:48px;z-index:1000;width:320px;max-width:calc(100vw - 40px);padding:8px;border-radius:18px;border:1px solid var(--ln);background:var(--bg);color:var(--fg);box-shadow:0 20px 45px rgba(8,20,40,.22);text-align:left}
+.topbar .bell .panel header{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 10px;margin:0 0 4px;border-bottom:1px solid var(--ln)}
+.topbar .bell .panel header strong{font-size:14px}
+.topbar .bell .panel header small{font-size:11px;opacity:.65}
+.topbar .bell .panel a{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;color:var(--fg);text-decoration:none}
+.topbar .bell .panel a:hover,.topbar .bell .panel a:focus-visible{background:var(--row)}
+.topbar .bell .panel i{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.topbar .bell .panel span{flex:1;min-width:0;display:grid;gap:2px}
+.topbar .bell .panel span b{font-size:13px;font-weight:600}
+.topbar .bell .panel span small{font-size:11px;opacity:.65}
+.topbar .bell .panel em{flex:none;min-width:30px;padding:3px 8px;border-radius:99px;background:var(--row);font-style:normal;font-size:12px;font-weight:700;text-align:center}
+.topbar .bell .panel p{margin:0;padding:18px 10px;text-align:center;font-size:13px;opacity:.7}
+@media(max-width:768px){.topbar .bell{align-self:flex-start}.topbar .bell .panel{right:auto;left:0}}
+html[data-glass] .topbar .bell{--bg:#10272e;--ln:#ffffff33;--row:#ffffff14;--fg:#f2fffd}
+html[data-glass=blue] .topbar .bell{--bg:#12203f}
+html[data-glass=grey] .topbar .bell{--bg:#1c2330}
+
+/* Top bar box: fully round corners. */
+html body.app.app.app .main-content .topbar{border-radius:999px!important;padding-left:28px!important;padding-right:16px!important}
+@media(max-width:768px){html body.app.app.app .main-content .topbar{border-radius:24px!important;padding-left:16px!important}}
+
+/* Icons and status text without boxes. */
+html body.app.app.app .content .med-ico.med-ico{background:transparent!important;border:0!important;box-shadow:none!important}
+html body.app.app.app .content .tone.tone{background:transparent!important;border:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+/* Recent samples now sits in the chart grid. */
+html body.app.page-dashboard .lab .neo>.recent{grid-column:span 3;min-width:0}
+@media(max-width:700px){html body.app.page-dashboard .lab .neo>.recent{grid-column:1/-1}}
+/* Calendar: round mark on today. */
+html body.app.page-dashboard .lab .cal .today{justify-self:center;display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:50%!important}
+
+/* Smaller specimen and test icons, beside the name. */
+html body.app.app.app .content .med-ico.med-ico{width:18px!important;height:18px!important;min-width:18px!important;padding:0!important;margin:0 6px 0 0!important;display:inline-grid!important;place-items:center;vertical-align:middle}
+html body.app.app.app .content .med-ico.med-ico :is(svg,img){width:18px!important;height:18px!important;margin:0!important}
+
+/* Even card sizes: cards in a row match, and each chart sits in the middle of its card. */
+html body.app.page-dashboard .lab .neo .nc{display:flex;flex-direction:column}
+html body.app.page-dashboard .lab .neo .nc>[data-chart]{margin-block:auto}
+html body.app.page-dashboard .lab .neo>.chartbox{grid-column:span 3;min-width:0;display:flex;flex-direction:column;padding:18px}
+html body.app.page-dashboard .lab .neo>.chartbox .bars{margin-block:auto}
+@media(max-width:700px){html body.app.page-dashboard .lab .neo>.chartbox{grid-column:1/-1}}
+html body.app.page-dashboard .lab .neo>.recent{margin:0!important;align-self:stretch;height:auto!important}
+@media(max-width:1000px){html body.app.page-dashboard .lab .left>.neo{order:3;grid-column:1/-1;width:100%}}
+@media(min-width:1001px){
+  html body.app.page-dashboard .lab .top{align-items:stretch}
+  html body.app.page-dashboard .lab .top .side{display:flex;flex-direction:column}
+  html body.app.page-dashboard .lab .side>.quad{flex:1;grid-template-columns:minmax(0,1fr)}}
+/* Slightly smaller body picture; Lab progress fills the rest of the column. */
+@media(min-width:1001px){
+  html body.app.page-dashboard .lab .stage{min-height:610px}
+  html body.app.page-dashboard .lab .stage .fig{width:133%}
+  html body.app.page-dashboard .lab .top .left{display:flex;flex-direction:column;gap:16px}
+  html body.app.page-dashboard .lab .left>.neo{flex:1}}
+html body.app.page-dashboard .lab .neo{grid-auto-flow:row dense}
+
+/* One shape and one spacing for every dashboard box. */
+html body.app.app.app.page-dashboard .content .lab :is(.box.box.box,.neo .nc.nc){border-radius:28px!important}
+html body.app.page-dashboard .lab{gap:16px}
+html body.app.page-dashboard .lab :is(.neo,.side){gap:16px}
+@media(min-width:1001px){html body.app.page-dashboard .lab .top{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+html body.app.page-dashboard .lab .recent :is(thead th:first-child){border-radius:14px 0 0 14px}
+html body.app.page-dashboard .lab .recent :is(thead th:last-child){border-radius:0 14px 14px 0}
+
+/* Links and buttons: rounded pills that respond to the mouse. */
+html body.app.app.app.page-dashboard .content .lab nav a{display:inline-flex;align-items:center;gap:8px;padding:12px 22px!important;border-radius:999px!important;border:1px solid #0f766e55!important;transition:translate .2s,box-shadow .2s}
+html body.app.app.app.page-dashboard .content .lab nav a::after{content:"\2192";font-size:15px}
+html body.app.app.app.page-dashboard .content .lab nav a:is(:hover,:focus-visible),html body.app.app.app.page-dashboard .content .lab .tag:is(:hover){translate:0 -2px;box-shadow:0 10px 22px #0f766e33!important}
+html body.app.app.app.page-dashboard .content .lab .recent button{border-radius:999px!important;padding:8px 18px!important}
+html body.app.app.app .content .admin-links a{border-radius:22px}
+html body.app.app.app .content #look>a{display:inline-block;padding:11px 20px;border-radius:999px;border:1px solid #0f766e66;color:inherit;text-decoration:none;font-weight:600;font-size:13px}
+/* Pie and donut slices */
+.lab .neo .slice{stroke:#ffffffcc;stroke-width:2;transform-box:view-box;transform-origin:96px 100px;transition:scale .2s}
+.lab .neo .slice:hover{scale:1.05}
+html[data-theme=dark] .lab .neo .slice{stroke:#0f172a99}
+
+/* ===== Premium finish: one blue-teal brand, soft depth, calm detail. ===== */
+html{--brand:linear-gradient(135deg,#0d9488,#2563eb)}
+
+/* One brand colour for main actions. */
+html body.app.app.app .content .primary-btn,
+html body.app.app.app.page-dashboard .content .lab nav a:first-child,
+html body.app.app.app.page-dashboard .content .lab .cal .today,
+html body.app.app.app .sidebar a.active{background:var(--brand)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 10px 22px -8px #2563eb99!important}
+html body.app.app.app .sidebar a.active *{color:#fff!important}
+
+/* Title and totals. */
+html body.app.page-dashboard .lab h1{font-weight:600;letter-spacing:-2px}
+html body.app.page-dashboard .lab h1,html body.app.page-dashboard .lab dl strong{background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+html body.app.page-dashboard .lab dl{gap:10px}
+html body.app.page-dashboard .lab dl .kpi{min-width:92px;padding:12px 16px;border:1px solid #7f8ca02e;border-radius:20px;background:#ffffffb3;box-shadow:0 12px 28px -18px #0f1f3355}
+html body.app.page-dashboard .lab dl .kpi::before,html body.app.page-dashboard .lab dl .kpi::after{display:none}
+html body.app.page-dashboard .lab dl .kpi{border-top:1px solid #7f8ca02e!important}
+html body.app.page-dashboard .lab dl strong{display:block;font-weight:700}
+html body.app.page-dashboard .lab dt{font-weight:600;letter-spacing:.04em}
+html[data-theme=dark] body.app.page-dashboard .lab dl .kpi{background:#ffffff0d}
+
+/* Cards: layered shadow, gentle edge on mouse over, marked headings. */
+html body.app.app.app.page-dashboard .content .lab :is(.box.box.box,.neo .nc.nc){box-shadow:0 1px 2px #0f1f330d,0 18px 40px -24px #0f1f3355!important;transition:border-color .25s,box-shadow .25s}
+html body.app.app.app.page-dashboard .content .lab :is(.box.box.box,.neo .nc.nc):hover{border-color:#2563eb55!important;box-shadow:0 2px 4px #0f1f330d,0 26px 50px -24px #2563eb59!important}
+html body.app.page-dashboard .lab :is(.box,.nc) h2{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.2px}
+html body.app.page-dashboard .lab :is(.box,.nc) h2::before{content:"";flex:none;width:4px;height:17px;border-radius:9px;background:var(--brand)}
+
+/* Clear text: deeper button colours and darker glass, so words stand out in every mode. */
+html body.app.app.app.app.app.app.app :is(.primary-btn,.lab .cal .today,.content .lab nav a:first-child,.logout-button),
+html[data-glass] body.app.app.app.app.app.app.app .content .lab nav a:first-child{background:linear-gradient(135deg,#0f766e,#1d4ed8)!important;color:#fff!important;border-color:transparent!important}
+html[data-glass] body.app.app.app.app.app.app :is(.sidebar,.topbar,.content .card,.content .box,.content .recent-section,.content .result-entry-section,.content .welcome),
+html[data-glass] body .content.content .card{background-color:rgba(3,18,24,.62)!important}
+html[data-glass] body.app.app.app.app.app.app .content .test-status{background:#05262b!important}

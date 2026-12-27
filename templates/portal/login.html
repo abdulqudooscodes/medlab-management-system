@@ -1,0 +1,21 @@
+{% extends "portal/base.html" %}
+{% block title %}Patient Sign In | MEDLAB{% endblock %}
+{% block content %}
+<div class="card narrow">
+<h1>Patient Sign In</h1>
+<p>View and download your laboratory reports.</p>
+<form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="patient_id">Patient ID</label>
+<input type="text" id="patient_id" name="patient_id" inputmode="numeric" pattern="[0-9]{1,9}" maxlength="9" autocomplete="username" required>
+<label for="password">Password</label>
+<input type="password" id="password" name="password" autocomplete="current-password" required>
+<button type="submit">Sign In</button>
+</form>
+<nav class="auth-links">
+<a href="{{ url_for('portal.forgot') }}">Forgot password?</a>
+<a href="{{ url_for('portal.register') }}">New patient? Register here</a>
+<a href="{{ url_for('portal.signup') }}">I have an access code</a>
+</nav>
+</div>
+{% endblock %}

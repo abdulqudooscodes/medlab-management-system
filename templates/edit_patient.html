@@ -155,4 +155,19 @@
 
 </div>
 
+{% if current_user.role in ['admin', 'receptionist'] %}
+<div class="recent-section">
+    <h2>Patient Portal Access</h2>
+    <p>Give the patient a one-time code to sign up and see their reports. A new code also lets them reset a forgotten password. Check the patient's identity first.</p>
+    <form method="POST" action="{{ url_for('patient_access_code', patient_id=patient[0]) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="primary-btn">Generate Access Code</button>
+    </form>
+    {% set wa = session.pop('wa', None) %}
+    {% if wa and wa.id == patient[0] %}
+    <p><a class="primary-btn" href="{{ wa.url }}" target="_blank" rel="noopener">Send on WhatsApp</a></p>
+    {% endif %}
+</div>
+{% endif %}
+
 {% endblock %}

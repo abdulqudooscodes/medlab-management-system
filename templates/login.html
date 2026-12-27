@@ -254,8 +254,9 @@
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/dark.css') }}">
-<script>try{var t=localStorage.getItem('medlab-theme')||'light',d=document.documentElement.dataset;d.theme=t==='glass'?'dark':t;if(t==='glass')d.glass='1'}catch(e){}</script>
+<script>try{var t=localStorage.getItem('medlab-theme')||'light',d=document.documentElement.dataset;d.theme=t==='glass'?'dark':t;if(t==='glass')d.glass=localStorage.getItem('medlab-glass')||'teal'}catch(e){}</script>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/glass.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}">
 </head>
 
 
@@ -266,7 +267,7 @@
         <i class="orbit blue" aria-hidden="true"></i><i class="orbit red" aria-hidden="true"></i>
         <div class="stage" style="aspect-ratio:669/1404">
             <img src="{{ url_for('static', filename='images/login_body.webp') }}" alt="Human body showing the organs and blood circulation">
-            <button type="button" class="heart" style="left:43.53%;top:23.07%;width:16.22%;height:8.03%" aria-label="Open sign in" title="Click the heart to sign in">
+            <button type="button" class="heart" style="left:43.53%;top:23.07%;width:16.22%;height:8.03%" aria-label="Open sign in">
                 <img src="{{ url_for('static', filename='images/login_heart.webp') }}" alt="">
             </button>
             <canvas aria-hidden="true"></canvas>
@@ -415,6 +416,9 @@
 
             </form>
 
+            <p class="security-note">
+                <a class="patient-link" href="{{ url_for('portal.login') }}">Patient? View your reports</a>
+            </p>
 
             <!-- SECURITY INFORMATION -->
 
@@ -506,6 +510,8 @@
 
 <script src="{{ url_for('static', filename='js/mode.js') }}"></script>
 <script src="{{ url_for('static', filename='js/holo.js') }}"></script>
+<script src="{{ url_for('static', filename='js/contrast.js') }}"></script>
+<style>html[data-theme] body .login-card .submit-btn,html[data-theme] body .submit-btn.submit-btn{background:linear-gradient(135deg,#0f766e,#1d4ed8)!important;color:#fff!important}</style>
 </body>
 
 </html>

@@ -128,38 +128,21 @@
                                     >
 
 
-                                    <select
-                                        name="verifier_id"
-                                        required
-                                        aria-label="Select verifier for result {{ result[0] }}"
-                                    >
-
-                                        <option value="">
-                                            Select Verifier
-                                        </option>
-
-                                        {% for verifier in verifiers %}
-
-                                            <option value="{{ verifier[0] }}">
-
-                                                {{ verifier[1] }}
-                                                ({{ verifier[2] }})
-
-                                            </option>
-
-                                        {% endfor %}
-
-                                    </select>
-
-
-                                    <button
+<button
                                         type="submit"
                                         class="primary-btn"
-                                        {% if not verifiers %}disabled{% endif %}
                                     >
                                         Verify Result
                                     </button>
 
+                                </form>
+
+                                <form method="POST" action="{{ url_for('reject_result') }}" class="status-update-form" style="display:flex;gap:8px;align-items:center;margin-top:8px">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="result_id" value="{{ result[0] }}">
+                                    <input type="hidden" name="from" value="verification">
+                                    <input type="text" name="reason" minlength="5" maxlength="500" placeholder="Reason" style="width:150px;margin:0" aria-label="Reason for sending back result {{ result[0] }}" required>
+                                    <button type="submit" class="cancel-btn">Send Back</button>
                                 </form>
 
                             </td>

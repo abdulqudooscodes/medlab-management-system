@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block title %}Dashboard and animations{% endblock %}
+{% block heading %}Dashboard and animations{% endblock %}
+{% block content %}
+<form method="POST" id="look">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="card"><h2>Animations (whole project)</h2><p>Pick one to preview it on this page, then save.</p>
+<div class="look-anim">{% for key, item in animations.items() %}<label>{{ labels.get(key, item[0]) }}
+<select name="anim_{{ key }}" data-anim="{{ key }}">{% for o in item[1].split() %}<option value="{{ o }}" {% if motion.get(key) == o %}selected{% endif %}>{{ o|replace('-', ' ')|capitalize }}</option>{% endfor %}</select></label>{% endfor %}</div>
+<button type="button" class="primary-btn" id="replay">Play preview</button></div>
+
+<div class="card"><h2>Dashboard cards</h2><p>Untick a card to hide it. Click a round colour to choose one. A striped circle means Default, which follows the light, dark or glass mode.</p>
+<p><label>Height of all chart cards (px) <input type="number" class="px" name="height_all" value="{{ every }}" min="{{ low }}" max="{{ high }}" list="heights" placeholder="Default"></label><br>
+<small>{{ low }} to {{ high }}. For example 245 is small, 315 medium, 400 large. A number typed beside one card replaces this for that card. Leave empty for the default. Body picture ({{ own.picture[0] }} to {{ own.picture[1] }}) and Calendar ({{ own.calendar[0] }} to {{ own.calendar[1] }}) have their own boxes below.</small></p>
+<p class="look-live"><label>Live animation on all charts
+<select name="live_all"><option value="">Off</option>{% for v, n in live.items() if v != 'none' %}<option value="{{ v }}" {% if live_all == v %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+<label>Live animation speed
+<select name="live_speed">{% for v, p in pace.items() %}<option value="{{ v }}" {% if speed == v %}selected{% endif %}>{{ p[0] }}</option>{% endfor %}</select></label></p>
+<datalist id="heights"><option value="245"><option value="315"><option value="370"><option value="450"></datalist>
+<div class="scroll"><table class="look-table" data-plain>
+<thead><tr><th>Show</th><th>Card</th><th>Width</th><th>Height (px)</th><th>Live animation</th><th>Background</th><th>Text</th><th>Chart</th></tr></thead><tbody>
+{% for key, item in cards.items() %}{% set c = chosen.get(key, {}) %}
+<tr><td><input type="checkbox" name="show_{{ key }}" {% if not c.hide %}checked{% endif %} aria-label="Show {{ item[0] }}"></td>
+<td>{{ item[0] }}</td>
+<td>{% if item[1] in sizes %}<select name="size_{{ key }}" aria-label="Size of {{ item[0] }}">{% for v, n in sizes[item[1]].items() %}<option value="{{ v }}" {% if c.size == v %}selected{% endif %}>{{ n }}</option>{% endfor %}</select>{% else %}-{% endif %}</td>
+<td>{% if key in sized or key in own %}{% set lim = own.get(key, (low, high)) %}<input type="number" class="px" name="height_{{ key }}" value="{{ c.get('height', '') }}" min="{{ lim[0] }}" max="{{ lim[1] }}" title="{{ lim[0] }} to {{ lim[1] }}" list="heights" placeholder="Default" aria-label="Height of {{ item[0] }} in pixels">{% else %}-{% endif %}</td>
+<td>{% if key in moving %}<select name="live_{{ key }}" aria-label="Live animation of {{ item[0] }}"><option value="">Same as all</option>{% for v, n in live.items() %}<option value="{{ v }}" {% if c.live == v %}selected{% endif %}>{{ n }}</option>{% endfor %}</select>{% else %}-{% endif %}</td>
+{% for name, start in [('bg', '#ffffff'), ('text', '#152536'), ('chart', '#2f80ff')] %}
+<td>{% if not (name == 'chart' and item[1] in ['plain', 'picture', 'donut']) and not (name != 'chart' and item[1] == 'picture') %}<span class="pick"><input type="checkbox" name="use_{{ name }}_{{ key }}" {% if c.get(name) %}checked{% endif %} aria-label="Use own {{ name }} colour"><input type="color" name="{{ name }}_{{ key }}" value="{{ c.get(name, start) }}" aria-label="{{ name }} colour"></span>{% else %}-{% endif %}</td>{% endfor %}</tr>
+{% endfor %}</tbody></table></div></div>
+<button class="primary-btn">Save</button>
+<button class="primary-btn" name="reset" value="1">Restore default</button>
+<a href="{{ url_for('settings') }}">Back to settings</a>
+</form>
+<style>
+.look-anim{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.look-anim label{display:grid;gap:5px}
+.look-table td{vertical-align:middle}#look input.px{width:110px}.look-table input[type=checkbox]{width:auto}
+.look-table input[type=color]{width:46px;height:30px;padding:2px}
+.look-live{display:flex;flex-wrap:wrap;gap:16px}.look-live label{display:grid;gap:5px}
+.pick{display:flex;align-items:center;gap:8px}
+.pick>input{display:none}
+.swatch,.color-pop button,.color-pop label{width:30px;height:30px;min-width:0;min-height:0;padding:0;margin:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #8a99ad;cursor:pointer}
+.auto{background:repeating-linear-gradient(45deg,#fff 0 4px,#c3ced9 4px 8px)!important}
+.color-pop{position:absolute;z-index:1000;width:268px;padding:14px;display:grid;grid-template-columns:repeat(6,30px);gap:12px;border-radius:18px;background:#fff;box-shadow:0 18px 45px #08142840;border:1px solid #dde6ec}
+.color-pop[hidden]{display:none}
+.color-pop button:hover,.color-pop button:focus-visible,.color-pop label:hover{transform:scale(1.18)}
+.color-pop [aria-pressed=true]{box-shadow:0 0 0 3px #0f766e}
+.color-pop label{position:relative;display:block;overflow:hidden;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}
+.color-pop label input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+html[data-theme=dark] .color-pop{background:#162235;border-color:#2a3b55}
+</style>
+<script>
+(function () {
+  const form = document.getElementById("look"), body = document.body;
+  const colours = ("#ffffff #f1f5f9 #94a3b8 #475569 #1e293b #000000 " +
+    "#fee2e2 #f87171 #dc2626 #9f1239 #f472b6 #db2777 " +
+    "#ffedd5 #fb923c #ea580c #92400e #fde047 #eab308 " +
+    "#dcfce7 #4ade80 #16a34a #065f46 #2dd4bf #0f766e " +
+    "#dbeafe #22d3ee #0ea5e9 #2563eb #1e3a8a #6366f1 " +
+    "#ede9fe #a78bfa #7c3aed #4c1d95 #c026d3").split(" ");
+  function play() {
+    form.querySelectorAll("[data-anim]").forEach(function (s) { body.setAttribute("data-a-" + s.dataset.anim, s.value); });
+    form.querySelectorAll(".card").forEach(function (c) { c.style.animationName = "none"; void c.offsetWidth; c.style.animationName = ""; });
+  }
+  form.addEventListener("change", function (e) { if (e.target.matches("[data-anim]")) play(); });
+  document.getElementById("replay").addEventListener("click", play);
+
+  const pop = document.createElement("div");
+  pop.className = "color-pop";
+  pop.hidden = true;
+  body.appendChild(pop);
+  let open = null;
+  function paint(pick) {
+    const on = pick.children[0].checked, value = pick.children[1].value, dot = pick.children[2];
+    dot.classList.toggle("auto", !on);
+    dot.style.background = on ? value : "";
+    dot.title = on ? value : "Default";
+  }
+  function close() { pop.hidden = true; if (open) open.children[2].focus(); open = null; }
+  function choose(value) {
+    open.children[0].checked = !!value;
+    if (value) open.children[1].value = value;
+    paint(open);
+    close();
+  }
+  function add(value, name) {
+    const b = document.createElement("button"), on = open.children[0].checked;
+    b.type = "button";
+    b.title = name;
+    b.setAttribute("aria-label", name);
+    b.setAttribute("aria-pressed", value ? on && open.children[1].value === value : !on);
+    if (value) b.style.background = value; else b.className = "auto";
+    b.addEventListener("click", function () { choose(value); });
+    pop.appendChild(b);
+  }
+  function show(pick) {
+    open = pick;
+    pop.textContent = "";
+    add("", "Default");
+    colours.forEach(function (c) { add(c, c); });
+    const any = document.createElement("label"), input = document.createElement("input");
+    any.title = "Any other colour";
+    input.type = "color";
+    input.value = pick.children[1].value;
+    input.setAttribute("aria-label", "Any other colour");
+    input.addEventListener("change", function () { choose(input.value); });
+    any.appendChild(input);
+    pop.appendChild(any);
+    pop.hidden = false;
+    const r = pick.getBoundingClientRect();
+    pop.style.left = Math.max(8, Math.min(r.left + scrollX - 100, body.clientWidth - pop.offsetWidth - 8)) + "px";
+    pop.style.top = r.bottom + scrollY + 8 + "px";
+  }
+  form.querySelectorAll(".pick").forEach(function (pick) {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "swatch";
+    dot.setAttribute("aria-label", pick.children[1].getAttribute("aria-label"));
+    pick.appendChild(dot);
+    dot.addEventListener("click", function (e) { e.stopPropagation(); if (open === pick) close(); else show(pick); });
+    paint(pick);
+  });
+  pop.addEventListener("click", function (e) { e.stopPropagation(); });
+  document.addEventListener("click", function () { if (open) { pop.hidden = true; open = null; } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && open) close(); });
+})();
+</script>
+{% endblock %}

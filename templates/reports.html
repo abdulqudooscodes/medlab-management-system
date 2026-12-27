@@ -291,6 +291,16 @@
                                     Download PDF
                                 </a>
 
+                                {% if current_user.role == 'admin' %}
+                                <form method="POST" action="{{ url_for('reject_result') }}" class="status-update-form" style="display:flex;gap:8px;align-items:center;margin-top:8px">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="result_id" value="{{ report[0] }}">
+                                    <input type="hidden" name="from" value="reports">
+                                    <input type="text" name="reason" minlength="5" maxlength="500" placeholder="Reason" style="width:150px;margin:0" aria-label="Reason for sending back result {{ report[0] }}" required>
+                                    <button type="submit" class="cancel-btn">Send Back</button>
+                                </form>
+                                {% endif %}
+
                             </td>
 
                         </tr>

@@ -1,0 +1,22 @@
+{% extends "portal/base.html" %}
+{% block title %}Forgot Password | MEDLAB{% endblock %}
+{% block content %}
+<div class="card narrow">
+<h1>Forgot Password</h1>
+{% if can_send %}
+<p>Enter your account email. We will send you a reset code.</p>
+<form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="email">Email</label>
+<input type="email" id="email" name="email" maxlength="120" autocomplete="email" required>
+<button type="submit">Send Code</button>
+</form>
+{% else %}
+<p>Ask the lab reception for a new access code{% if lab.phone %} ({{ lab.phone }}){% endif %}, then set a new password.</p>
+{% endif %}
+<nav class="auth-links">
+<a href="{{ url_for('portal.signup') }}">I have a code</a>
+<a href="{{ url_for('portal.login') }}">Back to sign in</a>
+</nav>
+</div>
+{% endblock %}

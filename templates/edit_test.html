@@ -101,6 +101,31 @@
             </div>
 
 
+            <div class="form-group">
+                <label for="unit">Unit</label>
+                <input type="text" id="unit" name="unit" value="{{ test[6] or '' }}" maxlength="40">
+            </div>
+
+            <div class="form-group">
+                <label for="ref_male">Reference range (male)</label>
+                <input type="text" id="ref_male" name="ref_male" value="{{ test[7] or '' }}" maxlength="80">
+            </div>
+
+            <div class="form-group">
+                <label for="ref_female">Reference range (female)</label>
+                <input type="text" id="ref_female" name="ref_female" value="{{ test[8] or '' }}" maxlength="80">
+            </div>
+
+            <div class="form-group">
+                <label for="ref_child">Reference range (child)</label>
+                <input type="text" id="ref_child" name="ref_child" value="{{ test[9] or '' }}" maxlength="80">
+            </div>
+
+            <div class="form-group">
+                <label for="child_age">Child means younger than (years)</label>
+                <input type="number" id="child_age" name="child_age" value="{{ test[10] or '' }}" min="1" max="18">
+            </div>
+
             <!-- DESCRIPTION -->
 
             <div class="form-group">
