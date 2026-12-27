@@ -133,3 +133,7 @@ html body.app.app.app .content .stats-grid:has(> :nth-child(5):last-child) { gri
   html body.app.app.app .content .lab .top > .side > .quad { order: 5; }
   html body.app.app.app .content .lab .top > .left > .neo { order: 6; }
 }
+
+/* Dashboard: Patients, Samples and Active tests fill the whole row equally (all screens) */
+html body.app.app.app .content .lab header dl:has(> .kpi) { flex: 1 1 100%; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-inline: 0; }
+html body.app.app.app .content .lab header dl > .kpi { grid-column: auto; min-width: 0; justify-content: center; text-align: center; }
