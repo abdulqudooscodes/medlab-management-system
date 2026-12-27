@@ -3,6 +3,7 @@ from db import get_db_connection
 from core import app
 from chart_data import dashboard_data
 from organ_scan import organ_scan
+import dash_today  # registers dash_today() for the template
 
 
 # =========================================

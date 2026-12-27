@@ -87,7 +87,7 @@ body.page-dashboard .lab .cal{gap:1px;margin-top:8px}body.page-dashboard .lab .c
 {% set more = dashboard_charts(current_user.role) %}
 {% macro bars(title, note, rows) %}{% set top = rows|map(attribute=1)|max if rows else 0 %}
 <section data-card="value_month" class="box chartbox"><h2>{{ title }}</h2><small>{{ note }}</small>
- <div class="bars">{% for label, n in rows %}<div title="{{ label }}: {{ n }}"><b>{{ '{:,}'.format(n) if n else '' }}</b><i style="--h:{{ (100 * n / top)|round if top else 0 }};height:{{ (100 * n / top)|round if top else 0 }}px"></i><span>{{ label }}</span></div>{% endfor %}</div></section>{% endmacro %}
+<div class="bars">{% for label, n in rows %}<div title="{{ label }}: {{ n }}"><b>{{ '{:,}'.format(n) if n else '' }}</b><i style="--h:{{ (100 * n / top)|round if top else 0 }};height:{{ (100 * n / top)|round if top else 0 }}px"></i><span>{{ label }}</span></div>{% endfor %}</div></section>{% endmacro %}
 <div class="lab">
 <div class="top">
  <div class="left">
@@ -99,12 +99,13 @@ body.page-dashboard .lab .cal{gap:1px;margin-top:8px}body.page-dashboard .lab .c
 </div>
  <div class="side">
   <header data-card="kpis"><div><h1>Laboratory<br>Dashboard</h1><p>Welcome back, {{ current_user.full_name }}</p></div>
-   <dl>{% for l, v in [('Patients', statistics[0]), ('Samples', statistics[1]), ('Active tests', statistics[2])] %}<div class="kpi"><dd><strong>{{ v }}</strong></dd><dt>{{ l }}</dt></div>{% endfor %}</dl></header>
+   <dl>{% for l, v in [('Patients', statistics[0]), ('Samples', statistics[1]), ('Active tests', statistics[2]), ('Pending results', statistics[3])] %}<div class="kpi"><dd><strong>{{ v }}</strong></dd><dt>{{ l }}</dt></div>{% endfor %}</dl></header>
   {% if can_register %}<nav data-card="buttons"><a href="{{ url_for('patients') }}">Register patient</a><a href="{{ url_for('sample_management') }}">New sample</a></nav>{% endif %}
   <section data-card="monthly" class="box chartbox"><h2>Monthly work</h2><small>Samples collected and test results verified each month</small><svg id="main" viewBox="0 0 700 260" data-m="{{ x.months|tojson|forceescape }}"></svg>
    <p class="keys"><span style="--c:#2f80ff">Samples</span><span style="--c:#19d3cf">Verified test results</span></p></section><div class="quad"><section data-card="calendar" class="box"><h2 id="calTitle"></h2><small id="calDay"></small><div class="cal" id="cal"></div></section></div>
  </div>
 </div>
+{% include "today.html" %}
 <div class="neo">
  <section data-card="daily" class="nc wide"><h2>Samples, last 30 days</h2><small>Collected each day</small><div data-chart="daily"></div></section>
  <section data-card="progress" class="nc full"><h2>Lab progress</h2><small>All time</small><div data-chart="rings"></div></section>

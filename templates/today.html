@@ -1,0 +1,24 @@
+<style>
+html body.app.app.app.page-dashboard .content .lab .side header dl{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+html body.app.app.app.page-dashboard .content .lab .side header dl .kpi{width:auto!important;min-width:0!important}
+.lab .kpi{border-radius:18px;background:linear-gradient(135deg,#fff,#e3f5ea)!important}
+.lab .kpi:nth-child(2){background:linear-gradient(135deg,#fff,#ffe9d9)!important}
+.lab .kpi:nth-child(3){background:linear-gradient(135deg,#fff,#eae6fb)!important}
+.lab .kpi:nth-child(4){background:linear-gradient(135deg,#fff,#fbe4ee)!important}
+html[data-theme=dark] .lab .kpi{background:#132746!important}
+.daypanel{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:16px 0;position:relative;z-index:1}
+.daypanel section{background:var(--card,#fff);color:var(--txt,#152536);border-radius:20px;padding:18px;box-shadow:0 10px 26px #1b3a5a14}
+.daypanel h2{margin:0 0 10px;font-size:17px}
+.daypanel ul{display:block!important;list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}
+.daypanel li{width:auto;background:none!important;border-radius:0!important;margin:0;display:flex!important;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line,#e8eef3);font-size:13px}
+.daypanel li span{flex:1}.daypanel li em{font-style:normal;font-weight:700;color:#0f766e}
+html[data-theme=dark] .daypanel li em{color:#5eead4}
+</style>
+{% set t = dash_today(current_user.role) %}
+<div class="daypanel">
+ <section><h2>Today’s timeline</h2><ul>
+ {% for at, name, what, status in t.visits %}<li><b>{{ at }}</b><span>{{ name }} · {{ what }}</span><em>{{ status }}</em></li>
+ {% else %}<li>Nothing recorded for today yet.</li>{% endfor %}</ul></section>
+ <section><h2>Recent insights</h2><ul>
+ {% for line in t.insights %}<li>{{ line }}</li>{% else %}<li>Insights are not available right now.</li>{% endfor %}</ul></section>
+</div>
