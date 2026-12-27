@@ -143,3 +143,13 @@ html body.app.app.app .content .lab header dl > .kpi { grid-column: auto; min-wi
   html body.app.app.app .content .lab header dl:has(> .kpi) { max-width: 520px; gap: 12px; }
   html body.app.app.app .content .lab header dl > .kpi { padding: 14px 10px; }
 }
+
+/* Mobile: same logo as desktop */
+@media (max-width: 900px) {
+  html body.app.app.app .sidebar .brand .logo-box { width: 48px !important; height: 48px !important; overflow: hidden; }
+  html body.app.app.app .sidebar .brand .logo-box img {
+    position: absolute !important; width: 112px !important; height: 112px !important;
+    max-width: none !important; max-height: none !important;
+    left: -32px; top: -22px; margin: 0 !important;
+  }
+}
