@@ -184,3 +184,13 @@ html body .holo,html body .holo .stage,html body:not(.splash) .holo .heart{trans
 body:not(.splash) .holo .stage>img,body:not(.splash) .holo canvas,body:not(.splash) .holo .ring{transition:none!important}
 html body:not(.app):not(.splash) .holo{overflow:visible!important}
 html body:not(.splash) .holo .heart{animation:heart-thump 1.2s ease-in-out 2.4s infinite!important}
+
+/* Bigger heart, with a glow from its center that pulses with every beat */
+html body:not(.splash) .holo .heart{left:-40%!important;top:7%!important;width:180%!important;height:86%!important}
+html body:not(.splash) .holo .heart::before{content:"";display:block!important;position:absolute;inset:-8%;z-index:-1;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,40,65,.75),rgba(255,40,65,.4) 50%,rgba(255,40,65,0) 100%);animation:heart-light 1.2s ease-in-out 2.4s infinite both}
+@keyframes heart-light{0%,40%,100%{opacity:.35;transform:scale(.9)}10%{opacity:1;transform:scale(1.08)}20%{opacity:.55;transform:scale(.96)}30%{opacity:.85;transform:scale(1.03)}}
+@media(max-width:849px){
+ html body:not(.splash) .holo .stage{height:42vh!important;min-height:280px!important}
+ html body:not(.splash) .holo .heart{left:-46%!important;top:4%!important;width:192%!important;height:92%!important}
+}
+@media(prefers-reduced-motion:reduce){html body:not(.splash) .holo .heart::before{animation:none;opacity:.6}}
