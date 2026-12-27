@@ -122,3 +122,14 @@ html body.app.app.app .content .stats-grid:has(> :nth-child(5):last-child) { gri
   html body.app.app.app .content .lab dl:has(> .kpi) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-inline: 0; }
   html body.app.app.app .content .lab dl > .kpi { min-width: 0; flex-direction: column; justify-content: center; text-align: center; gap: 2px; padding: 10px 6px; }
 }
+
+/* Dashboard on phones: the body picture comes before "Monthly work" */
+@media (max-width: 900px) {
+  html body.app.app.app .content .lab .top > :is(.side, .left) { display: contents; }
+  html body.app.app.app .content .lab .top > .side > header { order: 1; }
+  html body.app.app.app .content .lab .top > .side > nav { order: 2; }
+  html body.app.app.app .content .lab .top > .left > .stage { order: 3; }
+  html body.app.app.app .content .lab .top > .side > [data-card="monthly"] { order: 4; }
+  html body.app.app.app .content .lab .top > .side > .quad { order: 5; }
+  html body.app.app.app .content .lab .top > .left > .neo { order: 6; }
+}
