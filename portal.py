@@ -13,6 +13,7 @@ from flask import (
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from appointments import add_portal_routes
+from patient_view import patient_view
 from db import get_db_connection
 from names import MESSAGE as ENGLISH_ONLY, clean_name, is_english_name
 from settings import load
@@ -316,7 +317,8 @@ def create_portal(build_report_pdf):
             """, (g.patient["patient_id"], RELEASED_STATUSES)).fetchall()
 
         results = [(*r[:3], readable(r[3]), *r[4:]) for r in results]
-        return render_template("portal/home.html", results=results)
+        return render_template("portal/home.html", results=results,
+                               **patient_view(session["portal_patient_id"], results))
 
     @portal.route("/report/<int:result_id>")
     def report(result_id):

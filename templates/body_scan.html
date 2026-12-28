@@ -1,132 +1,35 @@
-<!-- Body scanner: replaces the old dashboard picture -->
-<style>
-body.page-dashboard .lab .stage[data-card=picture]{position:relative;top:0;min-height:0;overflow:visible;padding:8px 0}
-.bs{--c:#14b8c4;width:100%;margin:0 auto;text-align:center;color:var(--txt,#152536)}
-body.page-dashboard .lab .stage[data-card=picture]{z-index:0}
-body.page-dashboard .lab .neo,body.page-dashboard .lab .side{position:relative;z-index:1}
-.bs-view{position:relative}
-.bs-tag{position:absolute;translate:64px -50%;white-space:nowrap;padding:6px 10px;border-radius:10px;background:var(--card,#fff);box-shadow:0 6px 18px #1b3a5a33;font:600 12px system-ui,sans-serif;pointer-events:none;z-index:2}
-.bs-tag::before{content:"";position:absolute;right:100%;top:50%;width:52px;border-top:1px dashed #14b8c4}
-.bs-tag.left{translate:calc(-100% - 64px) -50%}
-.bs-tag.left::before{right:auto;left:100%}
-.bs-zoomed .bs-tag{display:none}
-@media(max-width:600px){.bs-tag{display:none}}
-.bs-zoom img,.bs-line{pointer-events:none}
-.bs-zoomed img{opacity:.85}
-.bs-card,.bs svg.bs-ecg{position:relative;z-index:3}
-.bs-zoom{width:min(100%,240px);margin:0 auto;position:relative;transition:transform 1s cubic-bezier(.45,0,.25,1)}
-body.page-dashboard .lab .stage .bs .bs-zoom img{position:static;display:block;width:100%;height:auto;max-width:100%;transform:none;mix-blend-mode:normal}
-.bs-zoom svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.bs-line{position:absolute;left:4%;right:4%;top:0;height:3px;border-radius:9px;background:linear-gradient(90deg,transparent,#22e3f0 20% 80%,transparent);box-shadow:0 0 18px 4px #22d3ee99;pointer-events:none}
-.bs-line::after{content:"";position:absolute;left:8%;right:8%;bottom:3px;height:56px;background:linear-gradient(transparent,#22d3ee33)}
-.bs button.bs-spot{all:unset;position:absolute;width:13%;aspect-ratio:1;translate:-50% -50%;cursor:pointer;border-radius:50%}
-.bs-spot::before{content:"";position:absolute;inset:-25%;border-radius:50%;background:radial-gradient(closest-side,rgba(34,227,240,.95),rgba(34,227,240,.4) 55%,transparent);opacity:0;transition:opacity .4s}
-.bs-spot.on::before,.bs button.bs-spot:focus-visible::before,.bs button.bs-spot:hover::before{opacity:1}
-.bs-spot.on::before{animation:bs-beat 1.1s ease-in-out infinite}
-.bs-spot i{position:absolute;left:85%;top:15%;translate:-50% -50%;text-align:center;transition:scale 1s;min-width:18px;padding:0 5px;border-radius:99px;background:#e5484d;color:#fff;font:700 11px/18px system-ui,sans-serif;font-style:normal}
-@keyframes bs-beat{0%,100%{scale:.85}30%{scale:1.2}}
-.bs-zoomed .bs-spot i{scale:.5}
-.bs-card{max-width:370px;box-sizing:border-box;margin:12px auto 0;padding:12px 16px;min-height:66px;border-radius:18px;background:var(--card,#fff);box-shadow:0 12px 30px #1b3a5a26;text-align:left}
-.bs-card b{display:block;font-size:17px}
-.bs-card small{color:var(--mute,#73859a)}
-.bs-card ul{margin:8px 0 0;padding:0;list-style:none;font-size:13px}
-.bs-card li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid var(--line,#e8eef3)}
-.bs-card a{color:var(--c);font-weight:600;font-size:13px}
-.bs-card button{float:right;border:0;border-radius:99px;padding:5px 12px;background:var(--c);color:#fff;cursor:pointer;font:600 12px system-ui,sans-serif}
-.bs svg.bs-ecg{display:block;width:min(100%,370px);margin:8px auto 0;height:46px}
-.bs-ecg path{fill:none;stroke:var(--c);stroke-width:2;stroke-dasharray:90 310;animation:bs-ecg 2.4s linear infinite}
-.bs-ecg path.bs-base{opacity:.2;stroke-dasharray:none;animation:none}
-@keyframes bs-ecg{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
-@media(max-width:900px){.bs-zoom{width:min(100%,170px)}.bs-card,.bs svg.bs-ecg{width:min(100%,290px)}}
-@media(prefers-reduced-motion:reduce){.bs-line{display:none}.bs-zoom{transition:none}.bs-spot.on::before,.bs-ecg path{animation:none}.bs-zoom circle{display:none}}
-</style>
-<div class="bs" id="bs">
-  <div class="bs-view">
-    <div class="bs-zoom">
-      <img src="{{ url_for('static', filename='images/body_scan.webp') }}" alt="Human body with organs" width="700" height="1525">
-      <!-- glowing blood drops; the viewBox matches the picture -->
-      <svg viewBox="0 0 700 1525" aria-hidden="true"></svg>
-      <div class="bs-line"></div>
-    </div>
-  </div>
-  <div class="bs-card" aria-live="polite"></div>
-  <svg class="bs-ecg" viewBox="0 0 370 46" preserveAspectRatio="none" aria-hidden="true">
-    <path class="bs-base" d="M0 26H60l8-6 8 6h14l6 8 8-30 10 36 7-14h22l10-9 12 9h70l8-6 8 6h14l6 8 8-30 10 36 7-14h54"/>
-    <path pathLength="400" d="M0 26H60l8-6 8 6h14l6 8 8-30 10 36 7-14h22l10-9 12 9h70l8-6 8 6h14l6 8 8-30 10 36 7-14h54"/>
-  </svg>
+<!-- Organ viewer: big organ plus glass tiles -->
+<div class="og" id="og">
+  <section class="og-hero gcard">
+    <h2 class="og-name"></h2><small class="og-status"></small>
+    <div class="og-stage"><img alt=""><i style="left:30%;top:30%"></i><i style="left:70%;top:36%"></i><i style="left:52%;top:68%"></i></div>
+    <ul></ul><a href="{{ url_for('test_results') }}">Open test results</a>
+  </section>
+  <div class="og-tiles"></div>
 </div>
-<script type="application/json" id="bs-data">{{ organ_scan()|tojson }}</script>
+<script type="application/json" id="og-data">{{ organ_scan()|tojson }}</script>
 <script>
 (function () {
-  var box = document.getElementById("bs"), organs = JSON.parse(document.getElementById("bs-data").textContent);
-  var zoom = box.querySelector(".bs-zoom"), line = box.querySelector(".bs-line"), card = box.querySelector(".bs-card");
-  var svg = zoom.querySelector("svg"), results = "{{ url_for('test_results') }}";
-  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches, picked = null, shown = null, start = 0, spent = 0;
-
-  function el(tag, text, parent) { var e = document.createElement(tag); if (text) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+  var box = document.getElementById("og"), organs = JSON.parse(document.getElementById("og-data").textContent);
+  var path = "{{ url_for('static', filename='images/') }}", img = box.querySelector(".og-stage img");
+  var order = ["heart", "liver", "kidneys", "stomach", "brain", "lungs", "thyroid", "sugar", "urine", "blood"];
+  function el(tag, text, parent) { var e = document.createElement(tag); if (text) e.textContent = text; parent.appendChild(e); return e; }
+  function status(o) { return o.pending ? o.pending + " pending" : o.total ? "All done" : "No tests"; }
   function show(o) {
-    if (shown) shown.spot.classList.remove("on");
-    shown = o; o.spot.classList.add("on");
-    tag.textContent = o.name + " · " + o.pending + " pending";
-    tag.className = "bs-tag" + (o.x < 50 ? " left" : "");
-    tag.style.left = o.x + "%"; tag.style.top = o.y + "%";
-    card.textContent = "";
-    if (picked) { var back = el("button", "Back", card); back.type = "button"; back.onclick = reset; }
-    el("b", o.name, card);
-    el("small", o.pending ? o.pending + " pending of " + o.total + " tests" : o.total ? "All " + o.total + " tests done" : "No tests yet", card);
-    if (picked && o.list.length) {
-      var list = el("ul", "", card);
-      o.list.forEach(function (row) { var li = el("li", "", list); el("span", row[0] + " · " + row[1], li); el("span", row[2], li); });
-      el("a", "Open test results", card).href = results;
-    }
+    box.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b === o.button); b.setAttribute("aria-pressed", b === o.button); });
+    img.src = path + "organ_" + o.key + ".webp"; img.alt = o.name;
+    if (img.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) img.animate([{ opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1 }], { duration: 600, easing: "ease-out" });
+    box.querySelector(".og-name").textContent = o.name.split(" (")[0] + " tests";
+    box.querySelector(".og-status").textContent = status(o) + (o.total ? " of " + o.total : "");
+    var list = box.querySelector("ul"); list.textContent = "";
+    o.list.forEach(function (row) { var li = el("li", "", list); el("span", row[0] + " · " + row[1], li); el("small", row[2], li); });
   }
-  function reset() { picked = null; zoom.style.transform = ""; zoom.classList.remove("bs-zoomed"); line.style.opacity = ""; show(shown); }
-
-  var tag = el("span", "", zoom);
-  organs.forEach(function (o) {
-    var b = o.spot = el("button", "", zoom);
-    b.type = "button"; b.className = "bs-spot"; b.style.left = o.x + "%"; b.style.top = o.y + "%";
-    b.setAttribute("aria-label", o.name + ", " + o.pending + " pending tests");
-    if (o.pending) el("i", String(o.pending), b);
-    b.onclick = function () {
-      if (picked === o) return reset();
-      picked = o;
-      zoom.style.transformOrigin = o.x + "% 0";
-      zoom.style.transform = "translate(" + (50 - o.x) + "%,0) scale(1.5)";
-      zoom.classList.add("bs-zoomed");
-      line.style.opacity = 0;
-      show(o);
-    };
+  organs.sort(function (a, b) { return order.indexOf(a.key) - order.indexOf(b.key); }).forEach(function (o) {
+    var b = o.button = el("button", "", box.querySelector(".og-tiles")); b.type = "button"; b.className = "gcard";
+    var i = el("img", "", b); i.src = path + "organ_" + o.key + ".webp"; i.alt = ""; i.loading = "lazy";
+    el("span", o.name.split(" (")[0], b); el("small", status(o), b);
+    b.onclick = function () { show(o); };
   });
-  show(organs[2]);
-
-  /* red drops run along the arteries of the picture */
-  if (!calm) ["M318 250C250 280 200 330 180 420S120 640 80 780", "M382 250C450 280 500 330 520 420S580 640 620 780",
-              "M300 760C270 830 240 900 220 990", "M400 760C430 830 460 900 480 990"].forEach(function (d, i) {
-    for (var k = 0; k < 2; k++) {
-      var dot = document.createElementNS(svg.namespaceURI, "circle"), move = document.createElementNS(svg.namespaceURI, "animateMotion");
-      dot.setAttribute("r", "4"); dot.setAttribute("fill", "#ffd0d4"); dot.style.filter = "drop-shadow(0 0 5px #ff3b52)";
-      move.setAttribute("path", d); move.setAttribute("dur", "3s"); move.setAttribute("begin", (i * 0.4 + k * 1.5) + "s"); move.setAttribute("repeatCount", "indefinite");
-      dot.setAttribute("opacity", "0");
-      var seen = document.createElementNS(svg.namespaceURI, "set");
-      seen.setAttribute("attributeName", "opacity"); seen.setAttribute("to", "1"); seen.setAttribute("begin", move.getAttribute("begin"));
-      dot.appendChild(move); dot.appendChild(seen); svg.appendChild(dot);
-    }
-  });
-
-  /* the scan line travels from head to feet; each organ lights up as the line passes it */
-  var top = organs.slice().sort(function (a, b) { return a.y - b.y; });
-  if (!calm) requestAnimationFrame(function run(now) {
-    if (!start) start = now;
-    if (!picked) spent += now - start;
-    start = now;
-    var y = (spent % 11000) / 11000 * 100;
-    line.style.top = y + "%";
-    if (!picked) {
-      var passed = top.filter(function (o) { return o.y <= y + 1; }).pop();
-      if (passed && passed !== shown) show(passed);
-    }
-    requestAnimationFrame(run);
-  });
+  show(organs[0]);
 })();
 </script>

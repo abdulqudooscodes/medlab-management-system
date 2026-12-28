@@ -6,6 +6,7 @@ from db import get_db_connection
 # key, label, x%, y% on body_scan.webp, words found in a test name. First match wins.
 ORGANS = [
     ("thyroid", "Thyroid", 50, 17, r"thyroid|tsh|t3|t4|ft3|ft4"),
+    ("brain", "Brain", 50, 5, r"csf|brain|prolactin|cortisol"),
     ("lungs", "Lungs", 40, 24, r"sputum|afb|tuberculosis|tb|chest|lung"),
     ("heart", "Heart", 52.5, 27.5, r"lipid|cholesterol|triglycerides?|hdl|ldl|troponin|cardiac|ck-?mb"),
     ("liver", "Liver", 41, 33.5, r"lfts?|liver|bilirubin|alt|ast|sgpt|sgot|alkaline|hepatitis|hbsag|hcv|albumin"),

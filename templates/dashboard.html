@@ -88,24 +88,90 @@ body.page-dashboard .lab .cal{gap:1px;margin-top:8px}body.page-dashboard .lab .c
 {% macro bars(title, note, rows) %}{% set top = rows|map(attribute=1)|max if rows else 0 %}
 <section data-card="value_month" class="box chartbox"><h2>{{ title }}</h2><small>{{ note }}</small>
 <div class="bars">{% for label, n in rows %}<div title="{{ label }}: {{ n }}"><b>{{ '{:,}'.format(n) if n else '' }}</b><i style="--h:{{ (100 * n / top)|round if top else 0 }};height:{{ (100 * n / top)|round if top else 0 }}px"></i><span>{{ label }}</span></div>{% endfor %}</div></section>{% endmacro %}
+<style>
+body.app.page-dashboard,body.page-dashboard .content{background:radial-gradient(40% 50% at 15% 10%,#b7cbe0,transparent),radial-gradient(45% 55% at 85% 30%,#ecd9d0,transparent),linear-gradient(135deg,#d5dee8,#eef1f4)!important}
+html[data-theme=dark] body.app.page-dashboard,html[data-theme=dark] body.page-dashboard .content{background:radial-gradient(45% 55% at 80% 20%,#3a2440,transparent),linear-gradient(135deg,#0a192f,#10304a)!important}
+body.page-dashboard .lab{--card:#ffffffa8;--edge:#ffffffd0}html[data-theme=dark] body.page-dashboard .lab{--card:#10243fb0;--edge:#ffffff1f}
+.gcard,.neo .nc,html[data-theme=dark] .neo .nc{background:var(--card)!important;border:1px solid var(--edge)!important;border-radius:28px!important;box-shadow:0 18px 40px #1b3a5a1f!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:var(--txt)}
+.neo h2{color:var(--txt)}.neo text{fill:var(--mute)}.neo .track,.neo .grid{stroke:var(--line)}.neo .meter-row div{background:var(--line)}
+body.page-dashboard .lab .gl{display:grid;gap:18px;align-items:start;grid-template-columns:220px minmax(0,1fr) minmax(0,300px) 140px;grid-template-areas:"me hero side tiles"}
+.gl [data-card=picture],.gl .og{display:contents}
+.gl .gcard{padding:18px;min-width:0;box-sizing:border-box}
+.gl h1{margin:0;font-size:26px;color:var(--txt)}.gl h2{margin:0;font-size:19px}.gl small{color:var(--mute)}
+.gl-me{grid-area:me;display:grid;gap:12px}.gl-side{grid-area:side;display:grid;gap:16px;min-width:0}
+.gl-me .kpi{display:flex!important;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);grid-column:auto!important}
+body.page-dashboard .lab .gl .kpi img{width:46px;height:46px}.gl .kpi strong{display:block;font-size:26px}
+.gl-me a{display:block;margin-top:8px;padding:11px;border-radius:99px;background:#155e8a;color:#fff;text-align:center;text-decoration:none;font-weight:600;font-size:13px}
+.og-hero{grid-area:hero}
+.og-stage{position:relative;width:100%;max-width:620px;margin:8px auto;aspect-ratio:1}
+body.page-dashboard .lab .gl .og-stage img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 30px #1b2a4a4d);animation:og-float 4s ease-in-out infinite alternate}
+@keyframes og-float{to{translate:0 -12px}}
+.og-stage i{position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 9px #ffffff80;animation:og-dot 1.8s infinite}
+@keyframes og-dot{50%{box-shadow:0 0 0 15px #ffffff1a}}
+.og ul{margin:0 0 10px;padding:0;list-style:none;font-size:13px}.og li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.og-hero a{color:#0f8794;font-weight:600;font-size:13px}
+.og-tiles{grid-area:tiles;display:grid;gap:12px;max-height:980px;overflow-y:auto;padding:2px}
+.gl .og-tiles button{display:block;cursor:pointer;padding:10px 6px;text-align:center;font:600 13px inherit;color:var(--txt);transition:translate .2s}
+.gl .og-tiles button:hover{translate:0 -3px}.gl .og-tiles button.on{background:#ffffff!important;outline:2px solid #155e8a}
+html[data-theme=dark] .gl .og-tiles button.on{background:#1d4268!important}
+body.page-dashboard .lab .gl .og-tiles img{display:block;width:88px;height:88px;margin:0 auto 4px;object-fit:contain}
+.og-tiles span,.og-tiles small{display:block}
+.gl-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:1350px){body.page-dashboard .lab .gl{grid-template-columns:220px minmax(0,1fr) 130px;grid-template-areas:"me hero tiles" "side side side"}.gl-side{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
+@media(max-width:800px){body.page-dashboard .lab .gl{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "tiles" "me" "side"}
+.og-tiles{grid-auto-flow:column;grid-auto-columns:112px;overflow-x:auto}.gl-side{grid-template-columns:minmax(0,1fr)}}
+.gl-admin a{align-items:center;color:var(--txt);text-decoration:none}.gl-admin a span{flex:1}body.page-dashboard .lab .gl-admin img{width:36px;height:36px}
+@media(prefers-reduced-motion:reduce){body.page-dashboard .lab .gl .og-stage img,.og-stage i{animation:none}}
+/* layout: one clean screen on top, equal cards below */
+body.page-dashboard .lab .gl{align-items:stretch;grid-template-columns:250px minmax(0,1fr) 270px;grid-template-areas:"me hero tiles" "side side side"}
+.gl-me{align-content:space-between}.gl h1{font-size:24px;line-height:1.25}
+.gl-me nav{display:grid;gap:8px}.gl-me a{margin:0}
+.og-hero{display:flex;flex-direction:column}.og-stage{flex:none;max-width:600px;margin:auto}.og ul{margin-top:8px}
+.og-tiles{grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,1fr);max-height:none;overflow:visible}
+body.page-dashboard .lab .gl .og-tiles img{width:78px;height:78px}
+.gl-side{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;align-items:stretch}
+.gl-side>*{grid-column:span 2}.gl-side>[data-card=monthly]{grid-column:span 4}
+.gl-side>div .daypanel{margin:0;display:grid;gap:18px;height:100%}
+body.page-dashboard .lab .gl-side #main{max-height:none;height:auto}.gl-side #main text{font-size:15px}
+@media(max-width:1200px){body.page-dashboard .lab .gl{grid-template-columns:minmax(0,1fr) 230px;grid-template-areas:"hero tiles" "me me" "side side"}.gl-side>*,.gl-side>[data-card=monthly]{grid-column:span 3}}
+@media(max-width:800px){body.page-dashboard .lab .gl{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "tiles" "me" "side"}
+.og-tiles{grid-template-columns:repeat(5,104px);grid-template-rows:auto auto;grid-auto-flow:row;overflow-x:auto}
+.gl-side>*,.gl-side>[data-card=monthly]{grid-column:1/-1}}
+/* glass window like the reference: profile, organ, charts beside it, tiles outside */
+body.page-dashboard .lab .gl{gap:14px;padding:16px 150px 16px 16px;position:relative;border-radius:38px;background:linear-gradient(135deg,#ffffff80,#ffffff40);border:1px solid var(--edge);box-shadow:0 40px 80px -30px #1b2a4a55;grid-template-columns:210px minmax(0,1fr) 290px;grid-template-areas:"me tabs tabs" "me hero side"}
+.gl-tabs{grid-area:tabs;display:flex;gap:10px}.gl-tabs a{flex:1;padding:9px;border-radius:99px;background:#ffffff70;color:var(--txt);text-align:center;text-decoration:none;font-size:13px;font-weight:600}.gl-tabs a.on{background:#fff;color:#152536}
+.gl-me{align-content:start;gap:16px}
+.og-hero{border:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.og-stage{width:100%;margin:auto}.og-stage::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(closest-side,#fff 30%,#ffffff55 75%,transparent);border:1px solid var(--edge)}
+html[data-theme=dark] .og-stage::before{background:radial-gradient(closest-side,#2a5175,#1d426833 75%,transparent)}
+body.page-dashboard .lab .gl .og-stage img{position:relative}
+.gl .og-tiles{grid-area:auto;position:absolute;top:16px;right:14px;bottom:16px;width:122px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;overflow-x:hidden}
+.gl .og-tiles button{flex:none}
+body.page-dashboard .lab .gl .og-tiles img{width:84px;height:84px}
+.gl-side{grid-area:side;display:flex;flex-direction:column;gap:14px;height:0;min-height:100%;overflow-y:auto}.gl-side>*{flex:none}
+.gl-side>div .daypanel{height:auto;gap:14px}
+@media(max-width:1200px){body.page-dashboard .lab .gl{grid-template-columns:minmax(0,1fr) 270px;grid-template-areas:"tabs tabs" "hero side" "me me"}}
+@media(max-width:800px){body.page-dashboard .lab .gl{padding:10px;grid-template-columns:minmax(0,1fr);grid-template-areas:"tabs" "hero" "tiles" "me" "side"}
+.gl-tabs{overflow-x:auto}.gl-tabs a{flex:none;padding:9px 16px}
+.gl .og-tiles{grid-area:tiles;position:static;width:auto;flex-direction:row;overflow-x:auto}.gl .og-tiles button{width:108px}
+.gl-side{height:auto;min-height:0;overflow:visible}}
+</style>
 <div class="lab">
-<div class="top">
- <div class="left">
- <div class="stage" data-card="picture">{% include "body_scan.html" %}</div>
- <div class="neo"><section data-card="recent" class="box recent" style="grid-column:1/-1!important"><h2>Recent samples</h2><div class="scroll"><table>
- <thead><tr><th>Code</th><th>Patient</th><th>Specimen</th><th>Status</th><th>Collected</th></tr></thead><tbody>
- {% for r in recent_samples %}<tr><td>{{ r[0] }}</td><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td>{{ r[3] }}</td><td>{{ r[4].strftime('%d %b %Y, %H:%M') if r[4] else '-' }}</td></tr>
- {% else %}<tr><td colspan="5">No samples yet</td></tr>{% endfor %}</tbody></table></div></section></div>
-</div>
- <div class="side">
-  <header data-card="kpis"><div><h1>Laboratory<br>Dashboard</h1><p>Welcome back, {{ current_user.full_name }}</p></div>
-   <dl>{% for l, v in [('Patients', statistics[0]), ('Samples', statistics[1]), ('Active tests', statistics[2]), ('Pending results', statistics[3])] %}<div class="kpi"><dd><strong>{{ v }}</strong></dd><dt>{{ l }}</dt></div>{% endfor %}</dl></header>
-  {% if can_register %}<nav data-card="buttons"><a href="{{ url_for('patients') }}">Register patient</a><a href="{{ url_for('sample_management') }}">New sample</a></nav>{% endif %}
-  <section data-card="monthly" class="box chartbox"><h2>Monthly work</h2><small>Samples collected and test results verified each month</small><svg id="main" viewBox="0 0 700 260" data-m="{{ x.months|tojson|forceescape }}"></svg>
-   <p class="keys"><span style="--c:#2f80ff">Samples</span><span style="--c:#19d3cf">Verified test results</span></p></section><div class="quad"><section data-card="calendar" class="box"><h2 id="calTitle"></h2><small id="calDay"></small><div class="cal" id="cal"></div></section></div>
+<div class="gl">
+ <nav class="gl-tabs">{% set role = current_user.role %}<a class="on" href="{{ url_for('home') }}">Dashboard</a><a href="{{ url_for('patients') }}">Patients</a><a href="{{ url_for('sample_management') }}">Samples</a><a href="{{ url_for('test_results') }}">Test results</a><a href="{{ url_for('reports') }}">Reports</a>{% if role == 'admin' %}<a href="{{ url_for('user_management') }}">Users</a><a href="{{ url_for('settings') }}">Settings</a>{% endif %}</nav>
+ <header data-card="kpis" class="gcard gl-me"><h1>Hello, {{ current_user.full_name }}!</h1><small>{{ {'admin':'Admin control room','viewer':'Lab overview · read only','receptionist':'Reception desk','technician':'Testing bench'}.get(current_user.role, 'Your laboratory today') }}</small><div class="kpi"><img src="{{ url_for('static', filename='images/organ_heart.webp') }}" alt=""><div><strong>{{ statistics[0] }}</strong><small>Patients</small></div></div><div class="kpi"><img src="{{ url_for('static', filename='images/organ_blood.webp') }}" alt=""><div><strong>{{ statistics[1] }}</strong><small>Samples</small></div></div><div class="kpi"><img src="{{ url_for('static', filename='images/obj2_light.png') }}" alt=""><div><strong>{{ statistics[2] }}</strong><small>Active tests</small></div></div><div class="kpi"><img src="{{ url_for('static', filename='images/organ_urine.webp') }}" alt=""><div><strong>{{ statistics[3] }}</strong><small>Pending results</small></div></div>
+  {% if can_register %}<nav data-card="buttons"><a href="{{ url_for('patients') }}">Register patient</a><a href="{{ url_for('sample_management') }}">New sample</a></nav>{% endif %}</header>
+ <div data-card="picture">{% include "body_scan.html" %}</div>
+ <div class="gl-side">
+  {% if current_user.role == 'admin' %}<section class="gcard gl-admin"><h2>Admin actions</h2>{% for label, page, pic in [('Verify results','result_verification','organ_blood'),('Manage tests','test_management','organ_sugar'),('Appointments','appointments','organ_brain'),('Users','user_management','organ_heart')] %}<a class="gl-row" href="{{ url_for(page) }}"><img src="{{ url_for('static', filename='images/' ~ pic ~ '.webp') }}" alt=""><span>{{ label }}</span><b>›</b></a>{% endfor %}</section>{% endif %}
+  <section data-card="monthly" class="gcard chartbox"><h2>Monthly work</h2><small>Samples and verified results</small><svg id="main" viewBox="0 0 700 260" data-m="{{ x.months|tojson|forceescape }}"></svg>
+   <p class="keys"><span style="--c:#2f80ff">Samples</span><span style="--c:#19d3cf">Verified</span></p></section>
+  <div>{% include "today.html" %}</div>
+  <section class="gcard"><h2>Sample journey</h2>{% for name, color in stages %}<div class="gl-row"><span>{{ name }}</span><b>{{ counts.get(name, 0) }}</b></div>{% endfor %}</section>
+  <section data-card="recent" class="gcard"><h2>Recent samples</h2>{% for r in recent_samples[:6] %}<div class="gl-row"><span>{{ r[1] }}<br><small>{{ r[0] }} · {{ r[2] }}</small></span><small>{{ r[3] }}</small></div>{% else %}<p>No samples yet</p>{% endfor %}</section>
+  <section data-card="calendar" class="gcard"><h2 id="calTitle"></h2><small id="calDay"></small><div class="cal" id="cal"></div></section>
  </div>
 </div>
-{% include "today.html" %}
 <div class="neo">
  <section data-card="daily" class="nc wide"><h2>Samples, last 30 days</h2><small>Collected each day</small><div data-chart="daily"></div></section>
  <section data-card="progress" class="nc full"><h2>Lab progress</h2><small>All time</small><div data-chart="rings"></div></section>
@@ -129,6 +195,7 @@ body.page-dashboard .lab .cal{gap:1px;margin-top:8px}body.page-dashboard .lab .c
 
 {% block scripts %}
 <script src="{{ url_for('static', filename='js/dashboard-charts.js') }}"></script>
+<script src="{{ url_for('static', filename='js/fx.js') }}"></script>
 <script>
 (function () {
   const now = new Date(), y = now.getFullYear(), m = now.getMonth();
