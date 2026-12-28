@@ -14,7 +14,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from appointments import add_portal_routes
 from patient_view import patient_view
-from people import send_photo
+from people import patient_avatar, read_photo, send_photo
 from db import get_db_connection
 from names import MESSAGE as ENGLISH_ONLY, clean_name, is_english_name
 from settings import load
@@ -46,7 +46,8 @@ def create_portal(build_report_pdf):
 
         with get_db_connection() as connection:
             row = connection.execute("""
-                SELECT p.full_name, a.password_hash
+                SELECT p.full_name, a.password_hash, p.gender, p.date_of_birth,
+                       EXISTS (SELECT 1 FROM patient_photos f WHERE f.patient_id = a.patient_id)
                 FROM patient_portal a
                 JOIN patients p ON p.patient_id = a.patient_id
                 WHERE a.patient_id = %s
@@ -57,7 +58,12 @@ def create_portal(build_report_pdf):
             session.clear()
             return redirect(url_for("portal.login"))
 
-        g.patient = {"patient_id": patient_id, "full_name": row[0]}
+        # Own picture first; else a sample portrait for adults; else initials.
+        born, today = row[3], date.today()
+        adult = not born or today.year - born.year - ((today.month, today.day) < (born.month, born.day)) >= 18
+        photo = (url_for("portal.photo", v=secrets.token_hex(4)) if row[4]
+                 else patient_avatar(row[2]) if adult else None)
+        g.patient = {"patient_id": patient_id, "full_name": row[0], "photo": photo, "own_photo": row[4]}
         return None
 
     def sign_in(patient_id, password_hash):
@@ -293,6 +299,40 @@ def create_portal(build_report_pdf):
                     flash("Unable to sign in right now. Please try again.", "error")
 
         return render_template("portal/login.html")
+
+    @portal.route("/photo", methods=["GET", "POST"])
+    def photo():
+        # Always the signed-in patient's own picture, never an ID from the request.
+        patient_id = g.patient["patient_id"]
+        if request.method == "GET":
+            with get_db_connection() as connection:
+                row = connection.execute(
+                    "SELECT kind, image FROM patient_photos WHERE patient_id = %s", (patient_id,)).fetchone()
+            if not row:
+                abort(404)
+            return current_app.response_class(
+                bytes(row[1]), mimetype=row[0],
+                headers={"X-Content-Type-Options": "nosniff", "Cache-Control": "private, no-store"})
+
+        if request.form.get("remove"):
+            with get_db_connection() as connection:
+                connection.execute("DELETE FROM patient_photos WHERE patient_id = %s", (patient_id,))
+            flash("Your picture was removed.", "success")
+            return redirect(url_for("portal.home"))
+
+        try:
+            picture = read_photo(request.files.get("photo"))
+        except ValueError:
+            picture = None
+        if not picture:
+            flash("Please choose a JPG, PNG or WEBP picture smaller than 1 MB.", "error")
+            return redirect(url_for("portal.home"))
+        with get_db_connection() as connection:
+            connection.execute(
+                "INSERT INTO patient_photos VALUES (%s,%s,%s) ON CONFLICT (patient_id) "
+                "DO UPDATE SET kind = EXCLUDED.kind, image = EXCLUDED.image", (patient_id, *picture))
+        flash("Your picture was saved.", "success")
+        return redirect(url_for("portal.home"))
 
     @portal.route("/logout", methods=["POST"])
     def logout():

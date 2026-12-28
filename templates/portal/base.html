@@ -74,7 +74,30 @@ html[data-glass] .glass-colors{display:flex}
 <main class="content">
 {% if g.patient %}
 <div class="head">
-<div class="avatar" aria-hidden="true">{{ initials(g.patient.full_name) }}</div>
+<form method="POST" action="{{ url_for('portal.photo') }}" enctype="multipart/form-data" id="photoForm" style="margin:0;display:grid;justify-items:center;gap:4px">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="photoFile" title="Change your picture" style="margin:0;cursor:pointer">{% if g.patient.photo %}<img class="avatar" src="{{ g.patient.photo }}" alt="Your picture" style="object-fit:cover;padding:0">{% else %}<div class="avatar">{{ initials(g.patient.full_name) }}</div>{% endif %}</label>
+<input type="file" id="photoFile" name="photo" accept="image/jpeg,image/png,image/webp" hidden>
+<label for="photoFile" style="margin:0;cursor:pointer;font-size:12px;text-decoration:underline">{{ 'Change photo' if g.patient.own_photo else 'Add photo' }}</label>
+{% if g.patient.own_photo %}<button type="submit" name="remove" value="1" style="all:unset!important;cursor:pointer!important;font-size:12px!important;text-decoration:underline!important">Remove</button>{% endif %}
+</form>
+<script>
+/* Shrink large phone pictures before upload, then send straight away. */
+document.getElementById("photoFile").addEventListener("change", async function () {
+  var input = this, file = input.files[0];
+  if (!file) return;
+  try {
+    var pic = await createImageBitmap(file), side = Math.min(pic.width, pic.height), c = document.createElement("canvas");
+    c.width = c.height = 512;
+    c.getContext("2d").drawImage(pic, (pic.width - side) / 2, (pic.height - side) / 2, side, side, 0, 0, 512, 512);
+    var blob = await new Promise(function (done) { c.toBlob(done, "image/jpeg", 0.85); });
+    var box = new DataTransfer();
+    box.items.add(new File([blob], "photo.jpg", { type: "image/jpeg" }));
+    input.files = box.files;
+  } catch (e) { /* send the original; the server checks it */ }
+  input.form.submit();
+});
+</script>
 <div class="id"><div class="who">{{ g.patient.full_name }}</div><div class="pid">Patient ID {{ g.patient.patient_id }}</div></div>
 <nav>
 <a href="{{ url_for('portal.home') }}"{% if request.endpoint == 'portal.home' %} aria-current="page"{% endif %}>My reports</a>

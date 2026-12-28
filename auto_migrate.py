@@ -5,7 +5,7 @@ from pathlib import Path
 
 from db import direct_connection
 
-FILES = ["schema", "migrate_v2", "migrate_v3", "migrate_v4", "migrate_v5", "migrate_v6", "migrate_v7", "migrate_v8", "migrate_v9", "migrate_v10", "migrate_v11"]
+FILES = ["schema", "migrate_v2", "migrate_v3", "migrate_v4", "migrate_v5", "migrate_v6", "migrate_v7", "migrate_v8", "migrate_v9", "migrate_v10", "migrate_v11", "migrate_v12"]
 
 
 def run():
