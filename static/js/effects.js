@@ -3,9 +3,9 @@
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const style = document.createElement("style");
     style.textContent =
-        ".fx-ring{position:fixed;width:36px;height:36px;margin:-18px 0 0 -18px;border:2px solid #14b8c4;border-radius:50%;pointer-events:none;z-index:9998}" +
-        ".fx-tip{position:fixed;translate:0 -50%;padding:5px 11px;border-radius:8px;background:#102a43;color:#fff;font:600 12px system-ui,sans-serif;pointer-events:none;z-index:9999}" +
-        ".flash-success{position:fixed!important;left:50%;bottom:24px;translate:-50% 0;width:max-content;max-width:90vw;z-index:9997;box-shadow:0 14px 34px #0a173340}" +
+        ".fx-ring{position:fixed;width:36px;height:36px;margin:-18px 0 0 -18px;border:2px solid #61b2aa;border-radius:50%;pointer-events:none;z-index:9998}" +
+        ".fx-tip{position:fixed;translate:0 -50%;padding:5px 11px;border-radius:8px;background:#112b34;color:#fff;font:600 12px system-ui,sans-serif;pointer-events:none;z-index:9999}" +
+        ".flash-success{position:fixed!important;left:50%;bottom:24px;translate:-50% 0;width:max-content;max-width:90vw;z-index:9997;box-shadow:0 14px 34px #08182040}" +
         "::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}";
     document.head.appendChild(style);
 

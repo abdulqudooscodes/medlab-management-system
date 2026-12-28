@@ -2,7 +2,7 @@
   var holder = document.getElementById("chart-data");
   if (!holder) return;
   var data = JSON.parse(holder.textContent), ns = "http://www.w3.org/2000/svg";
-  var COLORS = ["#2f80ff", "#19d3cf", "#8b6cff", "#ffb648", "#ff6b8a", "#5ad67d"];
+  var COLORS = ["#1f5f63", "#4ca7a1", "#a6d6c9", "#0d2b36", "#e0a458", "#d9776a"];
 
   function el(parent, tag, attrs, text) {
     var svg = tag.charAt(0) === "@";
@@ -137,8 +137,8 @@
   var defs = el(el(document.body, "@svg", { width: 0, height: 0, style: "position:absolute" }), "@defs");
   [["neo", 1, 1], ["fade", .5, .03]].forEach(function (g) {
     var grad = el(defs, "@linearGradient", { id: g[0], x1: 0, y1: 0, x2: 0, y2: 1 });
-    el(grad, "@stop", { offset: 0, "stop-color": "#19d3cf", "stop-opacity": g[1] });
-    el(grad, "@stop", { offset: 1, "stop-color": "#2f80ff", "stop-opacity": g[2] });
+    el(grad, "@stop", { offset: 0, "stop-color": "#89c7bc", "stop-opacity": g[1] });
+    el(grad, "@stop", { offset: 1, "stop-color": "#3b8c89", "stop-opacity": g[2] });
   });
   document.querySelectorAll("[data-chart]").forEach(function (box) {
     var key = box.dataset.chart, rows = data[key];

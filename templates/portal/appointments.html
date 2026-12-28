@@ -19,8 +19,9 @@
 <div>
 <div class="card">
 <h2>When would you like to come?</h2>
-{% if doctors %}<label for="doctor">Doctor (optional)</label><select id="doctor" name="doctor_id"><option value="">No doctor needed</option>
-{% for id, name, specialty, wd, starts, ends in doctors %}<option value="{{ id }}">{{ name }} {{ specialty }} ({% for d in wd %}{{ days[d][:3] }} {% endfor %}{{ starts.strftime('%I:%M %p') }} to {{ ends.strftime('%I:%M %p') }})</option>{% endfor %}</select>{% endif %}
+{% if doctors %}<p class="pick-title">Choose a doctor (optional)</p>
+<div class="doc-grid choose"><label class="doc"><input type="radio" name="doctor_id" value="" checked><div class="doc-top"><span class="face">–</span><div><b>No doctor needed</b><small>Sample collection only</small></div></div></label>
+{% for d in doctors_today(true) %}<label class="doc"><input type="radio" name="doctor_id" value="{{ d.id }}"><div class="doc-top">{% if d.photo %}<img class="face" src="{{ d.photo }}" alt="">{% else %}<span class="face">{{ d.initials }}</span>{% endif %}<div><b>{{ d.name }}</b><small>{{ d.specialty }}</small></div></div><div class="days">{% for n, works, today in d.days %}<i class="{{ 'on' if works }} {{ 'now' if today }}">{{ n }}</i>{% endfor %}</div><small>{{ d.hours }}</small></label>{% endfor %}</div>{% endif %}
 <label for="visit">Date and time</label><input id="visit" type="datetime-local" name="visit_at" required>
 </div>
 <div class="card">
@@ -46,7 +47,8 @@
 <h2>Your total</h2>
 <div class="total">PKR <span id="total">0</span></div>
 {% if advance %}<p>Advance payment is required. Book your time first, then send the money and enter the Transaction ID. Do not send money before booking. The lab confirms your appointment after checking the payment.</p>{% endif %}
-<button type="submit">Book appointment</button>
+{% if advance and not accounts %}<p class="flash">Online booking is paused because the lab has not added a payment account yet. Please call the lab{% if lab.phone %} on {{ lab.phone }}{% endif %}.</p>{% endif %}
+<button type="submit"{% if advance and not accounts %} disabled{% endif %}>Book appointment</button>
 </div>
 <div class="card">
 <h2>Lab hours</h2>

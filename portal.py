@@ -14,6 +14,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from appointments import add_portal_routes
 from patient_view import patient_view
+from people import send_photo
 from db import get_db_connection
 from names import MESSAGE as ENGLISH_ONLY, clean_name, is_english_name
 from settings import load
@@ -331,5 +332,6 @@ def create_portal(build_report_pdf):
             back="portal.home"
         )
 
+    portal.add_url_rule("/doctor-photo/<int:doctor_id>", "doctor_photo", send_photo)
     add_portal_routes(portal)
     return portal

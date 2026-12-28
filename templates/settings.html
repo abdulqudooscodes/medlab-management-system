@@ -2,6 +2,7 @@
 {% block title %}Settings{% endblock %}
 {% block heading %}Settings{% endblock %}
 {% block content %}
+{% if values.advance_required == '1' and values.booking_on == '1' and not (values.pay_jazzcash or values.pay_easypaisa or values.pay_bank) %}<div class="flash-message flash-warning">Patients cannot book online yet: advance payment is required but no payment account is saved. Add one under Payment accounts, or switch off the advance payment rule under Online services.</div>{% endif %}
 <form method="POST">
 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 <div class="card fields"><h2>Lab details</h2>
@@ -25,8 +26,8 @@
 </form>
 <style>
 .admin-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.admin-links a{display:block;padding:16px 18px;border:1px solid rgba(127,140,160,.35);border-radius:14px;color:inherit;text-decoration:none}
-.admin-links a:hover,.admin-links a:focus-visible{border-color:#0f766e;background:rgba(15,118,110,.08)}
+.admin-links a{display:block;padding:16px 18px;border:1px solid rgba(89,135,133,.35);border-radius:14px;color:inherit;text-decoration:none}
+.admin-links a:hover,.admin-links a:focus-visible{border-color:#296e70;background:rgba(41,110,112,.08)}
 .admin-links b{display:block;margin-bottom:4px}
 .admin-links span{font-size:.88em;opacity:.7}
 </style>

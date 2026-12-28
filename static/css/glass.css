@@ -1,28 +1,28 @@
 /* Liquid glass: layered on top of dark mode */
-html[data-glass],html[data-glass] body{background:#06201f!important}
-html[data-glass] body,html[data-glass] body.app.app.app{background:radial-gradient(circle at 12% 18%,#0f766e99,transparent 42%),radial-gradient(circle at 88% 12%,#0891b299,transparent 40%),radial-gradient(circle at 75% 88%,#10b98177,transparent 45%),radial-gradient(circle at 15% 90%,#155e7588,transparent 42%),#06201f!important;background-attachment:fixed!important;color:#f2fffd!important}
+html[data-glass],html[data-glass] body{background:#101b20!important}
+html[data-glass] body,html[data-glass] body.app.app.app{background:radial-gradient(circle at 12% 18%,#296e7099,transparent 42%),radial-gradient(circle at 88% 12%,#3b8d8a99,transparent 40%),radial-gradient(circle at 75% 88%,#5bafa777,transparent 45%),radial-gradient(circle at 15% 90%,#1f5f6388,transparent 42%),#101b20!important;background-attachment:fixed!important;color:#f7fbfa!important}
 html[data-glass] body.app.app.app :is(.content,.main-content,.layout){background:transparent!important}
-html[data-glass] body.app.app.app :is(.sidebar,.topbar,.content .box,.content section,.content .card,.content [class*="card"],.content [class*="panel"],.content form:not(td form),.content .table-wrapper,.content .table-container),html[data-glass] body .login-card{background:linear-gradient(135deg,#ffffff26,#ffffff0d)!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid #ffffff3d!important;box-shadow:inset 0 1px 0 #ffffff66,0 20px 50px #01141255!important;color:#f2fffd!important}
-html[data-glass] body.app.app.app .content :is(h1,h2,h3,h4,p,label,dt,dd,td,li,strong,b,legend,summary),html[data-glass] body .login-card :is(h2,p,label),html[data-glass] body .brand :is(h1,p){color:#f2fffd!important}
-html[data-glass] body.app.app.app .content small,html[data-glass] body.app.app.app .content th{color:#b9efe6!important}
+html[data-glass] body.app.app.app :is(.sidebar,.topbar,.content .box,.content section,.content .card,.content [class*="card"],.content [class*="panel"],.content form:not(td form),.content .table-wrapper,.content .table-container),html[data-glass] body .login-card{background:linear-gradient(135deg,#ffffff26,#ffffff0d)!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid #ffffff3d!important;box-shadow:inset 0 1px 0 #ffffff66,0 20px 50px #0a0f1255!important;color:#f7fbfa!important}
+html[data-glass] body.app.app.app .content :is(h1,h2,h3,h4,p,label,dt,dd,td,li,strong,b,legend,summary),html[data-glass] body .login-card :is(h2,p,label),html[data-glass] body .brand :is(h1,p){color:#f7fbfa!important}
+html[data-glass] body.app.app.app .content small,html[data-glass] body.app.app.app .content th{color:#c0ebdf!important}
 html[data-glass] body.app.app.app :is(table,thead,tbody,tr,th,td){background:transparent!important;border-color:#ffffff26!important}
 html[data-glass] body.app.app.app tbody tr:hover{background:#ffffff14!important}
 html[data-glass] body.app.app.app :is(input:not([type=checkbox]):not([type=radio]),select,textarea),html[data-glass] body .login-card input{background:#ffffff1f!important;color:#fff!important;border:1px solid #ffffff40!important}
-html[data-glass] ::placeholder{color:#c5ece6!important}
-html[data-glass] option{background:#0b302e;color:#fff}
-html[data-glass] body.app.app.app .content :is(button[type=submit],.btn-primary),html[data-glass] body.app.app.app .lab nav a:first-child,html[data-glass] body .submit-btn{background:linear-gradient(110deg,#0d9488,#0891b2)!important;color:#fff!important;border:0!important}
+html[data-glass] ::placeholder{color:#c7e6dd!important}
+html[data-glass] option{background:#172b31;color:#fff}
+html[data-glass] body.app.app.app .content :is(button[type=submit],.btn-primary),html[data-glass] body.app.app.app .lab nav a:first-child,html[data-glass] body .submit-btn{background:linear-gradient(110deg,#3a8b89,#3b8d8a)!important;color:#fff!important;border:0!important}
 html[data-glass] body.app.app.app .lab .tag{background:#ffffff24!important;color:#fff!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 html[data-glass] body.app.app.app .lab .flow li{background:#ffffff14!important}
-html[data-glass] body.app.app.app .lab #main path[stroke="#3b6fe0"]{stroke:#67e8f9}
-html[data-glass] body.app.app.app .sidebar nav a.active{background:linear-gradient(110deg,#0d9488,#0891b2)!important}
+html[data-glass] body.app.app.app .lab #main path[stroke="#307a7a"]{stroke:#afdfd2}
+html[data-glass] body.app.app.app .sidebar nav a.active{background:linear-gradient(110deg,#3a8b89,#3b8d8a)!important}
 html body.app.app.app .sidebar:not(:hover) .theme-switch{display:block!important;font-size:0!important;width:46px;height:46px;margin:0 auto;padding:0}
 html body.app.app.app .sidebar:not(:hover) .theme-switch::before{content:"\25D0";font-size:20px}
-html[data-glass] body.app.app.app .content :is(.card,.recent-section,.stat-card,.box,.result-entry-section,.result-entry-card,.page-header){background:linear-gradient(135deg,#ffffff26,#ffffff0d)!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid #ffffff3d!important;box-shadow:inset 0 1px 0 #ffffff66,0 20px 50px #01141255!important}
+html[data-glass] body.app.app.app .content :is(.card,.recent-section,.stat-card,.box,.result-entry-section,.result-entry-card,.page-header){background:linear-gradient(135deg,#ffffff26,#ffffff0d)!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid #ffffff3d!important;box-shadow:inset 0 1px 0 #ffffff66,0 20px 50px #0a0f1255!important}
 html[data-glass] body.app.app.app .content :is(.card,.recent-section,.box) form{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 html[data-glass] body.app.app.app .content :is(.delete-btn,button.delete-btn[type=submit]){background:#e11d48!important;color:#fff!important}
 
 /* Glassmorphism: frosted panels over soft colour, the same on every page */
-html[data-glass] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle 190px at 24% 34%,#34d39999,#34d39900 100%),radial-gradient(circle 240px at 70% 22%,#22d3ee88,#22d3ee00 100%),radial-gradient(circle 220px at 52% 76%,#2dd4bf99,#2dd4bf00 100%);display:block!important}
+html[data-glass] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle 190px at 24% 34%,#84c4ba99,#84c4ba00 100%),radial-gradient(circle 240px at 70% 22%,#8fcabf88,#8fcabf00 100%),radial-gradient(circle 220px at 52% 76%,#8ac7bc99,#8ac7bc00 100%);display:block!important}
 html[data-glass] body.app.app.app.app .content :is(.page-header,.card,[class*="card"],[class*="panel"],[class*="stat"],[class*="option"],[class*="test-item"],label:has(>input[type=checkbox]),.report-item,[class*="report-"][class*="box"]),
 html[data-glass] body.app.app.app.app :is(.topbar .user-account,.topbar [class*="date"],.topbar input){background:linear-gradient(135deg,#ffffff29,#ffffff0f)!important;border:1px solid #ffffff40!important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);color:#fff!important}
 html[data-glass] body.app.app.app.app .content [class*="card"] [class*="card"]{background:#ffffff12!important;box-shadow:none!important}
@@ -30,26 +30,26 @@ html[data-glass] body.app.app.app.app .content .welcome{background:linear-gradie
 html[data-glass] body.app.app.app.app .topbar :is(button,[class*="search"]){background:#ffffff1f!important;border:1px solid #ffffff40!important;color:#fff!important}
 
 /* blue glass */
-html[data-glass="blue"],html[data-glass="blue"] body{background:#081226!important}
-html[data-glass="blue"] body,html[data-glass="blue"] body.app.app.app{background:radial-gradient(circle at 12% 18%,#1d4ed899,transparent 42%),radial-gradient(circle at 88% 12%,#0284c799,transparent 40%),radial-gradient(circle at 75% 88%,#3b82f677,transparent 45%),radial-gradient(circle at 15% 90%,#1e3a8a88,transparent 42%),#081226!important;background-attachment:fixed!important;color:#f4f8ff!important}
+html[data-glass="blue"],html[data-glass="blue"] body{background:#081217!important}
+html[data-glass="blue"] body,html[data-glass="blue"] body.app.app.app{background:radial-gradient(circle at 12% 18%,#22636799,transparent 42%),radial-gradient(circle at 88% 12%,#36838299,transparent 40%),radial-gradient(circle at 75% 88%,#3c8d8a77,transparent 45%),radial-gradient(circle at 15% 90%,#15414988,transparent 42%),#081217!important;background-attachment:fixed!important;color:#ebf5f2!important}
 html[data-glass="blue"] body.app.app.app :is(.content,.main-content,.layout){background:transparent!important}
-html[data-glass="blue"] body.app.app.app :is(.sidebar,.topbar,.content .box,.content section,.content .card,.content [class*="card"],.content [class*="panel"],.content form:not(td form),.content .table-wrapper,.content .table-container),html[data-glass="blue"] body .login-card{background:linear-gradient(135deg,#ffffff26,#ffffff0d)!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid #ffffff3d!important;box-shadow:inset 0 1px 0 #ffffff66,0 20px 50px #02081755!important;color:#f4f8ff!important}
-html[data-glass="blue"] body.app.app.app .content :is(h1,h2,h3,h4,p,label,dt,dd,td,li,strong,b,legend,summary),html[data-glass="blue"] body .login-card :is(h2,p,label),html[data-glass="blue"] body .brand :is(h1,p){color:#f4f8ff!important}
-html[data-glass="blue"] body.app.app.app .content small,html[data-glass="blue"] body.app.app.app .content th{color:#c7dbff!important}
+html[data-glass="blue"] body.app.app.app :is(.sidebar,.topbar,.content .box,.content section,.content .card,.content [class*="card"],.content [class*="panel"],.content form:not(td form),.content .table-wrapper,.content .table-container),html[data-glass="blue"] body .login-card{background:linear-gradient(135deg,#ffffff26,#ffffff0d)!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid #ffffff3d!important;box-shadow:inset 0 1px 0 #ffffff66,0 20px 50px #04070855!important;color:#ebf5f2!important}
+html[data-glass="blue"] body.app.app.app .content :is(h1,h2,h3,h4,p,label,dt,dd,td,li,strong,b,legend,summary),html[data-glass="blue"] body .login-card :is(h2,p,label),html[data-glass="blue"] body .brand :is(h1,p){color:#ebf5f2!important}
+html[data-glass="blue"] body.app.app.app .content small,html[data-glass="blue"] body.app.app.app .content th{color:#b5e1d5!important}
 html[data-glass="blue"] body.app.app.app :is(table,thead,tbody,tr,th,td){background:transparent!important;border-color:#ffffff26!important}
 html[data-glass="blue"] body.app.app.app tbody tr:hover{background:#ffffff14!important}
 html[data-glass="blue"] body.app.app.app :is(input:not([type=checkbox]):not([type=radio]),select,textarea),html[data-glass="blue"] body .login-card input{background:#ffffff1f!important;color:#fff!important;border:1px solid #ffffff40!important}
-html[data-glass="blue"] ::placeholder{color:#cfdcf5!important}
-html[data-glass="blue"] option{background:#0f1f3d;color:#fff}
-html[data-glass="blue"] body.app.app.app .content :is(button[type=submit],.btn-primary),html[data-glass="blue"] body.app.app.app .lab nav a:first-child,html[data-glass="blue"] body .submit-btn{background:linear-gradient(110deg,#2563eb,#0284c7)!important;color:#fff!important;border:0!important}
+html[data-glass="blue"] ::placeholder{color:#beddd5!important}
+html[data-glass="blue"] option{background:#0c2028;color:#fff}
+html[data-glass="blue"] body.app.app.app .content :is(button[type=submit],.btn-primary),html[data-glass="blue"] body.app.app.app .lab nav a:first-child,html[data-glass="blue"] body .submit-btn{background:linear-gradient(110deg,#2b7273,#368382)!important;color:#fff!important;border:0!important}
 html[data-glass="blue"] body.app.app.app .lab .tag{background:#ffffff24!important;color:#fff!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 html[data-glass="blue"] body.app.app.app .lab .flow li{background:#ffffff14!important}
-html[data-glass="blue"] body.app.app.app .lab #main path[stroke="#3b6fe0"]{stroke:#67e8f9}
-html[data-glass="blue"] body.app.app.app .sidebar nav a.active{background:linear-gradient(110deg,#2563eb,#0284c7)!important}
-html[data-glass="blue"] body.app.app.app .content :is(.card,.recent-section,.stat-card,.box,.result-entry-section,.result-entry-card,.page-header){background:linear-gradient(135deg,#ffffff26,#ffffff0d)!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid #ffffff3d!important;box-shadow:inset 0 1px 0 #ffffff66,0 20px 50px #02081755!important}
+html[data-glass="blue"] body.app.app.app .lab #main path[stroke="#307a7a"]{stroke:#afdfd2}
+html[data-glass="blue"] body.app.app.app .sidebar nav a.active{background:linear-gradient(110deg,#2b7273,#368382)!important}
+html[data-glass="blue"] body.app.app.app .content :is(.card,.recent-section,.stat-card,.box,.result-entry-section,.result-entry-card,.page-header){background:linear-gradient(135deg,#ffffff26,#ffffff0d)!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid #ffffff3d!important;box-shadow:inset 0 1px 0 #ffffff66,0 20px 50px #04070855!important}
 html[data-glass="blue"] body.app.app.app .content :is(.card,.recent-section,.box) form{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 html[data-glass="blue"] body.app.app.app .content :is(.delete-btn,button.delete-btn[type=submit]){background:#e11d48!important;color:#fff!important}
-html[data-glass="blue"] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle 190px at 24% 34%,#60a5fa99,#60a5fa00 100%),radial-gradient(circle 240px at 70% 22%,#38bdf888,#38bdf800 100%),radial-gradient(circle 220px at 52% 76%,#818cf899,#818cf800 100%);display:block!important}
+html[data-glass="blue"] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle 190px at 24% 34%,#5aaea799,#5aaea700 100%),radial-gradient(circle 240px at 70% 22%,#73bbb288,#73bbb200 100%),radial-gradient(circle 220px at 52% 76%,#49a29d99,#49a29d00 100%);display:block!important}
 html[data-glass="blue"] body.app.app.app.app .content :is(.page-header,.card,[class*="card"],[class*="panel"],[class*="stat"],[class*="option"],[class*="test-item"],label:has(>input[type=checkbox]),.report-item,[class*="report-"][class*="box"]),
 html[data-glass="blue"] body.app.app.app.app :is(.topbar .user-account,.topbar [class*="date"],.topbar input){background:linear-gradient(135deg,#ffffff29,#ffffff0f)!important;border:1px solid #ffffff40!important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);color:#fff!important}
 html[data-glass="blue"] body.app.app.app.app .content [class*="card"] [class*="card"]{background:#ffffff12!important;box-shadow:none!important}
@@ -57,26 +57,26 @@ html[data-glass="blue"] body.app.app.app.app .content .welcome{background:linear
 html[data-glass="blue"] body.app.app.app.app .topbar :is(button,[class*="search"]){background:#ffffff1f!important;border:1px solid #ffffff40!important;color:#fff!important}
 
 /* grey glass */
-html[data-glass="grey"],html[data-glass="grey"] body{background:#0b0f17!important}
-html[data-glass="grey"] body,html[data-glass="grey"] body.app.app.app{background:radial-gradient(circle at 12% 18%,#47556999,transparent 42%),radial-gradient(circle at 88% 12%,#64748b99,transparent 40%),radial-gradient(circle at 75% 88%,#33415577,transparent 45%),radial-gradient(circle at 15% 90%,#1e293b88,transparent 42%),#0b0f17!important;background-attachment:fixed!important;color:#f8fafc!important}
+html[data-glass="grey"],html[data-glass="grey"] body{background:#090d0f!important}
+html[data-glass="grey"] body,html[data-glass="grey"] body.app.app.app{background:radial-gradient(circle at 12% 18%,#30535699,transparent 42%),radial-gradient(circle at 88% 12%,#406f7099,transparent 40%),radial-gradient(circle at 75% 88%,#233c4077,transparent 45%),radial-gradient(circle at 15% 90%,#1a282e88,transparent 42%),#090d0f!important;background-attachment:fixed!important;color:#f8fafc!important}
 html[data-glass="grey"] body.app.app.app :is(.content,.main-content,.layout){background:transparent!important}
 html[data-glass="grey"] body.app.app.app :is(.sidebar,.topbar,.content .box,.content section,.content .card,.content [class*="card"],.content [class*="panel"],.content form:not(td form),.content .table-wrapper,.content .table-container),html[data-glass="grey"] body .login-card{background:linear-gradient(135deg,#ffffff26,#ffffff0d)!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid #ffffff3d!important;box-shadow:inset 0 1px 0 #ffffff66,0 20px 50px #00000055!important;color:#f8fafc!important}
 html[data-glass="grey"] body.app.app.app .content :is(h1,h2,h3,h4,p,label,dt,dd,td,li,strong,b,legend,summary),html[data-glass="grey"] body .login-card :is(h2,p,label),html[data-glass="grey"] body .brand :is(h1,p){color:#f8fafc!important}
-html[data-glass="grey"] body.app.app.app .content small,html[data-glass="grey"] body.app.app.app .content th{color:#cbd5e1!important}
+html[data-glass="grey"] body.app.app.app .content small,html[data-glass="grey"] body.app.app.app .content th{color:#bfd0cb!important}
 html[data-glass="grey"] body.app.app.app :is(table,thead,tbody,tr,th,td){background:transparent!important;border-color:#ffffff26!important}
 html[data-glass="grey"] body.app.app.app tbody tr:hover{background:#ffffff14!important}
 html[data-glass="grey"] body.app.app.app :is(input:not([type=checkbox]):not([type=radio]),select,textarea),html[data-glass="grey"] body .login-card input{background:#ffffff1f!important;color:#fff!important;border:1px solid #ffffff40!important}
-html[data-glass="grey"] ::placeholder{color:#d1d5db!important}
-html[data-glass="grey"] option{background:#1e293b;color:#fff}
-html[data-glass="grey"] body.app.app.app .content :is(button[type=submit],.btn-primary),html[data-glass="grey"] body.app.app.app .lab nav a:first-child,html[data-glass="grey"] body .submit-btn{background:linear-gradient(110deg,#475569,#64748b)!important;color:#fff!important;border:0!important}
+html[data-glass="grey"] ::placeholder{color:#c1d0cc!important}
+html[data-glass="grey"] option{background:#1a282e;color:#fff}
+html[data-glass="grey"] body.app.app.app .content :is(button[type=submit],.btn-primary),html[data-glass="grey"] body.app.app.app .lab nav a:first-child,html[data-glass="grey"] body .submit-btn{background:linear-gradient(110deg,#305356,#406f70)!important;color:#fff!important;border:0!important}
 html[data-glass="grey"] body.app.app.app .lab .tag{background:#ffffff24!important;color:#fff!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 html[data-glass="grey"] body.app.app.app .lab .flow li{background:#ffffff14!important}
-html[data-glass="grey"] body.app.app.app .lab #main path[stroke="#3b6fe0"]{stroke:#67e8f9}
-html[data-glass="grey"] body.app.app.app .sidebar nav a.active{background:linear-gradient(110deg,#475569,#64748b)!important}
+html[data-glass="grey"] body.app.app.app .lab #main path[stroke="#307a7a"]{stroke:#afdfd2}
+html[data-glass="grey"] body.app.app.app .sidebar nav a.active{background:linear-gradient(110deg,#305356,#406f70)!important}
 html[data-glass="grey"] body.app.app.app .content :is(.card,.recent-section,.stat-card,.box,.result-entry-section,.result-entry-card,.page-header){background:linear-gradient(135deg,#ffffff26,#ffffff0d)!important;-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border:1px solid #ffffff3d!important;box-shadow:inset 0 1px 0 #ffffff66,0 20px 50px #00000055!important}
 html[data-glass="grey"] body.app.app.app .content :is(.card,.recent-section,.box) form{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 html[data-glass="grey"] body.app.app.app .content :is(.delete-btn,button.delete-btn[type=submit]){background:#e11d48!important;color:#fff!important}
-html[data-glass="grey"] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle 190px at 24% 34%,#94a3b899,#94a3b800 100%),radial-gradient(circle 240px at 70% 22%,#64748b88,#64748b00 100%),radial-gradient(circle 220px at 52% 76%,#cbd5e199,#cbd5e100 100%);display:block!important}
+html[data-glass="grey"] body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle 190px at 24% 34%,#6fa29d99,#6fa29d00 100%),radial-gradient(circle 240px at 70% 22%,#406f7088,#406f7000 100%),radial-gradient(circle 220px at 52% 76%,#bfd0cb99,#bfd0cb00 100%);display:block!important}
 html[data-glass="grey"] body.app.app.app.app .content :is(.page-header,.card,[class*="card"],[class*="panel"],[class*="stat"],[class*="option"],[class*="test-item"],label:has(>input[type=checkbox]),.report-item,[class*="report-"][class*="box"]),
 html[data-glass="grey"] body.app.app.app.app :is(.topbar .user-account,.topbar [class*="date"],.topbar input){background:linear-gradient(135deg,#ffffff29,#ffffff0f)!important;border:1px solid #ffffff40!important;-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);color:#fff!important}
 html[data-glass="grey"] body.app.app.app.app .content [class*="card"] [class*="card"]{background:#ffffff12!important;box-shadow:none!important}
@@ -88,11 +88,11 @@ html[data-glass="grey"] body.app.app.app.app .topbar :is(button,[class*="search"
 html[data-glass] .glass-colors{display:flex}
 .glass-colors button{width:18px!important;height:18px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border-radius:50%!important;border:2px solid #ffffff80!important;cursor:pointer;box-shadow:none!important}
 .glass-colors button[aria-pressed=true]{border-color:#fff!important;outline:2px solid #fff;outline-offset:1px}
-.glass-colors button[data-color=teal]{background:#0d9488!important}
-.glass-colors button[data-color=blue]{background:#2563eb!important}
-.glass-colors button[data-color=grey]{background:#64748b!important}
+.glass-colors button[data-color=teal]{background:#3a8b89!important}
+.glass-colors button[data-color=blue]{background:#2b7273!important}
+.glass-colors button[data-color=grey]{background:#406f70!important}
 .glass-colors.floating{position:fixed;z-index:60}
 
 /* Chart legend matches the cyan line; axis labels stay readable. */
-html[data-glass] body.app.app.app .lab .keys span:first-child{--c:#67e8f9!important}
-html[data-glass] body.app.app.app .lab #main text{fill:#d5e8f2}
+html[data-glass] body.app.app.app .lab .keys span:first-child{--c:#afdfd2!important}
+html[data-glass] body.app.app.app .lab #main text{fill:#cce3dd}

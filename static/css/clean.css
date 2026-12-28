@@ -1,6 +1,6 @@
 /* One calm look for all three modes: flat surfaces, one accent colour. */
 html body.app.app.app .content :is(.card,.recent-section,.result-entry-section,.welcome,.box){
-  border-radius:16px!important;box-shadow:0 1px 3px rgba(15,31,51,.08)!important;
+  border-radius:16px!important;box-shadow:0 1px 3px rgba(14,30,36,.08)!important;
   background-image:none!important;transform:none!important}
 html body.app.app.app .content .fold:not(.open){padding-top:16px!important;padding-bottom:16px!important;margin-bottom:12px!important}
 html body.app.app.app .content .fold:not(.open)>.fold-head{min-height:0;padding:0!important;border:0!important}
@@ -9,11 +9,11 @@ html body.app.app.app .content .admin-links a{color:inherit!important}
 /* Light */
 html:not([data-theme=dark]) body.app.app.app,html:not([data-theme=dark]) body.app.app.app .content{background:#f3f6f8!important}
 /* Dark */
-html[data-theme=dark]:not([data-glass]) body.app.app.app,html[data-theme=dark]:not([data-glass]) body.app.app.app .content{background:#0e1726!important}
+html[data-theme=dark]:not([data-glass]) body.app.app.app,html[data-theme=dark]:not([data-glass]) body.app.app.app .content{background:#0d161b!important}
 html[data-theme=dark]:not([data-glass]) body.app.app.app .content :is(.card,.recent-section,.result-entry-section,.welcome,.box){
-  background-color:#162235!important;border:1px solid #25344b!important}
+  background-color:#132127!important;border:1px solid #1a3137!important}
 /* Glass: one soft gradient, no coloured blobs behind the text */
-html[data-glass] body.app.app.app{background:linear-gradient(160deg,#0b2e33,#0a1a26)!important;background-attachment:fixed!important}
+html[data-glass] body.app.app.app{background:linear-gradient(160deg,#162a31,#0d181d)!important;background-attachment:fixed!important}
 html[data-glass] body.app.app.app :is(.sidebar,.topbar,.content .card,.content .recent-section,.content .result-entry-section,.content .welcome,.content .box){
   background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.14)!important;box-shadow:none!important}
 html[data-glass] body.app.app.app .content form.card:not(td form),html[data-glass] body.app.app.app .content .recent-section form{box-shadow:none!important}
@@ -24,8 +24,8 @@ html body.app.app.app .sidebar nav :is(a,summary){border-radius:999px!important}
 html body.app.app.app .sidebar:not(:hover):not(:focus-within) nav :is(a,summary){
   width:46px!important;height:46px!important;min-height:46px!important;margin:2px auto!important;padding:0!important;
   display:flex!important;align-items:center!important;justify-content:center!important}
-html:not([data-theme=dark]) body.app.app.app .sidebar nav a.active{background:#dcefec!important;color:#0f5f59!important;box-shadow:none!important}
-html[data-theme=dark] body.app.app.app .sidebar nav a.active{background:rgba(45,212,191,.16)!important;color:#c4f5ed!important;box-shadow:none!important}
+html:not([data-theme=dark]) body.app.app.app .sidebar nav a.active{background:#d7e6e2!important;color:#1e5c61!important;box-shadow:none!important}
+html[data-theme=dark] body.app.app.app .sidebar nav a.active{background:rgba(138,199,188,.16)!important;color:#c9f1e6!important;box-shadow:none!important}
 
 /* Dashboard: extra charts */
 html body.app.page-dashboard .lab .left{display:grid;gap:16px;min-width:0;align-content:start}
@@ -33,36 +33,36 @@ html body.app.page-dashboard .lab .left .stage{position:relative;top:0}
 .lab .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
 .lab .bars{display:flex;align-items:flex-end;gap:6px;margin-top:14px}
 .lab .bars>div{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px}
-.lab .bars i{display:block;width:70%;max-width:34px;min-height:3px;border-radius:6px 6px 0 0;background:#14877c}
+.lab .bars i{display:block;width:70%;max-width:34px;min-height:3px;border-radius:6px 6px 0 0;background:#327e7d}
 .lab .meter{display:flex;align-items:center;gap:14px;margin-top:12px}
 .lab .meter b{font-size:28px;font-weight:600}
-.lab .meter>div{flex:1;height:12px;border-radius:99px;background:rgba(127,140,160,.22);overflow:hidden}
-.lab .meter i{display:block;height:100%;background:#14877c}
-html[data-theme=dark] .lab .bars i,html[data-theme=dark] .lab .meter i{background:#2dbfae}
+.lab .meter>div{flex:1;height:12px;border-radius:99px;background:rgba(89,135,133,.22);overflow:hidden}
+.lab .meter i{display:block;height:100%;background:#327e7d}
+html[data-theme=dark] .lab .bars i,html[data-theme=dark] .lab .meter i{background:#69b6ae}
 
 /* Dashboard charts: transparent background, text follows the theme. */
 html body.app.app.app.page-dashboard .content .lab .box.chartbox.chartbox,
 html body.app.app.app.page-dashboard .content .lab .neo .nc{
-  background:transparent!important;box-shadow:none!important;border:1px solid rgba(127,140,160,.25)!important}
+  background:transparent!important;box-shadow:none!important;border:1px solid rgba(89,135,133,.25)!important}
 html body.page-dashboard .lab .neo .nc,html body.page-dashboard .lab .neo h2{color:var(--txt)!important}
 html body.page-dashboard .lab .neo :is(small,p){color:var(--mute)!important}
 html body.page-dashboard .lab .neo text{fill:var(--mute)}
-html body.page-dashboard .lab .neo text.big{fill:#0e7490}
-html[data-theme=dark] body.page-dashboard .lab .neo text.big{fill:#22d3ee}
-html body.page-dashboard .lab .neo :is(.track,.grid){stroke:rgba(127,140,160,.25)}
-html body.page-dashboard .lab .neo .meter-row div{background:rgba(127,140,160,.22)}
+html body.page-dashboard .lab .neo text.big{fill:#2a7071}
+html[data-theme=dark] body.page-dashboard .lab .neo text.big{fill:#8fcabf}
+html body.page-dashboard .lab .neo :is(.track,.grid){stroke:rgba(89,135,133,.25)}
+html body.page-dashboard .lab .neo .meter-row div{background:rgba(89,135,133,.22)}
 
 /* One blue and teal family for every chart, in every mode. */
-html body.app.app.app.page-dashboard .lab .bars i{background:linear-gradient(180deg,#19d3cf,#2f80ff)!important}
-html body.app.app.app.page-dashboard .lab #main path[stroke="#3b6fe0"]{stroke:#2f80ff}
-html body.app.app.app.page-dashboard .lab #main path[stroke="#8b96ad"]{stroke:#19d3cf}
-html body.app.app.app.page-dashboard .lab #main path[fill="#3b6fe01a"]{fill:#2f80ff;fill-opacity:.12}
-html body.app.app.app.page-dashboard .lab #main circle{stroke:#2f80ff}
+html body.app.app.app.page-dashboard .lab .bars i{background:linear-gradient(180deg,#89c7bc,#3b8c89)!important}
+html body.app.app.app.page-dashboard .lab #main path[stroke="#307a7a"]{stroke:#3b8c89}
+html body.app.app.app.page-dashboard .lab #main path[stroke="#629592"]{stroke:#89c7bc}
+html body.app.app.app.page-dashboard .lab #main path[fill="#307a7a1a"]{fill:#3b8c89;fill-opacity:.12}
+html body.app.app.app.page-dashboard .lab #main circle{stroke:#3b8c89}
 
 /* Glass modes: soft colour glows behind, and the same frosted panel for every card. */
-html[data-glass]{--a:#14b8a655;--b:#0891b244;--base:#08222a}
-html[data-glass=blue]{--a:#3b82f655;--b:#6366f144;--base:#0a1530}
-html[data-glass=grey]{--a:#94a3b844;--b:#64748b3d;--base:#141a24}
+html[data-glass]{--a:#5db0a955;--b:#3b8d8a44;--base:#0f1e24}
+html[data-glass=blue]{--a:#3c8d8a55;--b:#317c7c44;--base:#08171e}
+html[data-glass=grey]{--a:#6fa29d44;--b:#406f703d;--base:#11181b}
 html[data-glass] body.app.app.app.page-dashboard{
   background:radial-gradient(ellipse 70% 60% at 15% 15%,var(--a),transparent 70%),
     radial-gradient(ellipse 65% 65% at 90% 80%,var(--b),transparent 70%),var(--base)!important;
@@ -84,19 +84,19 @@ html[data-glass] body.app.app.app.page-dashboard .content .lab .neo .nc.nc{
 /* Light: every card, charts included, has the same soft white surface. */
 html:not([data-theme=dark]) body.app.app.app.page-dashboard .content .lab .box.box.box,
 html:not([data-theme=dark]) body.app.app.app.page-dashboard .content .lab .neo .nc.nc{
-  background:rgba(255,255,255,.75)!important;border:1px solid #e1e9ef!important;
-  border-radius:18px!important;box-shadow:0 2px 10px rgba(15,31,51,.05)!important}
+  background:rgba(255,255,255,.75)!important;border:1px solid #d4e3df!important;
+  border-radius:18px!important;box-shadow:0 2px 10px rgba(14,30,36,.05)!important}
 @media(max-width:1000px){html body.app.page-dashboard .lab .top .quad{width:100%!important;justify-self:stretch;grid-column:1/-1;grid-template-columns:minmax(0,1fr)}}
 
 /* Top bar: round date box and notification bell. */
 html body.app.app.app .topbar .top-date{border-radius:999px!important;padding-left:16px!important;padding-right:16px!important}
-.topbar .bell{position:relative;flex:none;--bg:#fff;--fg:#152536;--ln:#dde6ec;--row:#f1f5f8}
-html[data-theme=dark] .topbar .bell{--bg:#162235;--fg:#eef7ff;--ln:#2a3b55;--row:#1d2c44}
+.topbar .bell{position:relative;flex:none;--bg:#fff;--fg:#14242a;--ln:#d1dfdb;--row:#f1f5f8}
+html[data-theme=dark] .topbar .bell{--bg:#132127;--fg:#e6f2ef;--ln:#1b383e;--row:#172b32}
 .topbar .bell summary{list-style:none;cursor:pointer;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--ln);background:var(--bg);color:var(--fg)}
 .topbar .bell summary::-webkit-details-marker{display:none}
 .topbar .bell summary::after,.topbar .bell summary::before{display:none!important}
 .topbar .bell summary b{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;border-radius:99px;background:#e5484d;color:#fff;font-size:10px;line-height:17px;text-align:center}
-.topbar .bell .panel{position:absolute;right:0;top:48px;z-index:1000;width:320px;max-width:calc(100vw - 40px);padding:8px;border-radius:18px;border:1px solid var(--ln);background:var(--bg);color:var(--fg);box-shadow:0 20px 45px rgba(8,20,40,.22);text-align:left}
+.topbar .bell .panel{position:absolute;right:0;top:48px;z-index:1000;width:320px;max-width:calc(100vw - 40px);padding:8px;border-radius:18px;border:1px solid var(--ln);background:var(--bg);color:var(--fg);box-shadow:0 20px 45px rgba(9,20,26,.22);text-align:left}
 .topbar .bell .panel header{display:flex;justify-content:space-between;align-items:center;padding:8px 10px 10px;margin:0 0 4px;border-bottom:1px solid var(--ln)}
 .topbar .bell .panel header strong{font-size:14px}
 .topbar .bell .panel header small{font-size:11px;opacity:.65}
@@ -109,9 +109,9 @@ html[data-theme=dark] .topbar .bell{--bg:#162235;--fg:#eef7ff;--ln:#2a3b55;--row
 .topbar .bell .panel em{flex:none;min-width:30px;padding:3px 8px;border-radius:99px;background:var(--row);font-style:normal;font-size:12px;font-weight:700;text-align:center}
 .topbar .bell .panel p{margin:0;padding:18px 10px;text-align:center;font-size:13px;opacity:.7}
 @media(max-width:768px){.topbar .bell{align-self:flex-start}.topbar .bell .panel{right:auto;left:0}}
-html[data-glass] .topbar .bell{--bg:#10272e;--ln:#ffffff33;--row:#ffffff14;--fg:#f2fffd}
-html[data-glass=blue] .topbar .bell{--bg:#12203f}
-html[data-glass=grey] .topbar .bell{--bg:#1c2330}
+html[data-glass] .topbar .bell{--bg:#152329;--ln:#ffffff33;--row:#ffffff14;--fg:#f7fbfa}
+html[data-glass=blue] .topbar .bell{--bg:#0d212a}
+html[data-glass=grey] .topbar .bell{--bg:#182125}
 
 /* Top bar box: fully round corners. */
 html body.app.app.app .main-content .topbar{border-radius:999px!important;padding-left:28px!important;padding-right:16px!important}
@@ -159,47 +159,47 @@ html body.app.page-dashboard .lab .recent :is(thead th:first-child){border-radiu
 html body.app.page-dashboard .lab .recent :is(thead th:last-child){border-radius:0 14px 14px 0}
 
 /* Links and buttons: rounded pills that respond to the mouse. */
-html body.app.app.app.page-dashboard .content .lab nav a{display:inline-flex;align-items:center;gap:8px;padding:12px 22px!important;border-radius:999px!important;border:1px solid #0f766e55!important;transition:translate .2s,box-shadow .2s}
+html body.app.app.app.page-dashboard .content .lab nav a{display:inline-flex;align-items:center;gap:8px;padding:12px 22px!important;border-radius:999px!important;border:1px solid #296e7055!important;transition:translate .2s,box-shadow .2s}
 html body.app.app.app.page-dashboard .content .lab nav a::after{content:"\2192";font-size:15px}
-html body.app.app.app.page-dashboard .content .lab nav a:is(:hover,:focus-visible),html body.app.app.app.page-dashboard .content .lab .tag:is(:hover){translate:0 -2px;box-shadow:0 10px 22px #0f766e33!important}
+html body.app.app.app.page-dashboard .content .lab nav a:is(:hover,:focus-visible),html body.app.app.app.page-dashboard .content .lab .tag:is(:hover){translate:0 -2px;box-shadow:0 10px 22px #296e7033!important}
 html body.app.app.app.page-dashboard .content .lab .recent button{border-radius:999px!important;padding:8px 18px!important}
 html body.app.app.app .content .admin-links a{border-radius:22px}
-html body.app.app.app .content #look>a{display:inline-block;padding:11px 20px;border-radius:999px;border:1px solid #0f766e66;color:inherit;text-decoration:none;font-weight:600;font-size:13px}
+html body.app.app.app .content #look>a{display:inline-block;padding:11px 20px;border-radius:999px;border:1px solid #296e7066;color:inherit;text-decoration:none;font-weight:600;font-size:13px}
 /* Pie and donut slices */
 .lab .neo .slice{stroke:#ffffffcc;stroke-width:2;transform-box:view-box;transform-origin:96px 100px;transition:scale .2s}
 .lab .neo .slice:hover{scale:1.05}
-html[data-theme=dark] .lab .neo .slice{stroke:#0f172a99}
+html[data-theme=dark] .lab .neo .slice{stroke:#0c171c99}
 
 /* ===== Premium finish: one blue-teal brand, soft depth, calm detail. ===== */
-html{--brand:linear-gradient(135deg,#0d9488,#2563eb)}
+html{--brand:linear-gradient(135deg,#3a8b89,#2b7273)}
 
 /* One brand colour for main actions. */
 html body.app.app.app .content .primary-btn,
 html body.app.app.app.page-dashboard .content .lab nav a:first-child,
 html body.app.app.app.page-dashboard .content .lab .cal .today,
-html body.app.app.app .sidebar a.active{background:var(--brand)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 10px 22px -8px #2563eb99!important}
+html body.app.app.app .sidebar a.active{background:var(--brand)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 10px 22px -8px #2b727399!important}
 html body.app.app.app .sidebar a.active *{color:#fff!important}
 
 /* Title and totals. */
 html body.app.page-dashboard .lab h1{font-weight:600;letter-spacing:-2px}
 html body.app.page-dashboard .lab h1,html body.app.page-dashboard .lab dl strong{background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent!important}
 html body.app.page-dashboard .lab dl{gap:10px}
-html body.app.page-dashboard .lab dl .kpi{min-width:92px;padding:12px 16px;border:1px solid #7f8ca02e;border-radius:20px;background:#ffffffb3;box-shadow:0 12px 28px -18px #0f1f3355}
+html body.app.page-dashboard .lab dl .kpi{min-width:92px;padding:12px 16px;border:1px solid #5987852e;border-radius:20px;background:#ffffffb3;box-shadow:0 12px 28px -18px #0e1e2455}
 html body.app.page-dashboard .lab dl .kpi::before,html body.app.page-dashboard .lab dl .kpi::after{display:none}
-html body.app.page-dashboard .lab dl .kpi{border-top:1px solid #7f8ca02e!important}
+html body.app.page-dashboard .lab dl .kpi{border-top:1px solid #5987852e!important}
 html body.app.page-dashboard .lab dl strong{display:block;font-weight:700}
 html body.app.page-dashboard .lab dt{font-weight:600;letter-spacing:.04em}
 html[data-theme=dark] body.app.page-dashboard .lab dl .kpi{background:#ffffff0d}
 
 /* Cards: layered shadow, gentle edge on mouse over, marked headings. */
-html body.app.app.app.page-dashboard .content .lab :is(.box.box.box,.neo .nc.nc){box-shadow:0 1px 2px #0f1f330d,0 18px 40px -24px #0f1f3355!important;transition:border-color .25s,box-shadow .25s}
-html body.app.app.app.page-dashboard .content .lab :is(.box.box.box,.neo .nc.nc):hover{border-color:#2563eb55!important;box-shadow:0 2px 4px #0f1f330d,0 26px 50px -24px #2563eb59!important}
+html body.app.app.app.page-dashboard .content .lab :is(.box.box.box,.neo .nc.nc){box-shadow:0 1px 2px #0e1e240d,0 18px 40px -24px #0e1e2455!important;transition:border-color .25s,box-shadow .25s}
+html body.app.app.app.page-dashboard .content .lab :is(.box.box.box,.neo .nc.nc):hover{border-color:#2b727355!important;box-shadow:0 2px 4px #0e1e240d,0 26px 50px -24px #2b727359!important}
 html body.app.page-dashboard .lab :is(.box,.nc) h2{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.2px}
 html body.app.page-dashboard .lab :is(.box,.nc) h2::before{content:"";flex:none;width:4px;height:17px;border-radius:9px;background:var(--brand)}
 
 /* Clear text: deeper button colours and darker glass, so words stand out in every mode. */
 html body.app.app.app.app.app.app.app :is(.primary-btn,.lab .cal .today,.content .lab nav a:first-child,.logout-button),
-html[data-glass] body.app.app.app.app.app.app.app .content .lab nav a:first-child{background:linear-gradient(135deg,#0f766e,#1d4ed8)!important;color:#fff!important;border-color:transparent!important}
+html[data-glass] body.app.app.app.app.app.app.app .content .lab nav a:first-child{background:linear-gradient(135deg,#296e70,#226367)!important;color:#fff!important;border-color:transparent!important}
 html[data-glass] body.app.app.app.app.app.app :is(.sidebar,.topbar,.content .card,.content .box,.content .recent-section,.content .result-entry-section,.content .welcome),
-html[data-glass] body .content.content .card{background-color:rgba(3,18,24,.62)!important}
-html[data-glass] body.app.app.app.app.app.app .content .test-status{background:#05262b!important}
+html[data-glass] body .content.content .card{background-color:rgba(9,15,17,.62)!important}
+html[data-glass] body.app.app.app.app.app.app .content .test-status{background:#102229!important}

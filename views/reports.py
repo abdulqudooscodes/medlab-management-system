@@ -334,12 +334,12 @@ def build_report_pdf(result_id, patient_id=None,
             subject="Verified Laboratory Test Report"
         )
 
-        navy = colors.HexColor("#0F2A44")
-        teal = colors.HexColor("#0F766E")
+        navy = colors.HexColor("#102b35")
+        teal = colors.HexColor("#296e70")
         tint = colors.HexColor("#F1F6F8")
-        ink = colors.HexColor("#1F2937")
-        gray = colors.HexColor("#64748B")
-        line = colors.HexColor("#D8E2E8")
+        ink = colors.HexColor("#1c282c")
+        gray = colors.HexColor("#406f70")
+        line = colors.HexColor("#cddbd7")
 
         def style(name, size=9.5, color=ink, bold=False, align=0):
             return ParagraphStyle(
@@ -367,7 +367,7 @@ def build_report_pdf(result_id, patient_id=None,
             normal = (any(c.isdigit() for c in str(value)) and any(c.isdigit() for c in str(ref))
                       and result_flag(value, ref, gender) == "")
             return Paragraph("NORMAL" if normal else "",
-                             style("ok", 8, colors.HexColor("#047857"), True, 1))
+                             style("ok", 8, colors.HexColor("#296e70"), True, 1))
 
         def stamp(moment):
             return moment.strftime("%d %b %Y, %I:%M %p") if moment else "-"
@@ -494,8 +494,8 @@ def build_report_pdf(result_id, patient_id=None,
 
         elements += [
             Table([[p(summary, strong)]], colWidths=[width], style=[
-                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#FFFBEB" if flagged else "#ECFDF5")),
-                ("LINEBEFORE", (0, 0), (0, -1), 3, colors.HexColor("#D97706" if flagged else "#0F766E")),
+                ("BACKGROUND", (0, 0), (-1, -1), colors.HexColor("#FFFBEB" if flagged else "#eff7f4")),
+                ("LINEBEFORE", (0, 0), (0, -1), 3, colors.HexColor("#D97706" if flagged else "#296e70")),
                 ("LEFTPADDING", (0, 0), (-1, -1), 12),
                 ("TOPPADDING", (0, 0), (-1, -1), 8),
                 ("BOTTOMPADDING", (0, 0), (-1, -1), 9)]),

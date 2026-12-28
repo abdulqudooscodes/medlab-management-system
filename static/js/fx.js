@@ -20,10 +20,11 @@
   }, true);
   var b = document.createElement("button");
   b.id = "fx-sound"; b.type = "button";
-  b.style.cssText = "position:fixed;left:14px;bottom:14px;z-index:70;width:44px;height:44px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:#155e8a;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 8px 20px #0004";
+  b.style.cssText = "position:fixed;left:14px;bottom:14px;z-index:70;width:44px;height:44px;min-height:0;margin:0;padding:0;border:0;border-radius:50%;background:#206165;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 8px 20px #0004";
   function label() { b.textContent = on ? "🔊" : "🔇"; b.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on"); }
   b.onclick = function () { on = !on; label(); try { localStorage.setItem("medlab-sound", on ? "on" : "off"); } catch (e) {} play(false); };
-  label(); document.body.appendChild(b);
+  label(); const bar = document.querySelector(".topbar .user-account");
+  if (bar) { bar.before(b); b.classList.add("in-bar"); } else document.body.appendChild(b);
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches && Element.prototype.animate)
     document.querySelectorAll(".gcard,.neo .nc,.pv .card").forEach(function (c, i) {
       c.animate([{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }], { duration: 600, delay: Math.min(i * 60, 700), easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" });

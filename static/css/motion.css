@@ -23,9 +23,9 @@ body[data-a-stagger=one-by-one] .content :is(.card,.box,.nc):nth-of-type(n+6){an
 body[data-a-hover]:where(:not([data-a-hover=none])) .content :is(.card,.box,.nc){transition:translate .25s,scale .25s,rotate .25s,filter .25s,outline-color .25s}
 body[data-a-hover=lift] .content :is(.card,.box,.nc):hover{translate:0 -6px}
 body[data-a-hover=grow] .content :is(.card,.box,.nc):hover{scale:1.02}
-body[data-a-hover=glow] .content :is(.card,.box,.nc):hover{filter:drop-shadow(0 0 14px #22d3ee88)}
+body[data-a-hover=glow] .content :is(.card,.box,.nc):hover{filter:drop-shadow(0 0 14px #8fcabf88)}
 body[data-a-hover=tilt] .content :is(.card,.box,.nc):hover{rotate:.6deg}
-body[data-a-hover=border] .content :is(.card,.box,.nc):hover{outline:2px solid #19b8c4;outline-offset:2px}
+body[data-a-hover=border] .content :is(.card,.box,.nc):hover{outline:2px solid #61b2aa;outline-offset:2px}
 
 /* Charts */
 body[data-a-charts]:where(:not([data-a-charts=none])) .content :is([data-chart]>svg,#main,.bars i,.meter-row i){animation:calc(var(--speed)*2) ease backwards;transform-origin:50% 100%}
@@ -50,7 +50,7 @@ body:is([data-a-rows=fade],[data-a-rows=slide]) .content tbody tr:nth-child(2){a
 body:is([data-a-rows=fade],[data-a-rows=slide]) .content tbody tr:nth-child(3){animation-delay:.16s}
 body:is([data-a-rows=fade],[data-a-rows=slide]) .content tbody tr:nth-child(4){animation-delay:.24s}
 body:is([data-a-rows=fade],[data-a-rows=slide]) .content tbody tr:nth-child(n+5){animation-delay:.32s}
-body[data-a-rows=highlight] .content tbody tr:hover td{background:#19b8c422!important}
+body[data-a-rows=highlight] .content tbody tr:hover td{background:#61b2aa22!important}
 
 /* Icons and side menu */
 body[data-a-icons=bounce] :is(a,tr):hover .med-ico,body[data-a-icons=bounce] a:hover>svg{animation:a-hop .5s}
@@ -77,12 +77,12 @@ body[data-a-picture=glow] .lab .stage .fig .obj img{animation:a-glow 1.8s ease-i
 @keyframes a-grow{from{transform:scaleY(0)}}
 @keyframes a-width{from{transform:scaleX(0)}}
 @keyframes a-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-@keyframes a-pulse{50%{box-shadow:0 0 0 8px #19b8c400}0%{box-shadow:0 0 0 0 #19b8c488}}
+@keyframes a-pulse{50%{box-shadow:0 0 0 8px #61b2aa00}0%{box-shadow:0 0 0 0 #61b2aa88}}
 @keyframes a-hop{40%{translate:0 -6px}}
 @keyframes a-spin{to{rotate:360deg}}
 @keyframes a-swing{25%{rotate:15deg}75%{rotate:-15deg}}
 @keyframes a-zoomy{to{scale:1.12}}
-@keyframes a-glow{to{filter:drop-shadow(0 0 16px #22d3ee) brightness(1.15)}}
+@keyframes a-glow{to{filter:drop-shadow(0 0 16px #8fcabf) brightness(1.15)}}
 
 /* Page opening: on for every page unless the admin turns it off. */
 @media (prefers-reduced-motion:no-preference){

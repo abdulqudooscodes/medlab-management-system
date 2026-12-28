@@ -1,15 +1,15 @@
 <!-- Post-login transition: self-contained, all styles scoped to #mli -->
 <div id="mli" role="dialog" aria-modal="true" aria-label="Opening your workspace">
 <style>
-#mli{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:#1d3254;color:#e6f6ff;font-family:Inter,"Segoe UI",Arial,sans-serif;text-align:center;transition:opacity .6s,visibility .6s}
+#mli{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:#12323b;color:#def2ec;font-family:Inter,"Segoe UI",Arial,sans-serif;text-align:center;transition:opacity .6s,visibility .6s}
 #mli.done{opacity:0;visibility:hidden}
 #mli video{width:min(1280px,100%);aspect-ratio:16/9;max-height:72vh;object-fit:contain;filter:none;opacity:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
 #mli-track{width:min(520px,90%);height:4px;border-radius:4px;background:#ffffff26;overflow:hidden}
-#mli-fill{display:block;width:0;height:100%;background:#00f2fe}
-#mli #mli-skip{position:absolute;top:18px;right:18px;width:auto;margin:0;padding:7px 16px;border:1px solid #00f2fe55;border-radius:99px;background:transparent;color:#9fdbea;font:600 12px inherit;cursor:pointer}
-#mli #mli-skip:hover,#mli #mli-skip:focus-visible{background:#00f2fe1a;outline:2px solid #00f2fe}
+#mli-fill{display:block;width:0;height:100%;background:#b4e4d7}
+#mli #mli-skip{position:absolute;top:18px;right:18px;width:auto;margin:0;padding:7px 16px;border:1px solid #b4e4d755;border-radius:99px;background:transparent;color:#abdbce;font:600 12px inherit;cursor:pointer}
+#mli #mli-skip:hover,#mli #mli-skip:focus-visible{background:#b4e4d71a;outline:2px solid #b4e4d7}
 #mli-pct{font-size:34px;font-weight:300;font-variant-numeric:tabular-nums}
-#mli-status{font-size:14px;color:#b8d3e6;min-height:20px}
+#mli-status{font-size:14px;color:#afd4ca;min-height:20px}
 </style>
 <button type="button" id="mli-skip">Skip</button>
 <video id="mli-video" src="{{ url_for('static', filename='videos/intro.mp4') }}?v=3" muted autoplay playsinline preload="auto" aria-hidden="true"></video>

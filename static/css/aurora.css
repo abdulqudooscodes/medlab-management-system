@@ -1,50 +1,50 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-:root{--card:#fff;--line:#dfe3e8;--mute:#5f6b7a;--soft:#f4f6f8;--page:#f6f7f9;--txt:#17212f}
-html[data-theme=dark]{--card:#161b22;--line:#2b333d;--mute:#9aa6b4;--soft:#1d242d;--page:#0f1318;--txt:#e6eaf0}
+:root{--card:#fff;--line:#cfddd9;--mute:#436363;--soft:#f4f6f8;--page:#f6f7f9;--txt:#141f23}
+html[data-theme=dark]{--card:#11191c;--line:#232d30;--mute:#7c9f9c;--soft:#192225;--page:#0c1214;--txt:#d6e5e1}
 html body.app.app.app,html body.app.app.app button,html body.app.app.app input,html body.app.app.app select,html body.app.app.app h1,html body.app.app.app h2{font-family:Inter,system-ui,sans-serif}
 html body.app.app.app,html body.app.app.app .main-content{background:var(--page);color:var(--txt)}html body.app.app.app h2,html body.app.app.app th,html body.app.app.app td{color:var(--txt)}
 html body.app.app.app .topbar{background:var(--card);border-bottom:1px solid var(--line);max-width:none;backdrop-filter:none}
 html body.app.app.app .content{padding-top:20px}
 html body.app.app.app .card,html body.app.app.app .recent-section,html body.app.app.app .result-entry-card,html body.app.app.app .stat-card{background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:none;transform:none}
 html body.app.app.app .welcome{background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:none}html body.app.app.app .welcome :is(h1,h2,p){color:var(--txt)}
-html body.app.app.app .primary-btn,html body.app.app.app .tracking-btn{background:#1f4e79;color:#fff;border-radius:6px;box-shadow:none;transform:none}
+html body.app.app.app .primary-btn,html body.app.app.app .tracking-btn{background:#194f55;color:#fff;border-radius:6px;box-shadow:none;transform:none}
 html body.app.app.app .content :is(input,select,textarea),html body.app.app.app .theme-switch,html body.app.app.app .logout-button,html body.app.app.app .tone,html body.app.app.app .status-badge{border-radius:6px}
-@media(min-width:651px){html body.app.app.app .sidebar{background:#14202e;border-radius:0;color:#fff}
-html body.app.app.app .sidebar nav a{border-radius:6px;box-shadow:none;transform:none}html body.app.app.app .sidebar nav a.active{background:#1f4e79}}
+@media(min-width:651px){html body.app.app.app .sidebar{background:#121e22;border-radius:0;color:#fff}
+html body.app.app.app .sidebar nav a{border-radius:6px;box-shadow:none;transform:none}html body.app.app.app .sidebar nav a.active{background:#194f55}}
 html body.app.app.app .sidebar .brand h2{color:#fff}
-html body.app.app.app .track i{background:#2b5c8f}
+html body.app.app.app .track i{background:#216165}
 
 /* Control centre look */
-html[data-theme=dark]{--card:#0e1730;--line:#1f2d52;--mute:#8fa1c7;--soft:#152142;--page:#070d1c;--txt:#eef4ff}
-html body.app.app.app .main-content{background:radial-gradient(50% 35% at 90% 0,#0ea5e930,transparent),radial-gradient(40% 40% at 0 100%,#6366f128,transparent),var(--page)}
-html body.app.app.app .sidebar{background:linear-gradient(180deg,#0a1226,#070d1c);border-right:1px solid #1f2d52}
-html body.app.app.app .sidebar nav a.active{background:linear-gradient(90deg,#2563eb,#0891b2);box-shadow:0 8px 24px -10px #06b6d4}
-html body.app.app.app .card,html body.app.app.app .stat-card,html body.app.app.app .recent-section,html body.app.app.app .md2 .panel{border-radius:16px;background:radial-gradient(420px circle at var(--mx,-500px) var(--my,-500px),#22d3ee1c,transparent 60%),var(--card);box-shadow:0 20px 40px -30px #000}
-html body.app.app.app .primary-btn,html body.app.app.app .md2 .b.main{background:linear-gradient(90deg,#2563eb,#0891b2);border:0;color:#fff}
-html body.app.app.app .md2 .top{position:relative;overflow:hidden;padding:30px;border-radius:20px;border:1px solid #1f3a6e;background:linear-gradient(110deg,#081026,#0b2150 55%,#063b52);color:#fff}
+html[data-theme=dark]{--card:#0a181e;--line:#132f38;--mute:#5baba5;--soft:#0e232b;--page:#070c0e;--txt:#e1efec}
+html body.app.app.app .main-content{background:radial-gradient(50% 35% at 90% 0,#50a9a330,transparent),radial-gradient(40% 40% at 0 100%,#317c7c28,transparent),var(--page)}
+html body.app.app.app .sidebar{background:linear-gradient(180deg,#091217,#070c0e);border-right:1px solid #132f38}
+html body.app.app.app .sidebar nav a.active{background:linear-gradient(90deg,#2b7273,#3b8d8a);box-shadow:0 8px 24px -10px #60b2aa}
+html body.app.app.app .card,html body.app.app.app .stat-card,html body.app.app.app .recent-section,html body.app.app.app .md2 .panel{border-radius:16px;background:radial-gradient(420px circle at var(--mx,-500px) var(--my,-500px),#8fcabf1c,transparent 60%),var(--card);box-shadow:0 20px 40px -30px #000}
+html body.app.app.app .primary-btn,html body.app.app.app .md2 .b.main{background:linear-gradient(90deg,#2b7273,#3b8d8a);border:0;color:#fff}
+html body.app.app.app .md2 .top{position:relative;overflow:hidden;padding:30px;border-radius:20px;border:1px solid #133c45;background:linear-gradient(110deg,#071014,#0a2631 55%,#113740);color:#fff}
 html body.app.app.app .md2 .top>:not(canvas){position:relative}
 .helix{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 html body.app.app.app .md2 .top .helix{left:42%;width:58%;height:190px;opacity:.9}
-html body.app.app.app .md2 .top h1{font-size:30px;color:#fff}html body.app.app.app .md2 .intro{display:block;min-height:130px;max-width:55%}html body.app.app.app .md2 .intro p{color:#a9c1ee;margin:10px 0 20px}
+html body.app.app.app .md2 .top h1{font-size:30px;color:#fff}html body.app.app.app .md2 .intro{display:block;min-height:130px;max-width:55%}html body.app.app.app .md2 .intro p{color:#8ec9be;margin:10px 0 20px}
 html body.app.app.app .md2 .b{display:inline-block}
 html body.app.app.app .md2 .nums{gap:14px;background:none;border:0;margin-top:14px}
-html body.app.app.app .md2 .nums a{background:#ffffff0d;border:1px solid #ffffff1f;border-top:2px solid #22d3ee;border-radius:14px;color:#fff;backdrop-filter:blur(8px);transition:.25s}
-html body.app.app.app .md2 .nums a:hover{transform:translateY(-4px);box-shadow:0 18px 30px -18px #22d3ee}
-html body.app.app.app .md2 .nums strong{font-size:36px;font-weight:700}html body.app.app.app .md2 .nums span{color:#a9c1ee}
+html body.app.app.app .md2 .nums a{background:#ffffff0d;border:1px solid #ffffff1f;border-top:2px solid #8fcabf;border-radius:14px;color:#fff;backdrop-filter:blur(8px);transition:.25s}
+html body.app.app.app .md2 .nums a:hover{transform:translateY(-4px);box-shadow:0 18px 30px -18px #8fcabf}
+html body.app.app.app .md2 .nums strong{font-size:36px;font-weight:700}html body.app.app.app .md2 .nums span{color:#8ec9be}
 html body.app.app.app .md2 .pipe{gap:0}html body.app.app.app .md2 .pipe div{position:relative;border:0;padding:30px 6px 0;text-align:center;align-items:center}
 html body.app.app.app .md2 .pipe div::after{content:"";position:absolute;top:8px;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--c),transparent) 0/50% 100%,var(--line);animation:flow 2.4s linear infinite}
 html body.app.app.app .md2 .pipe div::before{content:"";position:absolute;z-index:1;top:1px;width:11px;height:11px;border-radius:50%;background:var(--card);border:3px solid var(--c);box-shadow:0 0 16px var(--c)}
 @keyframes flow{from{background-position:-100% 0,0 0}to{background-position:200% 0,0 0}}
-html body.app.app.app .md2 .area polyline{stroke-width:3;filter:drop-shadow(0 0 7px #22d3ee)}
-html body.app.app.app .md2 .donut{width:200px;height:200px;filter:drop-shadow(0 0 14px #0ea5e955)}html body.app.app.app .md2 .donut div{width:142px;height:142px}
-html body.app.app.app .md2 .track i{background:linear-gradient(90deg,#2563eb,#22d3ee);box-shadow:0 0 10px #22d3ee}
+html body.app.app.app .md2 .area polyline{stroke-width:3;filter:drop-shadow(0 0 7px #8fcabf)}
+html body.app.app.app .md2 .donut{width:200px;height:200px;filter:drop-shadow(0 0 14px #50a9a355)}html body.app.app.app .md2 .donut div{width:142px;height:142px}
+html body.app.app.app .md2 .track i{background:linear-gradient(90deg,#2b7273,#8fcabf);box-shadow:0 0 10px #8fcabf}
 @media(max-width:1000px){html body.app.app.app .md2 .intro{max-width:none}html body.app.app.app .md2 .top .helix{display:none}}
 .palette{width:min(460px,92vw);margin-top:12vh;padding:10px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt)}
 .palette::backdrop{background:#0009;backdrop-filter:blur(4px)}
 .palette input{width:100%;box-sizing:border-box;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--soft);color:var(--txt)}
 .palette a{display:block;padding:10px 12px;border-radius:8px;color:var(--txt);text-decoration:none}.palette a:hover,.palette a:focus{background:var(--soft)}
 html body .theme-switch.export{margin:0 0 10px}
-html body.app.app.app .welcome{border-left:4px solid #22d3ee;background:linear-gradient(110deg,#0891b226,transparent 60%),var(--card)}
+html body.app.app.app .welcome{border-left:4px solid #8fcabf;background:linear-gradient(110deg,#3b8d8a26,transparent 60%),var(--card)}
 html body.app.app.app .content :is(input:not([type=checkbox]):not([type=radio]),select,textarea){border:1px solid var(--line)}
 html[data-theme=dark] body.app.app.app .content :is(select,option,input,textarea){color:var(--txt);background-color:var(--soft)}
 html[data-theme=dark] body.app.app.app .content .test-option,html[data-theme=dark] body.app.app.app .content .test-option *{color:var(--txt);opacity:1}
@@ -57,44 +57,44 @@ html body.app.app.app .main-content{background:var(--page)}
 html body.app.app.app .sidebar{background:var(--card);border-right:1px solid var(--line)}
 html body.app.app.app .sidebar .brand h2{color:var(--txt)}html body.app.app.app .sidebar .brand p,html body.app.app.app .sidebar-footer small,html body.app.app.app .sidebar-footer p{color:var(--mute)}
 html body.app.app.app .sidebar nav a{color:var(--mute);border-radius:10px}html body.app.app.app .sidebar nav a:hover{background:var(--soft);color:var(--txt)}
-html body.app.app.app .sidebar nav a.active{background:#0071e3;color:#fff;box-shadow:none}
+html body.app.app.app .sidebar nav a.active{background:#2f7979;color:#fff;box-shadow:none}
 html body.app.app.app .topbar{background:color-mix(in srgb,var(--page) 72%,transparent);backdrop-filter:saturate(180%) blur(20px);position:sticky;top:0}
 html body.app.app.app .card,html body.app.app.app .stat-card,html body.app.app.app .recent-section,html body.app.app.app .md2 .panel{border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 2px 20px #0000000a}
 html body.app.app.app .welcome{border:0;border-radius:20px;background:var(--card)}
 html body.app.app.app .logo-box{background:transparent;border:0;box-shadow:none;padding:0}
 html body.app.app.app .logo-box img{width:100%;height:100%;object-fit:contain}
-html body.app.app.app .primary-btn,html body.app.app.app .tracking-btn,html body.app.app.app .md2 .b.main{background:#0071e3;border-radius:99px;color:#fff}
+html body.app.app.app .primary-btn,html body.app.app.app .tracking-btn,html body.app.app.app .md2 .b.main{background:#2f7979;border-radius:99px;color:#fff}
 html body.app.app.app .theme-switch{border-radius:99px}
 html body.app.app.app .md2{gap:20px}
 html body.app.app.app .md2 .top{border:0;border-radius:28px;background:#000;padding:40px}
-html body.app.app.app .md2 .top h1{font-size:40px;letter-spacing:-.025em;background:linear-gradient(90deg,#fff,#7cc4ff,#c7a6ff);-webkit-background-clip:text;color:transparent}
+html body.app.app.app .md2 .top h1{font-size:40px;letter-spacing:-.025em;background:linear-gradient(90deg,#fff,#88c7bc,#7bbfb6);-webkit-background-clip:text;color:transparent}
 html body.app.app.app .md2 .b{border-radius:99px;border-color:#ffffff30;background:#ffffff14;color:#fff}
 html body.app.app.app .md2 .nums a{border:0;background:#ffffff12;border-radius:20px}html body.app.app.app .md2 .nums a:hover{box-shadow:none;background:#ffffff1f}
 html body.app.app.app .md2 .nums strong{font-size:44px;letter-spacing:-.03em}
 html body.app.app.app .md2 h2{font-size:19px;letter-spacing:-.015em}
-html body.app.app.app .md2 .area polyline{stroke:#0a84ff;filter:none}html body.app.app.app .md2 .area path{fill:none;stroke:#0a84ff;stroke-width:3.5;stroke-linecap:round}
+html body.app.app.app .md2 .area polyline{stroke:#3c8d8b;filter:none}html body.app.app.app .md2 .area path{fill:none;stroke:#3c8d8b;stroke-width:3.5;stroke-linecap:round}
 html body.app.app.app .md2 .donut{filter:none}
-html body.app.app.app .md2 .track i{background:linear-gradient(90deg,#0a84ff,#bf5af2);box-shadow:none}
+html body.app.app.app .md2 .track i{background:linear-gradient(90deg,#3c8d8b,#3e918e);box-shadow:none}
 html body.app.app.app .reveal{opacity:0;transform:translateY(26px) scale(.98)}
 html body.app.app.app .shown{opacity:1;transform:none;transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
 html body .login-shell .logo-box{background:transparent;box-shadow:none;border:0}
-html body{background:radial-gradient(50% 50% at 75% 25%,#0a84ff33,transparent),radial-gradient(40% 40% at 20% 85%,#bf5af226,transparent),#000}
+html body{background:radial-gradient(50% 50% at 75% 25%,#3c8d8b33,transparent),radial-gradient(40% 40% at 20% 85%,#3e918e26,transparent),#000}
 html[data-theme=dark] body.app.app.app :is(.user-account,.top-date,table th,table td,#dashSearch){background-color:var(--card);border-color:var(--line)}
 html[data-theme=dark] body.app.app.app table th{background-color:var(--soft)}
 html[data-theme=dark] body.app.app.app .logo-box img{filter:brightness(1.7) drop-shadow(0 0 1px #fff)}
 
 /* Glass theme, colours taken from the logo */
-:root{--card:#ffffffa6;--line:#10243f17;--mute:#56687d;--soft:#10243f0d;--page:#eaf2f4;--txt:#10243f}
-html[data-theme=dark]{--card:#ffffff0e;--line:#ffffff1f;--mute:#9db3c4;--soft:#ffffff12;--page:#07131f;--txt:#eef7f9}
-html body.app.app.app{background:radial-gradient(45vw 45vw at 95% 0,#2fb7b359,transparent 65%),radial-gradient(45vw 45vw at 15% 100%,#4f8fd94d,transparent 65%),var(--page) fixed}
+:root{--card:#ffffffa6;--line:#0f252d17;--mute:#376465;--soft:#0f252d0d;--page:#deece8;--txt:#0f252d}
+html[data-theme=dark]{--card:#ffffff0e;--line:#ffffff1f;--mute:#81b0ab;--soft:#ffffff12;--page:#0a1115;--txt:#e5f2ee}
+html body.app.app.app{background:radial-gradient(45vw 45vw at 95% 0,#5fb1a959,transparent 65%),radial-gradient(45vw 45vw at 15% 100%,#4196924d,transparent 65%),var(--page) fixed}
 html body.app.app.app .main-content{background:transparent}
 html body.app.app.app .sidebar,html body.app.app.app .topbar,html body.app.app.app .card,html body.app.app.app .stat-card,html body.app.app.app .recent-section,html body.app.app.app .welcome,html body.app.app.app .md2 .panel,html body.app.app.app .user-account,html body.app.app.app .top-date{background:var(--card);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid var(--line)}
-html body.app.app.app .sidebar nav a.active,html body.app.app.app .primary-btn,html body.app.app.app .tracking-btn,html body.app.app.app .md2 .b.main{background:#14787c;color:#fff}
-html body.app.app.app .md2 .top{background:linear-gradient(120deg,#10243fee,#12606bd9);border:1px solid #ffffff26}
+html body.app.app.app .sidebar nav a.active,html body.app.app.app .primary-btn,html body.app.app.app .tracking-btn,html body.app.app.app .md2 .b.main{background:#2a7173;color:#fff}
+html body.app.app.app .md2 .top{background:linear-gradient(120deg,#0f252dee,#1f6063d9);border:1px solid #ffffff26}
 html body.app.app.app .md2 .top h1{background:none;color:#fff}
-html body.app.app.app .md2 .area path{stroke:#2fb7b3}html body.app.app.app .md2 .area circle{stroke:#2fb7b3}
-html body.app.app.app .md2 .area stop{stop-color:#2fb7b3}
-html body.app.app.app .md2 .track i{background:linear-gradient(90deg,#14787c,#45c4c0)}
+html body.app.app.app .md2 .area path{stroke:#5fb1a9}html body.app.app.app .md2 .area circle{stroke:#5fb1a9}
+html body.app.app.app .md2 .area stop{stop-color:#5fb1a9}
+html body.app.app.app .md2 .track i{background:linear-gradient(90deg,#2a7173,#74bcb3)}
 html body.app.app.app .md2 table th,html body.app.app.app .md2 table td{background:transparent}
 html body.app.app.app .md2 #dashSearch{background:var(--soft)}
 html body.app.app.app .md2 .ringwrap{position:relative;width:230px;margin:0 auto 18px}
@@ -111,15 +111,15 @@ html body.app.app.app .md2 .split>.panel:first-child{display:flex;flex-direction
 html body.app.app.app .md2 .split>.panel .area{margin:auto 0}
 
 /* Reference layout: white sidebar, soft page, blue accent */
-:root{--card:#fff;--line:#e9ecf3;--mute:#8b93a7;--soft:#f1f3f8;--page:#f5f6fa;--txt:#1d2433}
-html[data-theme=dark]{--card:#171c28;--line:#283043;--mute:#98a2b8;--soft:#222939;--page:#0f131c;--txt:#edf0f7}
+:root{--card:#fff;--line:#d9e7e3;--mute:#658e8c;--soft:#f1f3f8;--page:#f5f6fa;--txt:#182327}
+html[data-theme=dark]{--card:#131a1d;--line:#1e2d32;--mute:#73a09c;--soft:#1c282c;--page:#0c1215;--txt:#ddebe7}
 html body.app.app.app{background:var(--page)}
 html body.app.app.app .sidebar,html body.app.app.app .topbar{background:var(--card);backdrop-filter:none;border-color:var(--line)}
 html body.app.app.app .sidebar{display:flex;flex-direction:column;overflow-y:auto}
 html body.app.app.app .sidebar nav a,html body.app.app.app .sidebar summary{color:var(--txt);font-size:13px;font-weight:600;border-radius:8px;padding:12px 14px;cursor:pointer}
 html body.app.app.app .sidebar details a{padding-left:34px;color:var(--mute);font-weight:500}html body.app.app.app .sidebar details a::before{width:14px;height:14px}
-html body.app.app.app .sidebar nav a.active{background:#3b6fe01a;color:#3b6fe0}
-html body.app.app.app .primary-btn,html body.app.app.app .tracking-btn{background:#3b6fe0}
+html body.app.app.app .sidebar nav a.active{background:#307a7a1a;color:#307a7a}
+html body.app.app.app .primary-btn,html body.app.app.app .tracking-btn{background:#307a7a}
 html body.app.app.app .sidebar>.theme-switch{margin:auto 14px 14px}
 html body.app.app.app .sidebar-footer{display:none}
 html body.app.app.app .sidebar>.theme-switch{color:var(--txt);border:1px solid var(--line);background:var(--soft)}
@@ -127,7 +127,7 @@ html body.app.app.app .sidebar summary{list-style:none;display:flex;align-items:
 html body.app.app.app .sidebar summary::-webkit-details-marker{display:none}
 html body.app.app.app .sidebar summary::before{content:"";width:8px;height:8px;margin:0 5px;border-radius:2px;border:2px solid currentColor}
 html body.app.app.app .sidebar summary::after{content:"⌄";margin-left:auto;transition:transform .2s}
-html body.app.app.app .sidebar details[open] summary::after{transform:rotate(180deg);color:#3b6fe0}
+html body.app.app.app .sidebar details[open] summary::after{transform:rotate(180deg);color:#307a7a}
 
 /* Page entrance on every screen */
 @media (prefers-reduced-motion:no-preference){

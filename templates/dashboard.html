@@ -10,11 +10,11 @@
 
 {% block content %}
 <style>
-body.app.page-dashboard,body.page-dashboard .content{background:linear-gradient(125deg,#eef3f6 40%,#d6eff4)!important}
-html[data-theme=dark] body.app.page-dashboard,html[data-theme=dark] body.page-dashboard .content{background:linear-gradient(125deg,#0a192f 40%,#0c3347)!important}
-body.page-dashboard .lab{--card:#fff;--txt:#152536;--mute:#73859a;--line:#e8eef3;gap:18px}
-html[data-theme=dark] body.page-dashboard .lab{--card:#10243f;--txt:#eef7ff;--mute:#93abc4;--line:#20395a}
-body.page-dashboard .lab .box{background:var(--card)!important;color:var(--txt)!important;border:0!important;border-radius:26px!important;box-shadow:0 18px 40px #1b3a5a14!important}
+body.app.page-dashboard,body.page-dashboard .content{background:linear-gradient(125deg,#dfeeea 40%,#d1e9e3)!important}
+html[data-theme=dark] body.app.page-dashboard,html[data-theme=dark] body.page-dashboard .content{background:linear-gradient(125deg,#0a1920 40%,#0f313b)!important}
+body.page-dashboard .lab{--card:#fff;--txt:#14242a;--mute:#4c807f;--line:#dae8e4;gap:18px}
+html[data-theme=dark] body.page-dashboard .lab{--card:#0f252d;--txt:#e6f2ef;--mute:#6daea8;--line:#133841}
+body.page-dashboard .lab .box{background:var(--card)!important;color:var(--txt)!important;border:0!important;border-radius:26px!important;box-shadow:0 18px 40px #12394214!important}
 body.page-dashboard .lab .top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:20px;align-items:start}
 body.page-dashboard .lab .side{display:grid;gap:16px;min-width:0}
 body.page-dashboard .lab .stage{position:sticky;top:12px;min-height:600px;overflow:hidden}
@@ -22,7 +22,7 @@ body.page-dashboard .lab .stage img{position:absolute;top:50%;left:50%;width:138
 body.page-dashboard .lab .stage .day{mix-blend-mode:multiply}
 body.page-dashboard .lab .night,html[data-theme=dark] body.page-dashboard .lab .day{display:none}
 html[data-theme=dark] body.page-dashboard .lab .night{display:block;mix-blend-mode:screen}
-body.page-dashboard .lab .tag{position:absolute;padding:12px 18px;border-radius:18px;background:var(--card);color:var(--txt);text-decoration:none;text-align:center;box-shadow:0 12px 30px #1b3a5a26}
+body.page-dashboard .lab .tag{position:absolute;padding:12px 18px;border-radius:18px;background:var(--card);color:var(--txt);text-decoration:none;text-align:center;box-shadow:0 12px 30px #12394226}
 body.page-dashboard .lab .tag b{display:block;font-size:24px;font-weight:600}
 body.page-dashboard .lab .t1{left:2%;top:8%}body.page-dashboard .lab .t2{right:2%;top:42%}body.page-dashboard .lab .t3{left:2%;bottom:10%}
 body.page-dashboard .lab header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;color:var(--txt)}
@@ -32,7 +32,7 @@ body.page-dashboard .lab dl{display:flex;gap:26px;margin:0;text-align:center}
 body.page-dashboard .lab dd{margin:0}body.page-dashboard .lab dl strong{font-size:30px;font-weight:400;margin:0;color:var(--txt)}body.page-dashboard .lab dt{font-size:12px;color:var(--mute)}
 body.page-dashboard .lab nav{display:flex;gap:10px}
 body.page-dashboard .lab nav a{padding:11px 20px;border-radius:99px;background:var(--card);color:var(--txt);text-decoration:none;font-size:13px;font-weight:600}
-body.page-dashboard .lab nav a:first-child{background:#0f766e;color:#fff}
+body.page-dashboard .lab nav a:first-child{background:#296e70;color:#fff}
 body.page-dashboard .lab .quad{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
 @media(max-width:1000px){body.page-dashboard .lab .top{grid-template-columns:1fr}body.page-dashboard .lab .stage{position:relative;min-height:440px}}
 body.page-dashboard .lab .stage .fig{position:absolute;top:50%;left:50%;width:138%;transform:translate(-50%,-50%)}
@@ -52,10 +52,10 @@ body.page-dashboard .lab .obj .tag{position:absolute;left:50%;top:100%;bottom:au
 @keyframes sway{from{transform:rotate(-8deg) scale(.98)}to{transform:rotate(8deg) scale(1.04)}}
 @media(prefers-reduced-motion:reduce){body.page-dashboard .lab .obj,body.page-dashboard .lab .stage .fig .obj img{animation:none}}
 .neo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-.neo .nc{grid-column:span 2;min-width:0;background:#262a41;color:#fff;border-radius:18px;padding:18px;box-shadow:0 14px 30px #10162e33}
+.neo .nc{grid-column:span 2;min-width:0;background:#1b2a2f;color:#fff;border-radius:18px;padding:18px;box-shadow:0 14px 30px #0b171d33}
 .neo .nc.wide{grid-column:span 3}.neo .nc.full{grid-column:1/-1}
-html[data-theme=dark] .neo .nc{background:#132746}
-.neo h2{margin:0;font-size:16px;font-weight:600;color:#fff}.neo small,.neo p{color:#9aa6c4}
+html[data-theme=dark] .neo .nc{background:#102933}
+.neo h2{margin:0;font-size:16px;font-weight:600;color:#fff}.neo small,.neo p{color:#70a9a3}
 .neo svg{display:block;width:100%;height:auto;max-height:220px;margin-top:12px}
 body.page-dashboard .lab #main{display:block;width:100%;max-height:265px}
 /* Medium-size cards: readable charts without wasted space */
@@ -66,11 +66,11 @@ body.page-dashboard .lab .neo .nc{padding:17px 18px}
 body.page-dashboard .lab .neo .meter-row{margin-top:11px}
 body.page-dashboard .lab .neo .recent .scroll{max-height:290px;overflow:auto}
 body.page-dashboard .lab .cal{gap:1px;margin-top:8px}body.page-dashboard .lab .cal>*{padding-top:3px;padding-bottom:3px;min-height:0;height:auto;line-height:1.5;aspect-ratio:auto}
-.neo text{fill:#aab5d0;font-size:11px}.neo text.big{fill:#22d3ee;font-size:24px;font-weight:300}
-.neo .track{fill:none;stroke:#3a4060}.neo .grid{stroke:#3a4060}.neo .dot{fill:#fff;stroke:#19d3cf;stroke-width:2.5}
+.neo text{fill:#89b5af;font-size:11px}.neo text.big{fill:#8fcabf;font-size:24px;font-weight:300}
+.neo .track{fill:none;stroke:#213e43}.neo .grid{stroke:#213e43}.neo .dot{fill:#fff;stroke:#89c7bc;stroke-width:2.5}
 .neo .meter-row{display:grid;grid-template-columns:1fr auto;gap:5px;margin-top:12px;font-size:12px}
-.neo .meter-row div{grid-column:1/-1;height:6px;border-radius:9px;background:#181b2d}
-.neo .meter-row i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#2f80ff,#19d3cf)}
+.neo .meter-row div{grid-column:1/-1;height:6px;border-radius:9px;background:#121a1e}
+.neo .meter-row i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#3b8c89,#89c7bc)}
 @media(max-width:1100px){.neo .nc,.neo .nc.wide{grid-column:span 3}}
 @media(max-width:700px){.neo .nc,.neo .nc.wide{grid-column:1/-1}}
 </style>
@@ -78,8 +78,8 @@ body.page-dashboard .lab .cal{gap:1px;margin-top:8px}body.page-dashboard .lab .c
 {% set counts = {} %}
 {% for s in status_overview %}{% set _ = counts.update({s[0]: s[1]}) %}{% endfor %}
 {% set total = statistics[1] or 0 %}
-{% set stages = [('Registered','#7886d6'), ('Collected','#6b6ed0'), ('Received at Laboratory','#3f7fc9'),
-                 ('Under Testing','#c97a22'), ('Testing Completed','#1c93a3'), ('Report Ready','#168577'), ('Delivered','#3a9a6d')] %}
+{% set stages = [('Registered','#409491'), ('Collected','#327d7d'), ('Received at Laboratory','#358382'),
+                 ('Under Testing','#c97a22'), ('Testing Completed','#3c8d8b'), ('Report Ready','#317c7c'), ('Delivered','#3f928f')] %}
 {% set colors = dict(stages) %}
 {% set can_register = current_user.role in ['admin', 'receptionist'] %}
 
@@ -89,10 +89,10 @@ body.page-dashboard .lab .cal{gap:1px;margin-top:8px}body.page-dashboard .lab .c
 <section data-card="value_month" class="box chartbox"><h2>{{ title }}</h2><small>{{ note }}</small>
 <div class="bars">{% for label, n in rows %}<div title="{{ label }}: {{ n }}"><b>{{ '{:,}'.format(n) if n else '' }}</b><i style="--h:{{ (100 * n / top)|round if top else 0 }};height:{{ (100 * n / top)|round if top else 0 }}px"></i><span>{{ label }}</span></div>{% endfor %}</div></section>{% endmacro %}
 <style>
-body.app.page-dashboard,body.page-dashboard .content{background:radial-gradient(40% 50% at 15% 10%,#b7cbe0,transparent),radial-gradient(45% 55% at 85% 30%,#ecd9d0,transparent),linear-gradient(135deg,#d5dee8,#eef1f4)!important}
-html[data-theme=dark] body.app.page-dashboard,html[data-theme=dark] body.page-dashboard .content{background:radial-gradient(45% 55% at 80% 20%,#3a2440,transparent),linear-gradient(135deg,#0a192f,#10304a)!important}
-body.page-dashboard .lab{--card:#ffffffa8;--edge:#ffffffd0}html[data-theme=dark] body.page-dashboard .lab{--card:#10243fb0;--edge:#ffffff1f}
-.gcard,.neo .nc,html[data-theme=dark] .neo .nc{background:var(--card)!important;border:1px solid var(--edge)!important;border-radius:28px!important;box-shadow:0 18px 40px #1b3a5a1f!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:var(--txt)}
+body.app.page-dashboard,body.page-dashboard .content{background:radial-gradient(40% 50% at 15% 10%,#a8ccc3,transparent),radial-gradient(45% 55% at 85% 30%,#ecd9d0,transparent),linear-gradient(135deg,#c9d8d4,#eef1f4)!important}
+html[data-theme=dark] body.app.page-dashboard,html[data-theme=dark] body.page-dashboard .content{background:radial-gradient(45% 55% at 80% 20%,#1b2a2f,transparent),linear-gradient(135deg,#0a1920,#0f2f39)!important}
+body.page-dashboard .lab{--card:#ffffffa8;--edge:#ffffffd0}html[data-theme=dark] body.page-dashboard .lab{--card:#0f252db0;--edge:#ffffff1f}
+.gcard,.neo .nc,html[data-theme=dark] .neo .nc{background:var(--card)!important;border:1px solid var(--edge)!important;border-radius:28px!important;box-shadow:0 18px 40px #1239421f!important;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);color:var(--txt)}
 .neo h2{color:var(--txt)}.neo text{fill:var(--mute)}.neo .track,.neo .grid{stroke:var(--line)}.neo .meter-row div{background:var(--line)}
 body.page-dashboard .lab .gl{display:grid;gap:18px;align-items:start;grid-template-columns:220px minmax(0,1fr) minmax(0,300px) 140px;grid-template-areas:"me hero side tiles"}
 .gl [data-card=picture],.gl .og{display:contents}
@@ -101,19 +101,19 @@ body.page-dashboard .lab .gl{display:grid;gap:18px;align-items:start;grid-templa
 .gl-me{grid-area:me;display:grid;gap:12px}.gl-side{grid-area:side;display:grid;gap:16px;min-width:0}
 .gl-me .kpi{display:flex!important;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);grid-column:auto!important}
 body.page-dashboard .lab .gl .kpi img{width:46px;height:46px}.gl .kpi strong{display:block;font-size:26px}
-.gl-me a{display:block;margin-top:8px;padding:11px;border-radius:99px;background:#155e8a;color:#fff;text-align:center;text-decoration:none;font-weight:600;font-size:13px}
+.gl-me a{display:block;margin-top:8px;padding:11px;border-radius:99px;background:#206165;color:#fff;text-align:center;text-decoration:none;font-weight:600;font-size:13px}
 .og-hero{grid-area:hero}
 .og-stage{position:relative;width:100%;max-width:620px;margin:8px auto;aspect-ratio:1}
-body.page-dashboard .lab .gl .og-stage img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 30px #1b2a4a4d);animation:og-float 4s ease-in-out infinite alternate}
+body.page-dashboard .lab .gl .og-stage img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 30px #132c344d);animation:og-float 4s ease-in-out infinite alternate}
 @keyframes og-float{to{translate:0 -12px}}
 .og-stage i{position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 9px #ffffff80;animation:og-dot 1.8s infinite}
 @keyframes og-dot{50%{box-shadow:0 0 0 15px #ffffff1a}}
 .og ul{margin:0 0 10px;padding:0;list-style:none;font-size:13px}.og li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
-.og-hero a{color:#0f8794;font-weight:600;font-size:13px}
+.og-hero a{color:#34807f;font-weight:600;font-size:13px}
 .og-tiles{grid-area:tiles;display:grid;gap:12px;max-height:980px;overflow-y:auto;padding:2px}
 .gl .og-tiles button{display:block;cursor:pointer;padding:10px 6px;text-align:center;font:600 13px inherit;color:var(--txt);transition:translate .2s}
-.gl .og-tiles button:hover{translate:0 -3px}.gl .og-tiles button.on{background:#ffffff!important;outline:2px solid #155e8a}
-html[data-theme=dark] .gl .og-tiles button.on{background:#1d4268!important}
+.gl .og-tiles button:hover{translate:0 -3px}.gl .og-tiles button.on{background:#ffffff!important;outline:2px solid #206165}
+html[data-theme=dark] .gl .og-tiles button.on{background:#154149!important}
 body.page-dashboard .lab .gl .og-tiles img{display:block;width:88px;height:88px;margin:0 auto 4px;object-fit:contain}
 .og-tiles span,.og-tiles small{display:block}
 .gl-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
@@ -132,18 +132,18 @@ body.page-dashboard .lab .gl .og-tiles img{width:78px;height:78px}
 .gl-side{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;align-items:stretch}
 .gl-side>*{grid-column:span 2}.gl-side>[data-card=monthly]{grid-column:span 4}
 .gl-side>div .daypanel{margin:0;display:grid;gap:18px;height:100%}
-body.page-dashboard .lab .gl-side #main{max-height:none;height:auto}.gl-side #main text{font-size:15px}
+body.page-dashboard .lab .gl-side #main{max-height:none;height:auto}.gl-side #main text{font-size:11px}
 @media(max-width:1200px){body.page-dashboard .lab .gl{grid-template-columns:minmax(0,1fr) 230px;grid-template-areas:"hero tiles" "me me" "side side"}.gl-side>*,.gl-side>[data-card=monthly]{grid-column:span 3}}
 @media(max-width:800px){body.page-dashboard .lab .gl{grid-template-columns:minmax(0,1fr);grid-template-areas:"hero" "tiles" "me" "side"}
 .og-tiles{grid-template-columns:repeat(5,104px);grid-template-rows:auto auto;grid-auto-flow:row;overflow-x:auto}
 .gl-side>*,.gl-side>[data-card=monthly]{grid-column:1/-1}}
 /* glass window like the reference: profile, organ, charts beside it, tiles outside */
-body.page-dashboard .lab .gl{gap:14px;padding:16px 150px 16px 16px;position:relative;border-radius:38px;background:linear-gradient(135deg,#ffffff80,#ffffff40);border:1px solid var(--edge);box-shadow:0 40px 80px -30px #1b2a4a55;grid-template-columns:210px minmax(0,1fr) 290px;grid-template-areas:"me tabs tabs" "me hero side"}
-.gl-tabs{grid-area:tabs;display:flex;gap:10px}.gl-tabs a{flex:1;padding:9px;border-radius:99px;background:#ffffff70;color:var(--txt);text-align:center;text-decoration:none;font-size:13px;font-weight:600}.gl-tabs a.on{background:#fff;color:#152536}
+body.page-dashboard .lab .gl{gap:14px;padding:16px 150px 16px 16px;position:relative;border-radius:38px;background:linear-gradient(135deg,#ffffff80,#ffffff40);border:1px solid var(--edge);box-shadow:0 40px 80px -30px #132c3455;grid-template-columns:210px minmax(0,1fr) 290px;grid-template-areas:"me tabs tabs" "me hero side"}
+.gl-tabs{grid-area:tabs;display:flex;gap:10px}.gl-tabs a{flex:1;padding:9px;border-radius:99px;background:#ffffff70;color:var(--txt);text-align:center;text-decoration:none;font-size:13px;font-weight:600}.gl-tabs a.on{background:#fff;color:#14242a}
 .gl-me{align-content:start;gap:16px}
 .og-hero{border:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
 .og-stage{width:100%;margin:auto}.og-stage::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(closest-side,#fff 30%,#ffffff55 75%,transparent);border:1px solid var(--edge)}
-html[data-theme=dark] .og-stage::before{background:radial-gradient(closest-side,#2a5175,#1d426833 75%,transparent)}
+html[data-theme=dark] .og-stage::before{background:radial-gradient(closest-side,#1b5358,#15414933 75%,transparent)}
 body.page-dashboard .lab .gl .og-stage img{position:relative}
 .gl .og-tiles{grid-area:auto;position:absolute;top:16px;right:14px;bottom:16px;width:122px;display:flex;flex-direction:column;gap:12px;overflow-y:auto;overflow-x:hidden}
 .gl .og-tiles button{flex:none}
@@ -163,22 +163,33 @@ body.page-dashboard .lab .gl .og-tiles img{width:84px;height:84px}
   {% if can_register %}<nav data-card="buttons"><a href="{{ url_for('patients') }}">Register patient</a><a href="{{ url_for('sample_management') }}">New sample</a></nav>{% endif %}</header>
  <div data-card="picture">{% include "body_scan.html" %}</div>
  <div class="gl-side">
-  {% if current_user.role == 'admin' %}<section class="gcard gl-admin"><h2>Admin actions</h2>{% for label, page, pic in [('Verify results','result_verification','organ_blood'),('Manage tests','test_management','organ_sugar'),('Appointments','appointments','organ_brain'),('Users','user_management','organ_heart')] %}<a class="gl-row" href="{{ url_for(page) }}"><img src="{{ url_for('static', filename='images/' ~ pic ~ '.webp') }}" alt=""><span>{{ label }}</span><b>›</b></a>{% endfor %}</section>{% endif %}
+  {% set sp = spotlight(current_user.role) %}{% if sp is not none %}<section class="gcard spot"><h2>Next appointment</h2>
+  {% if sp %}<div class="spot-top">{% if sp.photo %}<img class="face big" src="{{ sp.photo }}" alt="">{% else %}<span class="face big">{{ sp.initials }}</span>{% endif %}<div><b>{{ sp.name }}</b><small>{% if sp.age is not none %}{{ sp.age }} years{% endif %}{% if sp.gender %} · {{ sp.gender }}{% endif %}</small></div></div>
+  <dl class="spot-facts"><dt>When</dt><dd>{{ sp.day }}, {{ sp.time }}</dd><dt>Tests</dt><dd>{{ sp.tests or '-' }}</dd><dt>Doctor</dt><dd>{{ sp.doctor or 'Not needed' }}</dd></dl>
+  <div class="spot-foot"><span class="pill {{ 'ok' if sp.status == 'Confirmed' else 'wait' }}">{{ sp.status }}</span><a href="{{ url_for('appointments') }}">Open appointments</a></div>
+  {% else %}<p class="empty">No upcoming appointments.</p>{% endif %}</section>{% endif %}
   <section data-card="monthly" class="gcard chartbox"><h2>Monthly work</h2><small>Samples and verified results</small><svg id="main" viewBox="0 0 700 260" data-m="{{ x.months|tojson|forceescape }}"></svg>
-   <p class="keys"><span style="--c:#2f80ff">Samples</span><span style="--c:#19d3cf">Verified</span></p></section>
+   <p class="keys"><span style="--c:#3b8c89">Samples</span><span style="--c:#89c7bc">Verified</span></p></section>
+  {% if current_user.role == 'admin' %}<section class="gcard gl-admin"><h2>Admin actions</h2>{% for label, page, pic in [('Verify results','result_verification','shield-check'),('Manage tests','test_management','flask-conical'),('Appointments','appointments','calendar-check'),('Users','user_management','user-cog')] %}<a class="gl-row" href="{{ url_for(page) }}"><i class="tile"><i class="ico-{{ pic }}"></i></i><span>{{ label }}</span><b>›</b></a>{% endfor %}</section>{% endif %}
   <div>{% include "today.html" %}</div>
   <section class="gcard"><h2>Sample journey</h2>{% for name, color in stages %}<div class="gl-row"><span>{{ name }}</span><b>{{ counts.get(name, 0) }}</b></div>{% endfor %}</section>
   <section data-card="recent" class="gcard"><h2>Recent samples</h2>{% for r in recent_samples[:6] %}<div class="gl-row"><span>{{ r[1] }}<br><small>{{ r[0] }} · {{ r[2] }}</small></span><small>{{ r[3] }}</small></div>{% else %}<p>No samples yet</p>{% endfor %}</section>
   <section data-card="calendar" class="gcard"><h2 id="calTitle"></h2><small id="calDay"></small><div class="cal" id="cal"></div></section>
  </div>
 </div>
+<section class="team"><div class="team-head"><div><h2>Doctors &amp; availability</h2><small>Who is in the lab today and through the week</small></div>{% if current_user.role == 'admin' %}<a href="{{ url_for('lab_timings') }}">Manage doctors</a>{% endif %}</div>
+<div class="doc-grid">{% for d in doctors_today() %}<article class="doc {{ d.state }}">
+<div class="doc-top">{% if d.photo %}<img class="face" src="{{ d.photo }}" alt="">{% else %}<span class="face">{{ d.initials }}</span>{% endif %}<div><b>{{ d.name }}</b><small>{{ d.specialty }}</small></div></div>
+<span class="pill {{ {'on':'ok','later':'wait','off':'off'}[d.state] }}">{{ d.note }}</span>
+<div class="days">{% for n, works, today in d.days %}<i class="{{ 'on' if works }} {{ 'now' if today }}">{{ n }}</i>{% endfor %}</div><small>{{ d.hours }}</small>
+</article>{% else %}<p class="empty">No doctors added yet.{% if current_user.role == 'admin' %} Add them in Lab Timings.{% endif %}</p>{% endfor %}</div></section>
 <div class="neo">
  <section data-card="daily" class="nc wide"><h2>Samples, last 30 days</h2><small>Collected each day</small><div data-chart="daily"></div></section>
- <section data-card="progress" class="nc full"><h2>Lab progress</h2><small>All time</small><div data-chart="rings"></div></section>
  <section data-card="hours" class="nc wide"><h2>Busy hours</h2><small>Samples by hour, last 30 days</small><div data-chart="hours"></div></section>
- <section data-card="turnaround" class="nc wide"><h2>Turnaround time</h2><small>Hours from collection to verification</small><div data-chart="turnaround"></div></section>
+ <section data-card="progress" class="nc "><h2>Lab progress</h2><small>All time</small><div data-chart="rings"></div></section>
  <section data-card="journey" class="nc "><h2>Sample journey</h2><small>Samples at each step now</small><div data-chart="stages"></div></section>
  <section data-card="tests" class="nc "><h2>Most requested tests</h2><small>All time</small><div data-chart="tests"></div></section>
+ <section data-card="turnaround" class="nc four"><h2>Turnaround time</h2><small>Hours from collection to verification</small><div data-chart="turnaround"></div></section>
  <section data-card="specimens" class="nc "><h2>Specimens</h2><small>All samples</small><div data-chart="specimens"></div></section>
  <section data-card="weekdays" class="nc wide"><h2>Busy weekdays</h2><small>Last 30 days</small><div data-chart="weekdays"></div></section>
  <section data-card="gender" class="nc wide"><h2>Patients by gender</h2><small>Registered patients</small><div data-chart="gender"></div></section>
@@ -191,6 +202,25 @@ body.page-dashboard .lab .gl .og-tiles img{width:84px;height:84px}
 
 </div>
 <script type="application/json" id="chart-data">{{ dashboard_data(current_user.role)|tojson }}</script>
+<script>
+/* Whatever cards are switched on, the last one in a row stretches to the edge. */
+(function () {
+  const grid = document.querySelector(".neo");
+  function fill() {
+    const cards = Array.from(grid.children).filter(function (c) { c.style.removeProperty("grid-column-end"); return c.offsetParent; });
+    cards.forEach(function (card, i) {
+      const next = cards[i + 1];
+      if (next && next.offsetTop === card.offsetTop) return;
+      const gap = grid.getBoundingClientRect().right - card.getBoundingClientRect().right;
+      if (gap > 40) {
+        const unit = (grid.clientWidth + 16) / 6, span = Math.round((card.offsetWidth + 16) / unit) + Math.round(gap / unit);
+        card.style.setProperty("grid-column-end", "span " + span, "important");
+      }
+    });
+  }
+  fill(); addEventListener("resize", fill);
+})();
+</script>
 {% endblock %}
 
 {% block scripts %}
@@ -218,16 +248,17 @@ body.page-dashboard .lab .gl .og-tiles img{width:84px;height:84px}
   const c = document.getElementById("main"), m = JSON.parse(c.dataset.m);
   const max = Math.ceil(Math.max(5, ...m.map(function (r) { return Math.max(r[1], r[3]); })) / 5) * 5;
   // With a typed card height, redraw the plot to fill the space that is left.
-  const tall = getComputedStyle(c).getPropertyValue("--sized") && c.clientWidth ? Math.max(120, Math.round(700 * c.clientHeight / c.clientWidth)) : 260;
-  c.setAttribute("viewBox", "0 0 700 " + tall);
+  const wide = Math.max(280, c.clientWidth || 700);
+  const tall = getComputedStyle(c).getPropertyValue("--sized") && c.clientHeight ? Math.max(120, c.clientHeight) : 210;
+  c.setAttribute("viewBox", "0 0 " + wide + " " + tall);
   const base = tall - 36, plot = base - 14;
-  const a = pts(m.map(function (r) { return r[1]; }), 40, 640, 14, plot, max), b = pts(m.map(function (r) { return r[3]; }), 40, 640, 14, plot, max);
+  const a = pts(m.map(function (r) { return r[1]; }), 40, wide - 60, 14, plot, max), b = pts(m.map(function (r) { return r[3]; }), 40, wide - 60, 14, plot, max);
   let h = "";
-  for (let i = 0; i <= 5; i++) { const y = base - i * plot / 5; h += '<line x1="40" x2="680" y1="' + y + '" y2="' + y + '"/><text x="8" y="' + (y + 4) + '">' + max / 5 * i + "</text>"; }
-  h += path(smooth(a) + " L680," + base + " L40," + base + "Z", 'fill="#3b6fe01a"') + path(smooth(b), line + ' stroke="#8b96ad"') + path(smooth(a), line + ' stroke="#3b6fe0"');
-  m.forEach(function (r, i) { h += '<text x="' + (a[i][0] - 10) + '" y="' + (tall - 12) + '">' + r[0] + '</text><circle cx="' + a[i][0] + '" cy="' + a[i][1] + '" r="5"><title>' + r[0] + ": " + r[1] + " samples, " + r[3] + " verified</title></circle>"; });
+  for (let i = 0; i <= 5; i++) { const y = base - i * plot / 5; h += '<line x1="40" x2="' + (wide - 20) + '" y1="' + y + '" y2="' + y + '"/><text x="8" y="' + (y + 4) + '">' + max / 5 * i + "</text>"; }
+  h += path(smooth(a) + " L" + (wide - 20) + "," + base + " L40," + base + "Z", 'fill="#307a7a1a"') + path(smooth(b), line + ' stroke="#629592"') + path(smooth(a), line + ' stroke="#307a7a"');
+  m.forEach(function (r, i) { h += (wide > 520 || i % 2 === 1 ? '<text x="' + (a[i][0] - 10) + '" y="' + (tall - 12) + '">' + r[0] + '</text>' : "") + '<circle cx="' + a[i][0] + '" cy="' + a[i][1] + '" r="5"><title>' + r[0] + ": " + r[1] + " samples, " + r[3] + " verified</title></circle>"; });
   c.innerHTML = h;
-  const colors = ["#3b6fe0", "#a855c7", "#0e8fb8", "#159a6b", "#d9822b"];
+  const colors = ["#307a7a", "#327e7e", "#3b8b89", "#3d8f8c", "#d9822b"];
   document.querySelectorAll(".dw").forEach(function (box) {
     const items = Array.from(box.querySelectorAll("li[data-v]")), sum = items.reduce(function (t, li) { return t + +li.dataset.v; }, 0);
     let off = 0, out = "";
@@ -251,6 +282,25 @@ body.page-dashboard .lab .gl .og-tiles img{width:84px;height:84px}
       });
     });
   }
+})();
+</script>
+<script>
+/* Whatever cards are switched on, the last one in a row stretches to the edge. */
+(function () {
+  const grid = document.querySelector(".neo");
+  function fill() {
+    const cards = Array.from(grid.children).filter(function (c) { c.style.removeProperty("grid-column-end"); return c.offsetParent; });
+    cards.forEach(function (card, i) {
+      const next = cards[i + 1];
+      if (next && next.offsetTop === card.offsetTop) return;
+      const gap = grid.getBoundingClientRect().right - card.getBoundingClientRect().right;
+      if (gap > 40) {
+        const unit = (grid.clientWidth + 16) / 6, span = Math.round((card.offsetWidth + 16) / unit) + Math.round(gap / unit);
+        card.style.setProperty("grid-column-end", "span " + span, "important");
+      }
+    });
+  }
+  fill(); addEventListener("resize", fill);
 })();
 </script>
 {% endblock %}

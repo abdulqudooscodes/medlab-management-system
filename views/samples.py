@@ -309,7 +309,7 @@ def sample_receipt(sample_id):
     code, collected, patient_id, name, phone = sample
     text = getSampleStyleSheet()
     grid = TableStyle([
-        ("LINEBELOW", (0, 0), (-1, -1), 0.5, colors.HexColor("#D8E2E8")),
+        ("LINEBELOW", (0, 0), (-1, -1), 0.5, colors.HexColor("#cddbd7")),
         ("ALIGN", (1, 0), (1, -1), "RIGHT"),
         ("FONTNAME", (0, -1), (-1, -1), "Helvetica-Bold"),
     ])

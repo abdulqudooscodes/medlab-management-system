@@ -106,7 +106,7 @@
             for (let i = 0; i < n; i++) {
                 const a = i * 0.32 + time / 900, x = i * 18 + 9;
                 const y1 = h / 2 + Math.sin(a) * amp, y2 = h / 2 - Math.sin(a) * amp;
-                g.strokeStyle = "rgba(125,170,255,.22)";
+                g.strokeStyle = "rgba(103,181,173,.22)";
                 g.beginPath(); g.moveTo(x, y1); g.lineTo(x, y2); g.stroke();
                 [[y1, Math.cos(a), "34,211,238"], [y2, -Math.cos(a), "129,140,248"]].forEach(function (p) {
                     g.fillStyle = "rgba(" + p[2] + "," + (0.6 + p[1] * 0.35) + ")";

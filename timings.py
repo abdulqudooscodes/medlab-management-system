@@ -5,6 +5,7 @@ from flask import redirect, render_template, request, url_for
 
 from db import get_db_connection
 from names import MESSAGE as ENGLISH_ONLY, clean_name, is_english_name
+from people import read_photo, save_photo
 
 DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 
@@ -99,10 +100,17 @@ def add_timing_routes(app, save):
                 if not is_english_name(name):
                     raise ValueError(ENGLISH_ONLY)
                 starts, ends = read_range("starts", "ends", required=True)
-                connection.execute(
+                photo = read_photo(request.files.get("photo"))
+                new_id = connection.execute(
                     "INSERT INTO doctors (name, specialty, weekdays, starts, ends) "
-                    "VALUES (%s,%s,%s,%s,%s)",
-                    (name, form.get("specialty", "")[:100], days, starts, ends))
+                    "VALUES (%s,%s,%s,%s,%s) RETURNING doctor_id",
+                    (name, form.get("specialty", "")[:100], days, starts, ends)).fetchone()[0]
+                save_photo(connection, new_id, form.get("preset"), photo)
+            elif action == "photo":
+                photo = read_photo(request.files.get("photo"))
+                if not photo and not form.get("preset"):
+                    raise ValueError("Choose a photo or a sample avatar.")
+                save_photo(connection, form.get("id", type=int), form.get("preset"), photo)
             elif action == "remove_doctor":
                 connection.execute("UPDATE doctors SET is_active=FALSE WHERE doctor_id=%s",
                                    (form.get("id", type=int),))

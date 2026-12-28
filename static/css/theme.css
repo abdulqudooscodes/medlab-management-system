@@ -1,34 +1,34 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 /* MEDLAB shared design for every page. Loaded after style.css. */
-body.app,body.app .main-content{background:#eef3f4;color:#10222f}
+body.app,body.app .main-content{background:#eef3f4;color:#111f25}
 body.app .main-content{min-width:0}
 body.app .topbar{background:transparent;border:0;box-shadow:none}
-body.app .welcome{background:linear-gradient(120deg,#0d3442,#12706f 60%,#1f9d8d);border:0;border-radius:22px;padding:24px 26px;margin-bottom:20px;box-shadow:none}
+body.app .welcome{background:linear-gradient(120deg,#123039,#266a6d 60%,#419692);border:0;border-radius:22px;padding:24px 26px;margin-bottom:20px;box-shadow:none}
 body.app .welcome h1,body.app .welcome h2{color:#fff;margin:0 0 6px}
-body.app .welcome p{color:#d5f1ed;margin:0}
-body.app .card,body.app .recent-section,body.app .stat-card,body.app .result-entry-card{background:#fff;border:0;border-radius:20px;box-shadow:0 2px 10px rgba(16,51,58,.05)}
-body.app .stat-card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(16,51,58,.10)}
-body.app .card h2,body.app .recent-section h2{color:#10222f}
-body.app table th{background:#f5f9f9;color:#73838e;font-size:11px;text-transform:uppercase}
-body.app table th,body.app table td{border-bottom:1px solid #e8eef0}
+body.app .welcome p{color:#d3eae3;margin:0}
+body.app .card,body.app .recent-section,body.app .stat-card,body.app .result-entry-card{background:#fff;border:0;border-radius:20px;box-shadow:0 2px 10px rgba(22,46,53,.05)}
+body.app .stat-card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(22,46,53,.10)}
+body.app .card h2,body.app .recent-section h2{color:#111f25}
+body.app table th{background:#f5f9f9;color:#557878;font-size:11px;text-transform:uppercase}
+body.app table th,body.app table td{border-bottom:1px solid #dae8e4}
 body.app table tbody tr:hover{background:#f5f9f9}
-body.app .content input:not([type=checkbox]):not([type=radio]):not([type=hidden]),body.app .content select,body.app .content textarea{border:1px solid #dbe5e8;border-radius:12px;background:#fff}
-body.app .content input:focus,body.app .content select:focus,body.app .content textarea:focus{border-color:#137f78;box-shadow:0 0 0 3px rgba(19,127,120,.14);outline:0}
-body.app .content input[type=checkbox],body.app .content input[type=radio]{accent-color:#137f78}
-body.app .primary-btn,body.app .tracking-btn{background:#137f78;color:#fff;border-radius:12px;box-shadow:none}
-body.app .primary-btn:hover,body.app .tracking-btn:hover{background:#0f6761}
+body.app .content input:not([type=checkbox]):not([type=radio]):not([type=hidden]),body.app .content select,body.app .content textarea{border:1px solid #cfdeda;border-radius:12px;background:#fff}
+body.app .content input:focus,body.app .content select:focus,body.app .content textarea:focus{border-color:#2e7677;box-shadow:0 0 0 3px rgba(46,118,119,.14);outline:0}
+body.app .content input[type=checkbox],body.app .content input[type=radio]{accent-color:#2e7677}
+body.app .primary-btn,body.app .tracking-btn{background:#2e7677;color:#fff;border-radius:12px;box-shadow:none}
+body.app .primary-btn:hover,body.app .tracking-btn:hover{background:#226367}
 body.app .edit-btn,body.app .delete-btn,body.app .cancel-btn,body.app .tracking-clear{border-radius:10px}
 body.app .status-badge,body.app .test-status{border-radius:20px}
 /* Light sidebar and top bar, dashboard page only */
 body.app,body.app .main-content{background:#eef3f4}
 body.app .topbar{background:transparent;border:0;box-shadow:none}
 @media(min-width:651px){
-body.app .sidebar{background:#fff;color:#10222f;box-shadow:none;border:0;border-radius:0 24px 24px 0}
-body.app .sidebar .brand h2{color:#10222f}
-body.app .sidebar .brand p,body.app .sidebar-footer p,body.app .sidebar-footer small{color:#73838e}
-body.app .sidebar nav a{display:flex;align-items:center;gap:11px;color:#435763;border-radius:12px}
-body.app .sidebar nav a:hover{background:#e6f4f2;color:#137f78}
-body.app .sidebar nav a.active{background:#137f78;color:#fff}
+body.app .sidebar{background:#fff;color:#111f25;box-shadow:none;border:0;border-radius:0 24px 24px 0}
+body.app .sidebar .brand h2{color:#111f25}
+body.app .sidebar .brand p,body.app .sidebar-footer p,body.app .sidebar-footer small{color:#557878}
+body.app .sidebar nav a{display:flex;align-items:center;gap:11px;color:#325355;border-radius:12px}
+body.app .sidebar nav a:hover{background:#deede9;color:#2e7677}
+body.app .sidebar nav a.active{background:#2e7677;color:#fff}
 body.app .sidebar nav a::before{content:"";position:static;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--icon) center/contain no-repeat;mask:var(--icon) center/contain no-repeat}
 }
 body.app .sidebar nav a[href="/"]{--icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%204h6v6H4zM14%204h6v6h-6zM4%2014h6v6H4zM14%2014h6v6h-6z%27/%3E%3C/svg%3E")}
@@ -51,17 +51,17 @@ body.app .content{padding:8px 28px 32px;max-width:1720px;width:100%;margin:0 aut
 body.app .topbar{padding:16px 28px;gap:14px;min-height:74px;max-width:1720px;width:100%;margin:0 auto}
 body.app .topbar-brand{display:none}
 body.app .topbar h2{font-size:22px;line-height:1.3;min-width:0}
-body.app .top-date{margin-left:auto;background:#fff;border-radius:12px;padding:10px 14px;font-size:12px;font-weight:600;color:#435763;white-space:nowrap}
+body.app .top-date{margin-left:auto;background:#fff;border-radius:12px;padding:10px 14px;font-size:12px;font-weight:600;color:#325355;white-space:nowrap}
 body.app .user-account{margin-left:0;background:#fff;border-radius:16px;padding:6px 8px}
 body.app .top-date + .user-account{margin-left:0}
-body.app .user-avatar{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#0d3442,#1f9d8d);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+body.app .user-avatar{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#123039,#419692);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
 body.app .user-details{align-items:flex-start;white-space:nowrap}
 
 /* logo: enlarge the artwork without editing the image file */
-.logo-box{position:relative;display:block;width:48px;height:48px;overflow:hidden;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(13,52,66,.14);flex:none}
+.logo-box{position:relative;display:block;width:48px;height:48px;overflow:hidden;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(18,48,57,.14);flex:none}
 .logo-box img{position:absolute;width:112px!important;height:112px!important;max-width:none!important;left:-32px;top:-22px;margin:0!important}
 
-body.app .sidebar .brand{padding:6px 4px 14px;margin-bottom:12px;align-items:flex-start;text-align:left;border-bottom:1px solid #e8eef0}
+body.app .sidebar .brand{padding:6px 4px 14px;margin-bottom:12px;align-items:flex-start;text-align:left;border-bottom:1px solid #dae8e4}
 body.app .sidebar .brand-header{flex-direction:row;justify-content:flex-start;align-items:center;gap:12px}
 body.app .sidebar .brand-header h2{font-size:20px;margin:0}
 body.app .sidebar .brand p{margin:-12px 0 0 60px;text-align:left;font-size:11px}
@@ -76,7 +76,7 @@ body.app .card,body.app .recent-section{padding:22px;margin-top:0;margin-bottom:
 body.app .card>p,body.app .recent-section>p{margin:0 0 14px;line-height:1.6}
 body.app .card>h2,body.app .recent-section>h2{margin-bottom:12px;line-height:1.35}
 body.app .stats-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-bottom:20px}
-body.app .stat-card{border-top:4px solid #137f78}
+body.app .stat-card{border-top:4px solid #2e7677}
 body.app .stat-card h3{margin-bottom:10px}
 body.app .report-item{gap:16px;border-radius:14px}
 body.app .report-item a{flex:none}
@@ -88,37 +88,37 @@ body.app .content .status-update-form select{min-width:145px;width:auto;height:4
 body.app .status-update-form .primary-btn{height:40px;padding:0 16px;margin:0;flex:none}
 body.app .tone{display:inline-block;padding:5px 11px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap;color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,#fff);border:0}
 
-.insight{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:#fff;border-radius:20px;padding:20px 22px;margin-bottom:20px;box-shadow:0 2px 10px rgba(16,51,58,.05)}
+.insight{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:#fff;border-radius:20px;padding:20px 22px;margin-bottom:20px;box-shadow:0 2px 10px rgba(22,46,53,.05)}
 .ring{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;flex:none}
 .ring>div{width:94px;height:94px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center}
-.ring b{font-size:25px;line-height:1.1}.ring small{color:#73838e;font-size:11px}
+.ring b{font-size:25px;line-height:1.1}.ring small{color:#557878;font-size:11px}
 .insight h3{margin:0 0 14px;font-size:15px}
-.stack{display:flex;height:14px;border-radius:20px;overflow:hidden;background:#e8eef0;gap:2px}
-.keys{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:13px;color:#435763}
+.stack{display:flex;height:14px;border-radius:20px;overflow:hidden;background:#dae8e4;gap:2px}
+.keys{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:14px;font-size:13px;color:#325355}
 .keys i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:7px}
 .hbar{display:grid;grid-template-columns:minmax(120px,240px) minmax(0,1fr) 36px;gap:12px;align-items:center;margin-top:10px;font-size:13px}
-.hbar div{height:10px;border-radius:10px;background:#e8eef0;overflow:hidden}
-.hbar div i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#137f78,#5cc2b5)}
+.hbar div{height:10px;border-radius:10px;background:#dae8e4;overflow:hidden}
+.hbar div i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#2e7677,#73bbb2)}
 
 @media(min-width:901px){
 body.app .sidebar{width:248px;position:sticky;top:0;height:100vh;min-height:0;overflow-y:auto;padding:14px 14px 16px}
 body.app .sidebar nav{gap:3px}
 body.app .sidebar nav a{padding:10px 12px;margin:0}
-body.app .sidebar-footer{border-color:#e8eef0}
+body.app .sidebar-footer{border-color:#dae8e4}
 body.app .mobile-nav-toggle{display:none!important}
 }
 @media(max-width:900px){
 body.app .layout{flex-direction:column}
-body.app .sidebar{display:grid!important;grid-template-columns:minmax(0,1fr) 44px!important;align-items:center;gap:0 12px;width:100%;height:auto;min-height:0;padding:10px 16px;background:#fff;color:#10222f;border-radius:0 0 20px 20px;box-shadow:0 4px 16px rgba(16,51,58,.08)}
+body.app .sidebar{display:grid!important;grid-template-columns:minmax(0,1fr) 44px!important;align-items:center;gap:0 12px;width:100%;height:auto;min-height:0;padding:10px 16px;background:#fff;color:#111f25;border-radius:0 0 20px 20px;box-shadow:0 4px 16px rgba(22,46,53,.08)}
 body.app .sidebar .brand{grid-column:1;grid-row:1;border:0;margin:0;padding:0}
-body.app .sidebar .brand h2{color:#10222f}
-body.app .sidebar .brand p{color:#73838e}
-body.app .sidebar .mobile-nav-toggle{display:flex!important;grid-column:2;grid-row:1;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;border:0;border-radius:12px;background:#137f78;cursor:pointer}
+body.app .sidebar .brand h2{color:#111f25}
+body.app .sidebar .brand p{color:#557878}
+body.app .sidebar .mobile-nav-toggle{display:flex!important;grid-column:2;grid-row:1;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:44px;height:44px;border:0;border-radius:12px;background:#2e7677;cursor:pointer}
 body.app .mobile-nav-toggle span{display:block!important;width:19px;height:2px;background:#fff!important}
 body.app .sidebar nav{display:none!important;grid-column:1/-1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-top:12px}
 body.app .sidebar.is-open nav{display:grid!important}
-body.app .sidebar nav a{display:flex;align-items:center;gap:9px;color:#435763;padding:10px;border-radius:10px;background:#f5f9f9}
-body.app .sidebar nav a.active{background:#137f78;color:#fff}
+body.app .sidebar nav a{display:flex;align-items:center;gap:9px;color:#325355;padding:10px;border-radius:10px;background:#f5f9f9}
+body.app .sidebar nav a.active{background:#2e7677;color:#fff}
 body.app .sidebar-footer{display:none!important}
 body.app .main-content{width:100%}
 body.app .content{padding:6px 14px 24px}
@@ -150,20 +150,20 @@ body.app .stat-card h3{font-size:13px;line-height:1.35}
 /* A table that is too wide for its space turns into one card per row, so nothing is cut off */
 body.app .content table.stacked,body.app .content table.stacked tbody{display:block;width:100%;min-width:0}
 body.app .content table.stacked thead{display:none}
-body.app .content table.stacked tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px;border:1px solid #e8eef0;border-radius:14px;padding:14px;margin-bottom:12px;background:#fff}
+body.app .content table.stacked tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px;border:1px solid #dae8e4;border-radius:14px;padding:14px;margin-bottom:12px;background:#fff}
 body.app .content table.stacked td{display:block;border:0;padding:0;min-width:0;white-space:normal;overflow-wrap:anywhere}
-body.app .content table.stacked td::before{content:attr(data-label);display:block;margin-bottom:4px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#73838e}
+body.app .content table.stacked td::before{content:attr(data-label);display:block;margin-bottom:4px;font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#557878}
 body.app .content table.stacked td[colspan]{grid-column:1/-1}
 body.app .content table.stacked td strong{white-space:normal}
 body.app .content table.stacked .status-update-form{flex-wrap:wrap}
 
 /* ===== MEDLAB Ultra layer ===== */
-:root{--ink:#0a1733;--blue:#2f5bea;--aqua:#0fb5a6;--teal:#2348c7;--grad:linear-gradient(135deg,#2f5bea,#0fb5a6);--soft:0 1px 2px rgba(10,23,51,.05),0 12px 32px -16px rgba(10,23,51,.18)}
+:root{--ink:#081820;--blue:#286e70;--aqua:#59aea7;--teal:#1e5d61;--grad:linear-gradient(135deg,#286e70,#59aea7);--soft:0 1px 2px rgba(8,24,32,.05),0 12px 32px -16px rgba(8,24,32,.18)}
 body.app,body.app button,body.app input,body.app select,body.app textarea{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
-body.app,body.app .main-content{background:#f1f4fb;color:var(--ink)}
-body.app .topbar{position:sticky;top:0;z-index:5;background:rgba(241,244,251,.82);backdrop-filter:blur(14px)}
+body.app,body.app .main-content{background:#e1f0ec;color:var(--ink)}
+body.app .topbar{position:sticky;top:0;z-index:5;background:rgba(225,240,236,.82);backdrop-filter:blur(14px)}
 body.app .topbar h2{font-weight:800;letter-spacing:-.02em}
-body.app .card,body.app .recent-section,body.app .stat-card,body.app .result-entry-card{border:1px solid #e4e9f5;border-radius:18px;box-shadow:var(--soft)}
+body.app .card,body.app .recent-section,body.app .stat-card,body.app .result-entry-card{border:1px solid #d5e4e0;border-radius:18px;box-shadow:var(--soft)}
 
 
 
@@ -172,20 +172,20 @@ body.app .card,body.app .recent-section,body.app .stat-card,body.app .result-ent
 
 
 
-body.app .content input:focus,body.app .content select:focus,body.app .content textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,91,234,.14)}
-body.app table th{background:#f5f7fd;color:#66728f;letter-spacing:.03em}
+body.app .content input:focus,body.app .content select:focus,body.app .content textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(40,110,112,.14)}
+body.app table th{background:#eaf4f1;color:#3e6f70;letter-spacing:.03em}
 body.app table tbody tr{transition:background .15s}
-body.app table tbody tr:hover{background:#eef3ff}
+body.app table tbody tr:hover{background:#e0efeb}
 body.app :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media(min-width:651px){
-body.app .sidebar{background:linear-gradient(180deg,#0a1733,#10275c);color:#fff;border-radius:0 26px 26px 0}
+body.app .sidebar{background:linear-gradient(180deg,#081820,#0e2d38);color:#fff;border-radius:0 26px 26px 0}
 body.app .sidebar .brand h2{color:#fff}
-body.app .sidebar .brand p,body.app .sidebar-footer p,body.app .sidebar-footer small{color:#9fb0d8}
-body.app .sidebar nav a{color:#c3cfee;transition:background .2s,transform .2s,color .2s}
+body.app .sidebar .brand p,body.app .sidebar-footer p,body.app .sidebar-footer small{color:#73b9b0}
+body.app .sidebar nav a{color:#b0d3ca;transition:background .2s,transform .2s,color .2s}
 body.app .sidebar nav a:hover{background:rgba(255,255,255,.08);color:#fff;transform:translateX(4px)}
-body.app .sidebar nav a.active{background:var(--grad);color:#fff;box-shadow:0 12px 24px -12px #0fb5a6}
+body.app .sidebar nav a.active{background:var(--grad);color:#fff;box-shadow:0 12px 24px -12px #59aea7}
 }
-.chart-tip{position:fixed;z-index:50;pointer-events:none;background:#0a1733;color:#fff;font-size:12px;font-weight:600;padding:7px 11px;border-radius:9px;transform:translate(-50%,-135%)}
+.chart-tip{position:fixed;z-index:50;pointer-events:none;background:#081820;color:#fff;font-size:12px;font-weight:600;padding:7px 11px;border-radius:9px;transform:translate(-50%,-135%)}
 @property --sweep{syntax:'<angle>';inherits:false;initial-value:360deg}
 @keyframes sweep{from{--sweep:0deg}}
 @keyframes grow{from{transform:scaleX(0)}}

@@ -25,7 +25,7 @@
 <td>{% if item[1] in sizes %}<select name="size_{{ key }}" aria-label="Size of {{ item[0] }}">{% for v, n in sizes[item[1]].items() %}<option value="{{ v }}" {% if c.size == v %}selected{% endif %}>{{ n }}</option>{% endfor %}</select>{% else %}-{% endif %}</td>
 <td>{% if key in sized or key in own %}{% set lim = own.get(key, (low, high)) %}<input type="number" class="px" name="height_{{ key }}" value="{{ c.get('height', '') }}" min="{{ lim[0] }}" max="{{ lim[1] }}" title="{{ lim[0] }} to {{ lim[1] }}" list="heights" placeholder="Default" aria-label="Height of {{ item[0] }} in pixels">{% else %}-{% endif %}</td>
 <td>{% if key in moving %}<select name="live_{{ key }}" aria-label="Live animation of {{ item[0] }}"><option value="">Same as all</option>{% for v, n in live.items() %}<option value="{{ v }}" {% if c.live == v %}selected{% endif %}>{{ n }}</option>{% endfor %}</select>{% else %}-{% endif %}</td>
-{% for name, start in [('bg', '#ffffff'), ('text', '#152536'), ('chart', '#2f80ff')] %}
+{% for name, start in [('bg', '#ffffff'), ('text', '#14242a'), ('chart', '#3b8c89')] %}
 <td>{% if not (name == 'chart' and item[1] in ['plain', 'picture', 'donut']) and not (name != 'chart' and item[1] == 'picture') %}<span class="pick"><input type="checkbox" name="use_{{ name }}_{{ key }}" {% if c.get(name) %}checked{% endif %} aria-label="Use own {{ name }} colour"><input type="color" name="{{ name }}_{{ key }}" value="{{ c.get(name, start) }}" aria-label="{{ name }} colour"></span>{% else %}-{% endif %}</td>{% endfor %}</tr>
 {% endfor %}</tbody></table></div></div>
 <button class="primary-btn">Save</button>
@@ -40,25 +40,25 @@
 .look-live{display:flex;flex-wrap:wrap;gap:16px}.look-live label{display:grid;gap:5px}
 .pick{display:flex;align-items:center;gap:8px}
 .pick>input{display:none}
-.swatch,.color-pop button,.color-pop label{width:30px;height:30px;min-width:0;min-height:0;padding:0;margin:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #8a99ad;cursor:pointer}
-.auto{background:repeating-linear-gradient(45deg,#fff 0 4px,#c3ced9 4px 8px)!important}
-.color-pop{position:absolute;z-index:1000;width:268px;padding:14px;display:grid;grid-template-columns:repeat(6,30px);gap:12px;border-radius:18px;background:#fff;box-shadow:0 18px 45px #08142840;border:1px solid #dde6ec}
+.swatch,.color-pop button,.color-pop label{width:30px;height:30px;min-width:0;min-height:0;padding:0;margin:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #639895;cursor:pointer}
+.auto{background:repeating-linear-gradient(45deg,#fff 0 4px,#b8cac5 4px 8px)!important}
+.color-pop{position:absolute;z-index:1000;width:268px;padding:14px;display:grid;grid-template-columns:repeat(6,30px);gap:12px;border-radius:18px;background:#fff;box-shadow:0 18px 45px #09141a40;border:1px solid #d1dfdb}
 .color-pop[hidden]{display:none}
 .color-pop button:hover,.color-pop button:focus-visible,.color-pop label:hover{transform:scale(1.18)}
-.color-pop [aria-pressed=true]{box-shadow:0 0 0 3px #0f766e}
+.color-pop [aria-pressed=true]{box-shadow:0 0 0 3px #296e70}
 .color-pop label{position:relative;display:block;overflow:hidden;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red)}
 .color-pop label input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-html[data-theme=dark] .color-pop{background:#162235;border-color:#2a3b55}
+html[data-theme=dark] .color-pop{background:#132127;border-color:#1b383e}
 </style>
 <script>
 (function () {
   const form = document.getElementById("look"), body = document.body;
-  const colours = ("#ffffff #f1f5f9 #94a3b8 #475569 #1e293b #000000 " +
+  const colours = ("#ffffff #e3f1ed #6fa29d #305356 #1a282e #000000 " +
     "#fee2e2 #f87171 #dc2626 #9f1239 #f472b6 #db2777 " +
     "#ffedd5 #fb923c #ea580c #92400e #fde047 #eab308 " +
-    "#dcfce7 #4ade80 #16a34a #065f46 #2dd4bf #0f766e " +
-    "#dbeafe #22d3ee #0ea5e9 #2563eb #1e3a8a #6366f1 " +
-    "#ede9fe #a78bfa #7c3aed #4c1d95 #c026d3").split(" ");
+    "#dcf5ee #96cec2 #429793 #1d5a5f #8ac7bc #296e70 " +
+    "#cde9e2 #8fcabf #50a9a3 #2b7273 #154149 #317c7c " +
+    "#d7e8e3 #52aaa4 #276c6e #133d45 #2f7879").split(" ");
   function play() {
     form.querySelectorAll("[data-anim]").forEach(function (s) { body.setAttribute("data-a-" + s.dataset.anim, s.value); });
     form.querySelectorAll(".card").forEach(function (c) { c.style.animationName = "none"; void c.offsetWidth; c.style.animationName = ""; });

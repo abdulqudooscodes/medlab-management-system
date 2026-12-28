@@ -6,7 +6,7 @@
   style.textContent = '::placeholder{color:inherit!important;opacity:.75!important}' +
     '.ct-off *{transition:none!important}' +
     // White labels on coloured pie slices get a dark edge.
-    'svg text[style*="#fff"]{paint-order:stroke;stroke:#0b1b2e;stroke-width:2.5px;stroke-linejoin:round}';
+    'svg text[style*="#fff"]{paint-order:stroke;stroke:#0b1a20;stroke-width:2.5px;stroke-linejoin:round}';
   document.head.appendChild(style);
 
   function colours(s) {

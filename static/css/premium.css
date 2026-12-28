@@ -1,0 +1,109 @@
+/* MEDLAB Deep Teal: #001722 #0D2B36 #1F5F63 #4CA7A1 #A6D6C9 #CEFEF1. Loaded last on every page. */
+:root{--t9:#001722;--t8:#0d2b36;--t6:#1f5f63;--t4:#4ca7a1;--t2:#a6d6c9;--t1:#cefef1;
+  --grad:linear-gradient(135deg,#1f5f63,#0d2b36);--card2:#ffffffd9;--ink2:#0d2b36;--mute2:#526d75;--line2:#1f5f6326}
+html[data-theme=dark]{--card2:#0d2b36d9;--ink2:#e8fbf6;--mute2:#a6c6c2;--line2:#a6d6c92b}
+.glass-colors{display:none!important}
+
+/* page backdrop */
+html:not([data-theme=dark]) body.app.app.app.app,html:not([data-theme=dark]) body.app.app.app.app .content{
+  background:radial-gradient(60% 45% at 85% 0%,#cefef1cc,transparent),radial-gradient(45% 40% at 0% 45%,#a6d6c966,transparent),#eef5f4!important;background-attachment:fixed!important}
+html[data-theme=dark]:not([data-glass]) body.app.app.app.app,html[data-theme=dark]:not([data-glass]) body.app.app.app.app .content{
+  background:radial-gradient(60% 45% at 85% 0%,#1f5f6366,transparent),#001722!important;background-attachment:fixed!important}
+
+/* buttons */
+html body.app.app.app.app.app.app.app.app :is(.primary-btn,.logout-button.logout-button,.lab .cal .today,.gl-tabs a.on,.gl-me nav a:first-child),
+html body.app .content button[type=submit]:not(.cancel-btn):not(.delete-btn):not(.edit-btn):not(.logout-button){background:var(--grad)!important;color:#fff!important;border-color:transparent!important}
+button:disabled{opacity:.45;cursor:not-allowed!important}
+input,select,textarea{color-scheme:light}
+html[data-theme=dark] :is(input,select,textarea){color-scheme:dark}
+html:not([data-theme=dark]) body input:not([type=checkbox]):not([type=radio]):not([type=submit]),html:not([data-theme=dark]) body select{background-color:#fff;color:#0d2b36}
+
+/* cards */
+body.app .content :is(.card,.recent-section,.result-entry-section,.welcome,.box){border-radius:22px!important;box-shadow:0 14px 34px -22px #00172273!important}
+body.app table th{background:#1f5f6314!important;color:var(--mute2)!important}
+
+/* sound button sits in the corner without covering the menu */
+#fx-sound{width:36px!important;height:36px!important;left:auto!important;right:14px!important;bottom:14px!important;font-size:16px!important;background:var(--grad)!important;opacity:.85}
+body:not(:has(.sidebar)) #fx-sound{right:auto!important;left:16px!important}
+
+/* dashboard: left panel */
+html body.app.page-dashboard .lab .gl h1{font-size:30px!important;line-height:1.15!important;letter-spacing:-1px!important;overflow-wrap:anywhere}
+html body.app.page-dashboard .lab .gl .kpi{border-top:1px solid var(--line2)!important;border-radius:0!important}
+html body.app.page-dashboard .lab .gl .kpi::before,html body.app.page-dashboard .lab .gl .kpi::after,
+html body.app.page-dashboard .lab .gl-me>.kpi{box-shadow:none!important}
+html body.app.page-dashboard .lab .gl-me>.kpi::before,html body.app.page-dashboard .lab .gl-me>.kpi::after{display:none!important}
+html body.app.app.app.page-dashboard .content .lab .gl-me nav a{justify-content:center;padding:13px 18px!important;font-size:13px}
+html body.app.app.app.page-dashboard .content .lab .gl-tabs a{justify-content:center;padding:11px 10px!important;white-space:nowrap}
+html body.app.app.app.page-dashboard .content .lab .gl-tabs a::after{display:none}
+
+/* icons tiles in admin actions */
+.tile{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:13px;background:var(--grad)}
+.tile i{display:block;width:19px;height:19px;background:#cefef1}
+
+/* faces, pills, week days */
+.face{display:grid;place-items:center;flex:none;width:52px!important;height:52px!important;border-radius:50%!important;object-fit:cover!important;background:var(--grad);color:#cefef1;font-weight:700;font-size:16px;border:3px solid #fff;box-shadow:0 8px 18px -8px #00172299;filter:none!important}
+.face.big{width:68px!important;height:68px!important;font-size:21px}
+.pill{display:inline-flex;align-items:center;gap:7px;width:max-content;max-width:100%;padding:5px 12px;border-radius:99px;font-size:12px;font-weight:600}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.pill.ok{background:#4ca7a12e;color:#13625c!important}.pill.wait{background:#e0a4582e;color:#8a5310!important}.pill.off{background:#64808826;color:var(--mute2)!important}
+html[data-theme=dark] .pill.ok{color:#a6f0df!important}html[data-theme=dark] .pill.wait{color:#ffd9a0!important}
+.days{display:flex;gap:4px}
+.days i{flex:1;max-width:30px;padding:5px 0;border-radius:8px;text-align:center;font:600 11px/1.2 inherit;font-style:normal;color:var(--mute2);border:1px solid var(--line2)}
+.days i.on{background:#4ca7a138;border-color:transparent;color:var(--ink2)}
+.days i.now{outline:2px solid var(--t6);outline-offset:1px}
+
+/* appointment spotlight */
+.spot-top{display:flex;gap:14px;align-items:center;margin-top:12px}
+.spot-top b{display:block;font-size:17px}.spot-top small{display:block;color:var(--mute2)}
+html body .lab .spot-facts{display:grid!important;grid-template-columns:auto 1fr;gap:7px 14px!important;margin:14px 0!important;text-align:left!important;font-size:13px}
+.spot-facts dt{color:var(--mute2)!important;font-size:12px}.spot-facts dd{margin:0;font-weight:600}
+.spot-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.spot-foot a,.team-head a{font-size:13px;font-weight:600;color:var(--t6);text-decoration:none}
+html[data-theme=dark] :is(.spot-foot,.team-head) a{color:var(--t2)}
+.empty{color:var(--mute2);font-size:13px;margin:10px 0 0}
+
+/* doctors */
+.team{margin-top:16px;padding:22px;border-radius:28px;background:var(--card2);color:var(--ink2);border:1px solid var(--line2);box-shadow:0 18px 40px -26px #00172266}
+.team-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.team h2{margin:0;font-size:18px}.team-head small{color:var(--mute2)}
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.doc{display:flex;flex-direction:column;gap:11px;min-width:0;padding:16px;border-radius:20px;border:1px solid var(--line2);background:var(--card2);color:var(--ink2);transition:translate .2s,border-color .2s}
+.doc:hover{translate:0 -3px;border-color:var(--t4)}
+.doc-top{display:flex;gap:12px;align-items:center;min-width:0}
+.doc b,.doc small{display:block;overflow-wrap:anywhere}.doc small{color:var(--mute2);font-size:12px}
+.doc details form{display:grid;gap:8px;margin-top:8px}.doc summary{cursor:pointer;font-size:13px;font-weight:600}
+.doc form{margin:0}
+.pick{display:grid;gap:5px;font-size:12px;font-weight:600;min-width:0}.pick select,.pick input{width:100%;min-width:0;max-width:100%}
+.pick-title{font-weight:700;margin:0 0 10px}
+.app .doc-grid.choose{margin-bottom:18px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.app .card .doc-grid.choose label.doc{position:relative;display:flex;margin:0;cursor:pointer;font-weight:400;border-width:2px}
+.app .doc-grid.choose input{position:absolute;opacity:0;width:1px;height:1px}
+.app .doc-grid.choose label:has(:checked){border-color:var(--t6);background:#4ca7a124}
+.app .doc-grid.choose label:has(:focus-visible){outline:3px solid var(--t4)}
+
+/* chart grid */
+html body.app.app.page-dashboard .lab .neo .nc.four{grid-column:span 4}
+@media(max-width:1100px){html body.app.app.page-dashboard .lab .neo .nc.four{grid-column:span 3}}
+@media(max-width:700px){html body.app.app.page-dashboard .lab .neo .nc.four{grid-column:1/-1}}
+html body.app.page-dashboard .lab .neo [data-chart=ages]>svg{max-height:230px}
+html body.app.app.page-dashboard .lab .neo [data-card=progress]{align-self:stretch!important;display:flex!important;flex-direction:column}
+html body.app.app.page-dashboard .lab .neo [data-card=progress] [data-chart]{margin-block:auto!important}
+
+/* patient initials and faces */
+.app .head .avatar{background:var(--grad);color:#cefef1;border:3px solid #fff;font-size:17px;box-shadow:0 8px 18px -8px #00172299}
+.who-cell{display:flex;align-items:center;gap:10px}
+.who-cell .face{width:34px!important;height:34px!important;font-size:12px;border-width:2px}
+
+html body #fx-sound.in-bar{position:static!important;flex:none;width:38px!important;height:38px!important;box-shadow:none}
+html body #fx-sound.in-bar{margin-left:auto!important}
+html body.app #fx-sound.in-bar~.top-date{margin-left:0!important}
+/* dashboard glass window in dark and glass modes */
+html[data-theme=dark] body.app.app.app.page-dashboard .content .lab .gl{background:linear-gradient(135deg,#0d2b36a6,#00172266)!important;border-color:#a6d6c926!important}
+html[data-theme=dark] body.app.app.app.page-dashboard .content .lab .gl .gcard{background:#0d2b36e0!important;border-color:#a6d6c92b!important;color:#e8fbf6}
+html[data-theme=dark] body.app.app.app.page-dashboard .content .lab .gl .og-hero{background:none!important;border:0!important}
+html[data-theme=dark] body.app.app.app.page-dashboard .content .lab .gl :is(h1,h2,strong,b,span,dd){color:#e8fbf6!important;-webkit-text-fill-color:#e8fbf6}
+html[data-theme=dark] body.app.app.app.page-dashboard .content .lab .gl h1{background:none!important}
+html[data-theme=dark] body.app.app.app.page-dashboard .content .lab .gl :is(small,dt){color:#a6c6c2!important}
+/* left panel buttons stay inside the card */
+html body.app.app.app.page-dashboard .content .lab .gl-me nav{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px}
+html[data-glass] body.app.app.app.page-dashboard .content .lab .gl small{background:none!important;border:0!important;box-shadow:none!important}

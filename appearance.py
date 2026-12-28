@@ -154,7 +154,7 @@ def clean(form):
 def readable(background):
     """Dark or white text, whichever can be read on this background."""
     r, g_, b = (int(background[i:i + 2], 16) for i in (1, 3, 5))
-    return "#0f1b2d" if 0.299 * r + 0.587 * g_ + 0.114 * b > 150 else "#ffffff"
+    return "#0d1a1f" if 0.299 * r + 0.587 * g_ + 0.114 * b > 150 else "#ffffff"
 
 
 def css(config):
@@ -234,8 +234,8 @@ def css(config):
             add(["rect"], f"fill:{chart}!important")
             add([".meter-row i", ".bars i", ".cal .today"], f"background:{chart}!important")
             add(['circle[style*="url(#neo)"]', 'circle[stroke="url(#neo)"]', 'path[stroke="url(#neo)"]',
-                 ".dot", "#main circle", '#main path[stroke="#3b6fe0"]'], f"stroke:{chart}!important")
-            add(['path[fill="url(#fade)"]', '#main path[fill="#3b6fe01a"]'],
+                 ".dot", "#main circle", '#main path[stroke="#307a7a"]'], f"stroke:{chart}!important")
+            add(['path[fill="url(#fade)"]', '#main path[fill="#307a7a1a"]'],
                 f"fill:{chart}!important;fill-opacity:.18")
     return "\n".join([FRAMES, *rules])
 

@@ -1,18 +1,18 @@
 /* MEDLAB interface helpers. Display only: no data is changed or sent. */
 document.addEventListener("DOMContentLoaded", function () {
     const tones = {
-        "Registered": "#6c55c4", "Collected": "#a8468f", "Received at Laboratory": "#4357ad",
-        "Under Testing": "#c4582c", "Testing Completed": "#137f78", "Report Ready": "#1c6f9e",
-        "Delivered": "#94651a", "Rejected": "#b4232c", "Cancelled": "#66757d",
-        "Pending": "#94651a", "In Progress": "#1c6f9e", "Completed": "#137f78"
+        "Registered": "#286d6f", "Collected": "#1f5f63", "Received at Laboratory": "#226468",
+        "Under Testing": "#c4582c", "Testing Completed": "#2e7677", "Report Ready": "#286e70",
+        "Delivered": "#94651a", "Rejected": "#b4232c", "Cancelled": "#4d6969",
+        "Pending": "#94651a", "In Progress": "#286e70", "Completed": "#2e7677"
     };
 
     // Brighter shades of the same colours for rings and bars. The darker ones above are for text.
     const fills = {
-        "Registered": "#8b6cff", "Collected": "#d65db1", "Received at Laboratory": "#6366f1",
-        "Under Testing": "#fb923c", "Testing Completed": "#19d3cf", "Report Ready": "#2f80ff",
-        "Delivered": "#22c55e", "Rejected": "#f43f5e", "Cancelled": "#94a3b8",
-        "Pending": "#fbbf24", "In Progress": "#2f80ff", "Completed": "#14b8a6"
+        "Registered": "#3b8c8a", "Collected": "#a6d6c9", "Received at Laboratory": "#317c7c",
+        "Under Testing": "#fb923c", "Testing Completed": "#89c7bc", "Report Ready": "#3b8c89",
+        "Delivered": "#69b6ae", "Rejected": "#f43f5e", "Cancelled": "#6fa29d",
+        "Pending": "#fbbf24", "In Progress": "#3b8c89", "Completed": "#5db0a9"
     };
 
     // Database timestamps such as 2026-12-24 11:15:16.892584 become 24 Dec 2026, 11:15

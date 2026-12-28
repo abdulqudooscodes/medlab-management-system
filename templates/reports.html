@@ -81,19 +81,19 @@
 {% set a = done / all_tests * 100 %}
 {% set b = a + waiting / all_tests * 100 %}
 <section class="insight">
-    <div class="ring" style="background:conic-gradient(#137f78 0 {{ a }}%, #e3a23c {{ a }}% {{ b }}%, #cfd9dd {{ b }}% 100%)">
+    <div class="ring" style="background:conic-gradient(#2e7677 0 {{ a }}%, #e3a23c {{ a }}% {{ b }}%, #c4d2ce {{ b }}% 100%)">
         <div><b>{{ "%.0f"|format(a) }}%</b><small>Verified</small></div>
     </div>
     <div>
         <h3>Result progress</h3>
         <div class="stack">
-            <i style="width:{{ a }}%;background:#137f78"></i>
+            <i style="width:{{ a }}%;background:#2e7677"></i>
             <i style="width:{{ b - a }}%;background:#e3a23c"></i>
         </div>
         <div class="keys">
-            <span><i style="background:#137f78"></i>Verified: {{ done }}</span>
+            <span><i style="background:#2e7677"></i>Verified: {{ done }}</span>
             <span><i style="background:#e3a23c"></i>Waiting for result or verification: {{ waiting }}</span>
-            <span><i style="background:#cfd9dd"></i>Testing not completed: {{ open_tests }}</span>
+            <span><i style="background:#c4d2ce"></i>Testing not completed: {{ open_tests }}</span>
         </div>
     </div>
 </section>
