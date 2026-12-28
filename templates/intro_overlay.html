@@ -1,16 +1,19 @@
 <!-- Post-login transition: self-contained, all styles scoped to #mli -->
 <div id="mli" role="dialog" aria-modal="true" aria-label="Opening your workspace">
 <style>
-#mli{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:#eef6f5 url({{ url_for('static', filename='images/video_bg.png') }}) center/cover;color:#14242a;font-family:Inter,"Segoe UI",Arial,sans-serif;text-align:center;transition:opacity .6s,visibility .6s}
+#mli{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:#d3eadd;color:#14242a;font-family:Inter,"Segoe UI",Arial,sans-serif;text-align:center;transition:opacity .6s,visibility .6s}
 #mli.done{opacity:0;visibility:hidden}
-#mli video{width:min(1280px,100%);aspect-ratio:16/9;max-height:72vh;object-fit:contain;filter:none;opacity:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
+#mli-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#mli video,#mli-track,#mli-pct,#mli-status{position:relative;z-index:1;flex:none}
+#mli video{width:min(1280px,100%,128vh);aspect-ratio:16/9;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
 #mli-track{width:min(520px,90%);height:4px;border-radius:4px;background:#20616526;overflow:hidden}
 #mli-fill{display:block;width:0;height:100%;background:linear-gradient(90deg,#206165,#41a39a)}
-#mli #mli-skip{position:absolute;top:18px;right:18px;width:auto;margin:0;padding:7px 16px;border:1px solid #20616566;border-radius:99px;background:transparent;color:#206165;font:600 12px inherit;cursor:pointer}
+#mli #mli-skip{position:absolute;z-index:2;top:18px;right:18px;width:auto;margin:0;padding:7px 16px;border:1px solid #20616566;border-radius:99px;background:transparent;color:#206165;font:600 12px inherit;cursor:pointer}
 #mli #mli-skip:hover,#mli #mli-skip:focus-visible{background:#2061651a;outline:2px solid #206165}
 #mli-pct{font-size:34px;font-weight:300;font-variant-numeric:tabular-nums}
 #mli-status{font-size:14px;color:#46706e;min-height:20px}
 </style>
+<canvas id="mli-bg" aria-hidden="true"></canvas>
 <button type="button" id="mli-skip">Skip</button>
 <video id="mli-video" src="{{ url_for('static', filename='videos/intro.mp4') }}?v=3" muted autoplay playsinline preload="auto" aria-hidden="true"></video>
 <div id="mli-track"><i id="mli-fill"></i></div>
@@ -24,6 +27,21 @@
   var last=0,movedAt=Date.now(),startedAt=Date.now(),timer;
   document.documentElement.style.overflow='hidden';
   $('mli-skip').focus();
+  /* Background = the video's own edge pixels stretched to the screen edges, so the colours always match */
+  var bg=$('mli-bg'),g=bg.getContext('2d');
+  function paint(){
+    var vw=video.videoWidth,vh=video.videoHeight;
+    if(!vw||video.readyState<2)return;
+    var W=Math.ceil(el.clientWidth/4),H=Math.ceil(el.clientHeight/4);
+    if(bg.width!==W||bg.height!==H){bg.width=W;bg.height=H}
+    var o=el.getBoundingClientRect(),r=video.getBoundingClientRect();
+    var x=Math.round((r.left-o.left)/4),y=Math.round((r.top-o.top)/4),w=Math.round(r.width/4),h=Math.round(r.height/4);
+    var xs=[[2,4,0,x],[0,vw,x,w],[vw-6,4,x+w,W-x-w]],ys=[[2,4,0,y],[0,vh,y,h],[vh-6,4,y+h,H-y-h]];
+    xs.forEach(function(a){ys.forEach(function(b){
+      if(a[3]>0&&b[3]>0)g.drawImage(video,a[0],b[0],a[1],b[1],a[2],b[2],a[3],b[3]);
+    })});
+  }
+  (function loop(){if(done)return;paint();requestAnimationFrame(loop)})();
   function finish(){
     if(done)return; done=true;
     clearInterval(timer);
