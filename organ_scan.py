@@ -37,7 +37,7 @@ def organ_scan():
               AND s.current_status NOT IN ('Rejected', 'Cancelled')
             ORDER BY s.collection_date DESC
         """).fetchall()
-    found = {key: {"key": key, "name": name, "x": x, "y": y, "total": 0, "pending": 0, "list": []}
+    found = {key: {"key": key, "name": name, "x": x, "y": y, "total": 0, "pending": 0, "list": [], "ready": [], "tests": []}
              for key, name, x, y, _ in ORGANS}
     for test_name, code, status, result_id in rows:
         key = organ_of(test_name)
@@ -45,8 +45,12 @@ def organ_scan():
             continue
         organ = found[key]
         organ["total"] += 1
+        if test_name not in organ["tests"]:
+            organ["tests"].append(test_name)
+        if result_id is not None and len(organ["ready"]) < 6:
+            organ["ready"].append([code, test_name, status])
         if result_id is None:
             organ["pending"] += 1
-            if len(organ["list"]) < 5:
+            if len(organ["list"]) < 6:
                 organ["list"].append([code, test_name, status])
     return list(found.values())

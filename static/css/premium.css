@@ -107,3 +107,19 @@ html[data-theme=dark] body.app.app.app.page-dashboard .content .lab .gl :is(smal
 /* left panel buttons stay inside the card */
 html body.app.app.app.page-dashboard .content .lab .gl-me nav{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px}
 html[data-glass] body.app.app.app.page-dashboard .content .lab .gl small{background:none!important;border:0!important;box-shadow:none!important}
+
+/* organ viewer: clickable dots, result rows, open button, borderless boxes */
+html body.app.app.app.app.app.app.app.app.app.page-dashboard .lab .gl .og-stage .og-dot{position:absolute;z-index:2;display:flex;align-items:center;gap:14px;width:auto!important;min-height:0!important;margin:-7px 0 0 -7px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;cursor:pointer}
+html body.app.app.app.app.app.app.app.app.app.page-dashboard .lab .gl .og-dot i{position:static;flex:none}
+html body.app.app.app.app.app.app.app.app.app.page-dashboard .lab .gl .og-dot b{padding:5px 11px;border-radius:99px;background:#fffffff0;color:#14242a;font-size:12px;white-space:nowrap}
+html body.app.app.app.app.app.app.app.app.app.page-dashboard .lab .gl .og-dot[aria-pressed=true] b{background:#206165;color:#fff}
+html body.app.app.app.app.app.app.app.app.app.page-dashboard .lab .gl .og-title{margin:6px 0 8px;font-size:15px}
+html body.app.app.app.app.app.app.app.app.app.page-dashboard .lab .gl .og ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:8px;margin:0 0 14px;padding:0}
+html body.app.app.app.app.app.app.app.app.app.page-dashboard .lab .gl .og li{display:block;min-width:0;width:auto!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;font-size:13px}
+html body.app.app.app.app.app.app.app.app.app.page-dashboard .lab .gl .og li a{display:grid;gap:3px;box-sizing:border-box;padding:10px 14px;border-radius:14px;background:#2061651a;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+html body.app.app.app.app.app.app.app.app.app.page-dashboard .lab .gl .og li a:hover{background:#20616533}
+html body.app.app.app.app.app.app.app.app.app.page-dashboard .lab .gl .og-hero a.og-open{align-self:flex-start;padding:12px 22px;border-radius:99px;background:linear-gradient(135deg,#206165,#0f2f3a);color:#fff!important;text-decoration:none;font-weight:600}
+html body.app.app.app.app.app.app.app.app.app.page-dashboard .lab .gl .og-tiles button.gcard,html body.app.app.app.app.app.app.app.app.app.page-dashboard .lab .gl .gl-side .gcard{border-color:transparent!important;box-shadow:none!important;outline:0!important}
+html body.app.app.app.app.app.app.app.app.app.page-dashboard .lab .gl .og-tiles button.gcard::before,html body.app.app.app.app.app.app.app.app.app.page-dashboard .lab .gl .og-tiles button.gcard::after{display:none!important}
+html body.app.app.app.app.app.app.app.app.app.page-dashboard .lab .gl .og-tiles button.gcard:not(.on){background:transparent!important}
+html body.app.app.app.app.app.app.app.app.app.page-dashboard .lab .gl .og-tiles button.on{background:#2061651f!important}

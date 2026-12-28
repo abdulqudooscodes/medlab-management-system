@@ -2,8 +2,8 @@
 <div class="og" id="og">
   <section class="og-hero gcard">
     <h2 class="og-name"></h2><small class="og-status"></small>
-    <div class="og-stage"><img alt=""><i style="left:30%;top:30%"></i><i style="left:70%;top:36%"></i><i style="left:52%;top:68%"></i></div>
-    <ul></ul><a href="{{ url_for('test_results') }}">Open test results</a>
+    <div class="og-stage"><img alt=""><button type="button" class="og-dot" data-v="list" style="left:30%;top:30%"><i></i><b></b></button><button type="button" class="og-dot" data-v="ready" style="left:70%;top:36%"><i></i><b></b></button><button type="button" class="og-dot" data-v="tests" style="left:52%;top:68%"><i></i><b></b></button></div>
+    <h3 class="og-title" aria-live="polite"></h3><ul></ul><a class="og-open" href="{{ url_for('test_results') }}">Open test results</a>
   </section>
   <div class="og-tiles"></div>
 </div>
@@ -16,14 +16,27 @@
   function el(tag, text, parent) { var e = document.createElement(tag); if (text) e.textContent = text; parent.appendChild(e); return e; }
   function status(o) { return o.pending ? o.pending + " pending" : o.total ? "All done" : "No tests"; }
   function show(o) {
-    box.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b === o.button); b.setAttribute("aria-pressed", b === o.button); });
+    box.querySelectorAll(".og-tiles button").forEach(function (b) { b.classList.toggle("on", b === o.button); b.setAttribute("aria-pressed", b === o.button); });
     img.src = path + "organ_" + o.key + ".webp"; img.alt = o.name;
     if (img.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) img.animate([{ opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1 }], { duration: 600, easing: "ease-out" });
     box.querySelector(".og-name").textContent = o.name.split(" (")[0] + " tests";
     box.querySelector(".og-status").textContent = status(o) + (o.total ? " of " + o.total : "");
-    var list = box.querySelector("ul"); list.textContent = "";
-    o.list.forEach(function (row) { var li = el("li", "", list); el("span", row[0] + " · " + row[1], li); el("small", row[2], li); });
+    current = o; view("list");
   }
+  var current, link = box.querySelector(".og-open").getAttribute("href");
+  var titles = { list: "Pending tests", ready: "Completed tests", tests: "Tests booked for this organ" };
+  function view(v) {
+    var o = current, done = o.total - o.pending, counts = { list: "Pending " + o.pending, ready: "Done " + done, tests: "Tests " + o.tests.length };
+    box.querySelectorAll(".og-dot").forEach(function (d) { var k = d.dataset.v; d.querySelector("b").textContent = counts[k]; d.setAttribute("aria-pressed", k === v); });
+    box.querySelector(".og-title").textContent = titles[v];
+    var list = box.querySelector("ul"); list.textContent = "";
+    o[v].forEach(function (row) {
+      var a = el("a", "", el("li", "", list)); a.href = link;
+      if (v === "tests") { el("span", row, a); } else { el("span", row[0] + " \u00b7 " + row[1], a); el("small", row[2], a); }
+    });
+    if (!o[v].length) el("li", "Nothing here yet.", list);
+  }
+  box.querySelectorAll(".og-dot").forEach(function (d) { d.onclick = function () { view(d.dataset.v); }; });
   organs.sort(function (a, b) { return order.indexOf(a.key) - order.indexOf(b.key); }).forEach(function (o) {
     var b = o.button = el("button", "", box.querySelector(".og-tiles")); b.type = "button"; b.className = "gcard";
     var i = el("img", "", b); i.src = path + "organ_" + o.key + ".webp"; i.alt = ""; i.loading = "lazy";
