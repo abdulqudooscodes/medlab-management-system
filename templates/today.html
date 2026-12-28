@@ -1,11 +1,12 @@
 <style>
 html body.app.app.app.page-dashboard .content .lab .side header dl{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
 html body.app.app.app.page-dashboard .content .lab .side header dl .kpi{width:auto!important;min-width:0!important}
-.lab .kpi{border-radius:18px;background:linear-gradient(135deg,#fff,#e3f5ea)!important}
-.lab .kpi:nth-child(2){background:linear-gradient(135deg,#fff,#ffe9d9)!important}
-.lab .kpi:nth-child(3){background:linear-gradient(135deg,#fff,#eae6fb)!important}
-.lab .kpi:nth-child(4){background:linear-gradient(135deg,#fff,#fbe4ee)!important}
-html[data-theme=dark] .lab .kpi{background:#132746!important}
+html body.app.app.app.page-dashboard .content .lab .side header dl{width:100%!important;max-width:296px!important;gap:24px!important}
+html body.app.app.app.page-dashboard .content .lab .side header dl .kpi{display:flex!important;justify-content:center!important;align-items:center!important;gap:6px!important;min-height:0!important;height:56px!important;box-sizing:border-box!important;padding:4px 8px!important;margin:0!important;border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:0 10px 24px #1b3a5a1f!important;background:linear-gradient(135deg,#19d3cf44,#2f80ff44),var(--card)!important}
+html body.app.app.app.page-dashboard .content .lab .side header dl .kpi strong{font-size:20px!important;line-height:1!important;font-weight:700!important;background:linear-gradient(135deg,#0f766e,#3b6fe0)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+html body.app.app.app.page-dashboard .content .lab .side header dl .kpi dt{font-size:12px!important;margin:0!important;color:var(--txt)!important}
+html[data-theme=dark] body.app.app.app.page-dashboard .content .lab .side header dl .kpi{background:linear-gradient(135deg,#19d3cf44,#2f80ff44),var(--card)!important;box-shadow:0 10px 24px #00000059!important}
+html[data-theme=dark] body.app.app.app.page-dashboard .content .lab .side header dl .kpi strong{background-image:linear-gradient(135deg,#eef7ff,#19d3cf)!important}
 .daypanel{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:16px 0;position:relative;z-index:1}
 .daypanel section{background:var(--card,#fff);color:var(--txt,#152536);border-radius:20px;padding:18px;box-shadow:0 10px 26px #1b3a5a14}
 .daypanel h2{margin:0 0 10px;font-size:17px}
