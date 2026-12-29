@@ -5,16 +5,16 @@ from db import get_db_connection
 
 # key, label, x%, y% on body_scan.webp, words found in a test name. First match wins.
 ORGANS = [
-    ("thyroid", "Thyroid", 50, 17, r"thyroid|tsh|t3|t4|ft3|ft4"),
+    ("thyroid", "Thyroid", 50, 17, r"thyroid|tsh|t3|t4|ft3|ft4|tpo"),
     ("brain", "Brain", 50, 5, r"csf|brain|prolactin|cortisol"),
-    ("lungs", "Lungs", 40, 24, r"sputum|afb|tuberculosis|tb|chest|lung"),
-    ("heart", "Heart", 52.5, 27.5, r"lipid|cholesterol|triglycerides?|hdl|ldl|troponin|cardiac|ck-?mb"),
-    ("liver", "Liver", 41, 33.5, r"lfts?|liver|bilirubin|alt|ast|sgpt|sgot|alkaline|hepatitis|hbsag|hcv|albumin"),
+    ("lungs", "Lungs", 40, 24, r"sputum|afb|tuberculosis|tb|chest|lung|genexpert|mtb"),
+    ("heart", "Heart", 52.5, 27.5, r"lipid|cholesterol|triglycerides?|hdl|ldl|troponin|cardiac|ck-?mb|nt-?probnp|bnp"),
+    ("liver", "Liver", 41, 33.5, r"lfts?|liver|bilirubin|alt|ast|sgpt|sgot|alkaline|hepatitis|hbsag|hbv|hcv|gamma gt|ggt|albumin(?! creatinine)"),
     ("sugar", "Sugar (pancreas)", 47, 37.8, r"sugar|glucose|hba1c|insulin|amylase|lipase|bsf|bsr"),
     ("stomach", "Stomach", 58, 35, r"stool|pylori|stomach"),
-    ("kidneys", "Kidneys", 39, 39.5, r"rfts?|renal|kidney|creatinine|urea|uric|electrolytes?"),
+    ("kidneys", "Kidneys", 39, 39.5, r"rfts?|renal|kidney|creatinine|urea|uric|electrolytes?|sodium|potassium|chloride"),
     ("urine", "Urine", 50, 51, r"urine|urinalysis"),
-    ("blood", "Blood", 77.5, 38, r"cbc|blood|ha?emoglobin|hb|esr|platelets?|malaria|typhoid|widal|crp|pt|aptt"),
+    ("blood", "Blood", 77.5, 38, r"cbc|blood|ha?emoglobin|hb|esr|platelets?|malaria|typhoid|widal|crp|pt|aptt|reticulocyte|eosinophil|d-?dimer|fibrinogen|g6pd|coombs|dengue|typhidot|bleeding time"),
 ]
 
 
