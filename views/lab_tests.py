@@ -1,24 +1,28 @@
+import csv
+import io
 from flask import render_template, request, redirect, url_for, flash
 from db import get_db_connection
 from decimal import Decimal, InvalidOperation
 from core import app
 
 
-def validate_test_form():
+def validate_test_form(form=None):
 
-    test_code = request.form.get(
+    form = request.form if form is None else form
+
+    test_code = form.get(
         "test_code", ""
     ).strip().upper()
 
-    test_name = request.form.get(
+    test_name = form.get(
         "test_name", ""
     ).strip()
 
-    description = request.form.get(
+    description = form.get(
         "description", ""
     ).strip()
 
-    price_input = request.form.get(
+    price_input = form.get(
         "price", ""
     ).strip()
 
@@ -102,9 +106,9 @@ def validate_test_form():
     # VALIDATED DATA
     # =====================================
 
-    defaults = {k: request.form.get(k, "").strip()
+    defaults = {k: form.get(k, "").strip()
                 for k in ("unit", "ref_male", "ref_female", "ref_child")}
-    child_age = request.form.get("child_age", "").strip()
+    child_age = form.get("child_age", "").strip()
     if child_age and not (child_age.isdecimal() and 0 < int(child_age) <= 18):
         return None, "Child age limit must be from 1 to 18."
     if len(defaults["unit"]) > 40 or any(
@@ -457,4 +461,152 @@ def delete_test(test_id):
         used = True
     flash("This test is in use. Deactivate it instead." if used else "Test deleted.",
           "error" if used else "success")
+    return redirect(url_for("test_management"))
+
+
+# =========================================
+# IMPORT LABORATORY TESTS FROM CSV (ADMIN)
+# =========================================
+
+# CSV column title (lower case) -> form field
+IMPORT_COLUMNS = {
+    "test code": "test_code", "test name": "test_name",
+    "description": "description", "price (pkr)": "price", "price": "price",
+    "status": "status", "unit": "unit",
+    "reference range (male)": "ref_male", "reference range (female)": "ref_female",
+    "reference range (child)": "ref_child", "child age": "child_age",
+}
+IMPORT_MAX_ROWS = 1000
+
+
+def read_import_file(upload):
+    """Returns (rows, error). Each row is (line number, {field: value})."""
+    if not upload or not upload.filename.lower().endswith(".csv"):
+        return None, "Please choose a CSV file."
+
+    raw = upload.read()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252", errors="replace")  # saved by Excel
+
+    if "\x00" in text:
+        return None, "This is not a valid CSV file."
+
+    first_line = text.split("\n", 1)[0]
+    delimiter = ";" if first_line.count(";") > first_line.count(",") else ","
+
+    try:
+        lines = list(csv.reader(io.StringIO(text, newline=""), delimiter=delimiter))
+    except csv.Error:
+        return None, "This CSV file could not be read."
+
+    if not lines:
+        return None, "The CSV file is empty."
+
+    fields = [IMPORT_COLUMNS.get(title.strip().lower()) for title in lines[0]]
+    missing = {"test_code", "test_name", "price"} - set(fields)
+    if missing:
+        return None, "The CSV needs these columns: Test Code, Test Name, Price (PKR)."
+
+    rows = []
+    for number, cells in enumerate(lines[1:], start=2):
+        if not any(cell.strip() for cell in cells):
+            continue
+        row = {}
+        for field, value in zip(fields, cells):
+            value = value.strip()
+            # Export adds ' before = + - @ so that Excel does not run formulas.
+            if value[:1] == "'" and value[1:2] in ("=", "+", "-", "@"):
+                value = value[1:]
+            if field:
+                row[field] = value
+        if row.get("description") == "-":  # Export shows empty as -
+            row["description"] = ""
+        rows.append((number, row))
+
+    if not rows:
+        return None, "The CSV file has no tests in it."
+    if len(rows) > IMPORT_MAX_ROWS:
+        return None, f"Import at most {IMPORT_MAX_ROWS} tests at a time."
+    return rows, None
+
+
+@app.route("/tests/import", methods=["POST"])
+def import_tests():
+
+    rows, error = read_import_file(request.files.get("file"))
+    if error:
+        flash(error, "error")
+        return redirect(url_for("test_management"))
+
+    update_existing = request.form.get("update_existing") == "1"
+    added = updated = skipped = 0
+    problems = []
+
+    try:
+        with get_db_connection() as connection:
+            for number, row in rows:
+                data, error = validate_test_form(row)
+                status = row.get("status", "").lower()
+                if not error and status not in ("", "active", "inactive"):
+                    error = "Status must be Active or Inactive."
+                if error:
+                    problems.append(f"Line {number}: {error}")
+                    continue
+                if status:
+                    data["is_active"] = status == "active"
+
+                try:
+                    # One bad row is undone alone; the others are kept.
+                    with connection.transaction():
+                        existing = connection.execute(
+                            "SELECT test_id FROM tests WHERE UPPER(test_code) = %s",
+                            (data["test_code"],)).fetchone()
+
+                        if existing and not update_existing:
+                            skipped += 1
+                            continue
+
+                        # Only columns that are in the file are written, so an
+                        # update does not erase units or reference ranges.
+                        # Column names come from IMPORT_COLUMNS, not the file.
+                        columns = [c for c in data if c in row or c == "is_active"]
+                        values = [data[c] for c in columns]
+
+                        if existing:
+                            sets = ", ".join(f"{c} = %s" for c in columns)
+                            connection.execute(
+                                f"UPDATE tests SET {sets} WHERE test_id = %s",
+                                values + [existing[0]])
+                        else:
+                            marks = ", ".join(["%s"] * len(columns))
+                            connection.execute(
+                                f"INSERT INTO tests ({', '.join(columns)}) "
+                                f"VALUES ({marks})", values)
+
+                    if existing:
+                        updated += 1
+                    else:
+                        added += 1
+
+                except Exception as error:
+                    app.logger.exception("Test import failed on line %s.", number)
+                    duplicate = getattr(error, "sqlstate", None) == "23505"
+                    problems.append(
+                        f"Line {number}: " + ("this code or name already exists."
+                                              if duplicate else "could not be saved."))
+
+    except Exception:
+        app.logger.exception("Unable to import laboratory tests.")
+        flash("Unable to import tests. Please try again.", "error")
+        return redirect(url_for("test_management"))
+
+    flash(f"Import finished: {added} added, {updated} updated, "
+          f"{skipped} already existing skipped, {len(problems)} failed.",
+          "success" if added or updated or not problems else "error")
+    if problems:
+        more = f" (and {len(problems) - 5} more)" if len(problems) > 5 else ""
+        flash(" | ".join(problems[:5]) + more, "error")
+
     return redirect(url_for("test_management"))

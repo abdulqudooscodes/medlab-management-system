@@ -140,6 +140,40 @@
 </div>
 
 
+<!-- IMPORT TESTS (ADMIN ONLY) -->
+
+{% if current_user.role == 'admin' %}
+<div class="recent-section">
+
+    <h2>Import Laboratory Tests</h2>
+
+    <p>Upload a CSV file, such as one made with Export CSV on this page.
+    Required columns: Test Code, Test Name, Price (PKR).</p>
+
+    <form method="POST" action="{{ url_for('import_tests') }}" enctype="multipart/form-data">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="form-group">
+            <label for="import_file">CSV file *</label>
+            <input type="file" id="import_file" name="file" accept=".csv" required>
+        </div>
+
+        <label>
+            <input type="checkbox" name="update_existing" value="1">
+            Update tests that already exist (matched by Test Code)
+        </label>
+
+        <div class="form-actions">
+            <button type="submit" class="primary-btn">Import CSV</button>
+        </div>
+
+    </form>
+
+</div>
+{% endif %}
+
+
 <!-- AVAILABLE TESTS -->
 
 <div class="recent-section">

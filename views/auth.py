@@ -237,6 +237,9 @@ def authenticate_and_authorize_request():
             "GET": view_roles,
             "POST": {"admin"}
         },
+        "import_tests": {
+            "POST": {"admin"}
+        },
         "edit_test": {
             "GET": all_roles,
             "POST": {"admin"}
