@@ -31,7 +31,7 @@
             [{ transform: "translate(" + (from.left - to.left) + "px," + (from.top - to.top) + "px) scale(" + from.height / to.height + ")" },
              { transform: "none" }],
             { duration: 1600, easing: "cubic-bezier(.45,0,.2,1)" });
-        turn(calm ? 0 : 1500);
+        turn(calm ? 0 : 750);
         setTimeout(function () { document.getElementById("username").focus({ preventScroll: true }); }, 1700);
     });
 })();
