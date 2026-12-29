@@ -252,7 +252,7 @@
 
     </style>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}?v=5">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/dark.css') }}">
 <script>try{var t=localStorage.getItem('medlab-theme')||'light',d=document.documentElement.dataset;d.theme=t==='glass'?'dark':t;if(t==='glass')d.glass=localStorage.getItem('medlab-glass')||'teal'}catch(e){}</script>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/glass.css') }}">
@@ -265,14 +265,10 @@
 <script>{% if request.method != 'POST' %}document.body.classList.add('splash');{% endif %}</script>
 
     <div class="holo">
-        <i class="orbit blue" aria-hidden="true"></i><i class="orbit red" aria-hidden="true"></i>
-        <div class="stage" style="aspect-ratio:669/1404">
-            <img src="{{ url_for('static', filename='images/login_body.webp') }}" alt="Human body showing the organs and blood circulation">
-            <button type="button" class="heart" style="left:43.53%;top:23.07%;width:16.22%;height:8.03%" aria-label="Open sign in">
-                <img src="{{ url_for('static', filename='images/login_heart.webp') }}" alt="">
-            </button>
-            <canvas aria-hidden="true"></canvas>
-            <i class="ring" aria-hidden="true"></i>
+        <div class="stage">
+            <img class="still" src="{{ url_for('static', filename='images/login_body.webp') }}?v=5" alt="Human body showing the organs and blood circulation">
+            <img class="rotator" data-src="{{ url_for('static', filename='images/login_rotate.webp') }}?v=5" alt="Rotating human body">
+            <button type="button" class="heart" aria-label="Open sign in"><img src="{{ url_for('static', filename='images/login_heart.webp') }}?v=5" alt=""></button>
         </div>
     </div>
     <main class="login-shell">
@@ -510,7 +506,7 @@
 
 
 <script src="{{ url_for('static', filename='js/mode.js') }}"></script>
-<script src="{{ url_for('static', filename='js/holo.js') }}"></script>
+<script src="{{ url_for('static', filename='js/holo.js') }}?v=5"></script>
 <script src="{{ url_for('static', filename='js/contrast.js') }}"></script>
 <style>html[data-theme] body .login-card .submit-btn,html[data-theme] body .submit-btn.submit-btn{background:linear-gradient(135deg,#296e70,#226367)!important;color:#fff!important}</style>
 </body>
