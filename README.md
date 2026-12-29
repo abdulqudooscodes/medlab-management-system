@@ -1,95 +1,133 @@
-# MEDLAB: Medical Laboratory Management System
+<div align="center">
 
-A web application that manages a medical laboratory's workflow, from patient registration to the final PDF report. Built with Flask and PostgreSQL.
+# 🧪 MEDLAB
 
-## Features
+### Medical Laboratory Management System
 
-- Patient registration and records
-- Test management
-- Sample registration, status updates and tracking
-- Test assignment and processing
-- Result entry and verification
-- PDF report download
-- User management with role-based access
-- Result correction with a saved history
-- Patient portal where patients view and download their own reports
+A web application that manages a medical laboratory's daily workflow, from patient registration and sample tracking to verified test reports and a self-service patient portal.
 
-## Workflow
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![Render](https://img.shields.io/badge/Deployed_on-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)
 
-Patient → Sample → Test Assignment → Processing → Result → Verification → PDF Report
+[**🌐 Live Demo**](https://medlab-management-system.onrender.com) · [**▶️ Video Demo**](#-video-demo)
 
-## User Roles
+</div>
 
-| Role | Purpose |
-|---|---|
-| Admin | Full management, including users and tests |
-| Receptionist | Front desk work such as patient registration |
-| Technician | Laboratory work |
-| Viewer | Read-only access |
+---
 
-## Tech Stack
+## 🎬 Video Demo
+
+<!-- Replace VIDEO_ID (2 places) with the ID from your YouTube link: youtube.com/watch?v=VIDEO_ID -->
+<div align="center">
+
+[![Watch the MEDLAB demo](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
+
+*Click the thumbnail to watch the project walkthrough.*
+
+</div>
+
+---
+
+## ✨ Features
+
+### 🏥 Laboratory Staff
+- **Dashboard** with key figures, charts and an interactive organ-wise test view
+- **Patient management** for registration and records
+- **Sample management** with status tracking from collection to delivery
+- **Test results** with verification before release
+- **PDF reports**
+- **Appointments** and **lab timings**
+- **User management** and **system settings**
+
+### 🧑‍⚕️ Patient Portal
+- Online registration, or account activation with a lab-issued access code
+- Secure sign-in and password reset by email or SMS (when configured)
+- View and download **only their own** verified reports
+- Book appointments
+- Add or change a profile picture
+
+---
+
+## 🔒 Security
+
+- Passwords and access codes are stored as hashes
+- Temporary lockout after repeated failed sign-in attempts
+- Access codes and reset codes expire
+- Patients see a result only after it has been verified and released
+
+---
+
+## 🛠️ Tech Stack
 
 | Layer | Technology |
 |---|---|
 | Backend | Python, Flask |
-| Database | PostgreSQL (psycopg) |
-| Frontend | HTML, CSS, JavaScript |
-| Reports | ReportLab |
-| Server | Gunicorn (for deployment) |
+| Database | PostgreSQL (Neon in production) |
+| Frontend | HTML, CSS, JavaScript, Jinja2 |
+| Hosting | Render |
 
-## Code Layout
+---
 
-`app.py` starts the app, `core.py` creates it, and `views/` holds one file for each part of the lab. Upload all of them when deploying.
+## 🔄 Workflow
 
-## Run Locally
+```mermaid
+flowchart LR
+    A[Patient Registration] --> B[Sample Collection]
+    B --> C[Testing]
+    C --> D[Result Verification]
+    D --> E[Report Ready]
+    E --> F[Delivered]
+```
 
-1. Clone the repository and open its folder.
-2. Create and activate a virtual environment (Windows PowerShell):
+---
 
-   ```powershell
-   python -m venv venv
-   .\venv\Scripts\Activate.ps1
-   ```
+## 🚀 Getting Started
 
-3. Install the dependencies:
+### Prerequisites
+- Python 3
+- PostgreSQL
+- Git
 
-   ```powershell
-   pip install -r requirements.txt
-   ```
+### Installation (Windows PowerShell)
 
-4. Create an empty PostgreSQL database (UTF8 encoding). The app creates its tables on start.
-5. Create a `.env` file in the project folder:
+```powershell
+git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+cd YOUR_REPOSITORY
 
-   ```env
-   SECRET_KEY=your-long-random-text
-   DB_HOST=localhost
-   DB_PORT=5432
-   DB_NAME=your_database
-   DB_USER=your_user
-   DB_PASSWORD=your_password
-   ```
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
-6. Start the app:
+Create a PostgreSQL database named `medical_lab_db`, add your connection settings, then start the app:
 
-   ```powershell
-   python app.py
-   ```
+```powershell
+python app.py
+```
 
-## Security Notes
+Missing database tables are created automatically at startup.
 
-- Never commit the `.env` file.
-- Use a strong admin password before putting the app online.
-- Protect patient data and keep regular backups.
+### Optional Environment Variables
 
-## Online Deployment
+| Variable | Purpose |
+|---|---|
+| `AUTO_MIGRATE` | Set to `0` to turn off automatic database updates |
+| `PUBLIC_URL` | Public address used in password reset messages |
+| `SMS_URL` | SMS gateway address |
 
-- Set `PUBLIC_URL=https://your-domain` (used in password reset messages).
-- Create the first admin: `flask --app app create-admin admin`.
-- Open each test once (Edit) and save its unit and reference ranges.
+---
 
-- Set `SESSION_COOKIE_SECURE=True` (HTTPS only).
-- Behind one hosting proxy, such as Render, set `TRUSTED_PROXIES=1`.
+## 👨‍💻 Author
 
-## Author
+**Abdul Qudoos**
+Digital Marketing & AI Specialist · [Digital Store Experts](mailto:digitalstoreexperts@gmail.com)
 
-**Abdul Qudoos**, Digital Marketing & AI Specialist
+---
+
+<div align="center">
+
+⭐ If you find this project useful, please give it a star.
+
+</div>
