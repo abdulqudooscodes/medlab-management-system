@@ -215,6 +215,9 @@ def authenticate_and_authorize_request():
             "GET": {"admin"},
             "POST": {"admin"}
         },
+        "staff_patient_photo": {
+            "GET": view_roles
+        },
         "doctor_photo": {
             "GET": view_roles
         },

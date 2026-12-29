@@ -2,34 +2,77 @@
 {% block title %}My Health | MEDLAB{% endblock %}
 {% block content %}
 <style>
-body main.content{max-width:1150px}
-.pv{display:grid;gap:16px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
-.pv>div{display:grid;gap:16px;min-width:0}.pv .card{margin:0;border-radius:28px;box-shadow:0 18px 40px #1239421a}
-.pv h2{margin:0;font-size:19px}
-.pv-stage{position:relative;max-width:460px;margin:10px auto;aspect-ratio:1}
-.pv-stage::before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(closest-side,#82c3b955,transparent)}
-.pv .pv-stage img{position:relative;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 24px 24px #0004);animation:pv-float 4s ease-in-out infinite alternate}
-@keyframes pv-float{to{translate:0 -12px}}
-.pv .og-tiles{display:flex;gap:10px;overflow-x:auto;padding:4px}
-.pv .og-tiles button{flex:none;width:104px;padding:8px;border-radius:20px;border:2px solid transparent;background:#55a5a02b;color:inherit;font:700 12px inherit;cursor:pointer;transition:translate .2s}
-.pv .og-tiles button:hover{translate:0 -3px}.pv .og-tiles button.on{border-color:#419591}
-.pv .og-tiles img{display:block;width:72px;height:72px;margin:0 auto 4px;object-fit:contain}
-.pv-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:12px 0;border-top:1px solid #55a5a040}
-.pv-row b{display:block;font-size:20px}.pv-row small{opacity:.75}
-@media(max-width:800px){.pv{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){.pv .pv-stage img{animation:none}}
+body main.content{max-width:1240px}
+.hc{display:grid;gap:18px;grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch}
+.hc .card{margin:0;border:0;border-radius:28px;padding:22px;box-shadow:0 16px 36px #12394214;min-width:0}
+.hc h2{margin:0 0 12px;font-size:18px}
+.hc-left{grid-column:span 5;display:grid;gap:14px;align-content:start;min-width:0}
+.hc-right{grid-column:span 7;display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;min-width:0}
+.hc-wide{grid-column:1/-1}
+.hc-left h1{font-size:38px;margin:0}
+.hc-stage{position:relative;aspect-ratio:1;max-width:430px;width:100%;margin:0 auto}
+.hc .hc-stage img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 22px 22px #0003);animation:hc-float 4s ease-in-out infinite alternate}
+@keyframes hc-float{to{translate:0 -10px}}
+.hc-float{position:absolute;left:0;bottom:6%;min-width:190px;max-width:75%;padding:12px 16px;border-radius:20px;background:#ffffffe8;color:#14242a;box-shadow:0 12px 28px #1239422e}
+.hc-float b{display:block;font-size:22px}.hc-float small{display:block;opacity:.75}
+.hc .og-tiles{display:flex;gap:10px;overflow-x:auto;padding:4px}
+.hc .og-tiles button{flex:none;width:118px;padding:10px;border:0;border-radius:22px;background:#ffffffb3;color:#14242a;font:700 12px inherit;text-align:center;cursor:pointer}
+.hc .og-tiles button.on{background:#206165;color:#fff}
+.hc .og-tiles img{display:block;width:70px;height:70px;margin:0 auto 4px;object-fit:contain}
+.hc .og-tiles small{display:block;font-weight:400;opacity:.8}
+.hc svg{width:100%;height:auto;display:block}
+.hc-stat{display:flex;justify-content:space-between;gap:8px;padding:11px 0;border-bottom:1px solid #20616522}
+.hc-pill{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;padding:11px 16px;border-radius:20px;background:#20616512}
+.hc-pill span{min-width:0;overflow-wrap:anywhere}.hc-pill small{display:block;opacity:.75}
+.hc-pill .btn{padding:7px 14px;border-radius:99px}
+.hc-doc{display:flex;gap:12px;align-items:center;margin-bottom:10px;padding:12px;border-radius:20px;background:#20616512}
+.hc-doc img,.hc-doc i{flex:none;width:46px;height:46px;border-radius:14px;object-fit:cover;display:grid;place-items:center;background:#206165;color:#fff;font-style:normal;font-weight:700}
+.hc-doc div{flex:1;min-width:0}.hc-doc{flex-wrap:wrap}.hc-doc div{flex-basis:calc(100% - 60px)}.hc .hc-doc em{margin-left:58px}.hc-doc small{display:block;opacity:.75}
+.hc-doc em{font-style:normal;font-size:12px;font-weight:700;padding:4px 11px;border-radius:99px;background:#206165;color:#fff}
+.hc-right{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)!important;align-items:stretch!important}
+.hc-week{display:flex;gap:5px;margin:8px 0 12px}
+.hc-week span{flex:1;text-align:center;padding:8px 0;border-radius:12px;background:#20616512;font-size:11px}
+.hc-week b{display:block;font-size:15px}.hc-week span.on{background:#206165;color:#fff}
+.hc .og-tiles button{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;width:150px;height:104px;text-align:left;font-size:14px}
+.hc .og-tiles img{grid-column:2;grid-row:1/3;width:66px;height:80px;margin:0}
+.hc .og-tiles span{grid-column:1;grid-row:1;align-self:end}.hc .og-tiles small{grid-column:1;grid-row:2;align-self:start;margin-top:6px}
+@media(max-width:950px){.hc-left,.hc-right{grid-column:1/-1}}
+@media(max-width:620px){.hc-right{grid-template-columns:minmax(0,1fr)!important}}
+@media(prefers-reduced-motion:reduce){.hc .hc-stage img{animation:none}}
 </style>
-<h1>Hello, {{ g.patient.full_name }}</h1>
-<p>{{ results|length }} report{{ '' if results|length == 1 else 's' }} ready · {{ waiting }} test{{ '' if waiting == 1 else 's' }} in progress</p>
-<div class="pv">
- <div>
-  <section class="card"><h2 id="pvName">No tests yet</h2>
-   <div class="pv-stage"><img id="pvImg" src="{{ url_for('static', filename='images/organ_blood.webp') }}" alt=""></div>
-   <div class="og-tiles" id="pvTiles"></div></section>
+<div class="hc">
+ <div class="hc-left">
+  <div><h1>Hello, {{ g.patient.full_name.split()[0] }}!</h1><p>How are you feeling today?</p></div>
+  <div class="hc-stage"><img id="pvImg" src="{{ url_for('static', filename='images/organ_blood.webp') }}" alt="">
+   <div class="hc-float" aria-live="polite"><small id="fTest">Your tests</small><b id="fValue">No tests yet</b><small id="fNote">Book a visit to begin.</small></div></div>
+  <div class="og-tiles" id="pvTiles"></div>
+  <section class="card" id="pvHistory" hidden><h2>Result history</h2><div id="pvChart"></div></section>
  </div>
- <div>
-  <section class="card"><h2>My results</h2><div id="pvRows"><p>Your results will appear here after the lab verifies and releases them.</p></div></section>
-  <section class="card"><h2>My visits</h2>{% for v in visits %}<div class="pv-row"><span>{{ v[0].strftime('%d %b %Y, %H:%M') if v[0] else '-' }}</span><small>{{ v[1] }}</small></div>{% else %}<p>No visits booked.</p>{% endfor %}
+ <div class="hc-right">
+  <section class="card hc-big"><h2>My tests by month</h2>
+   {% set top = [months|map(attribute=1)|max, 1]|max %}
+   <svg viewBox="0 0 400 150" role="img" aria-label="Tests per month">
+    {% for y in (20, 65, 110) %}<line x1="12" x2="388" y1="{{ y }}" y2="{{ y }}" stroke="#20616526" stroke-dasharray="4 4"/>{% endfor %}
+    {% set pts %}{% for m, n in months %}{{ 20 + loop.index0 * 51.4 }},{{ 110 - n * 88 / top }} {% endfor %}{% endset %}
+    <polygon fill="#2b8a8526" points="20,110 {{ pts }} 379.8,110"/><polyline fill="none" stroke="#2b8a85" stroke-width="3" stroke-linejoin="round" points="{{ pts }}"/>
+    {% for m, n in months %}{% set x = 20 + loop.index0 * 51.4 %}<circle cx="{{ x }}" cy="{{ 110 - n * 88 / top }}" r="4" fill="#2b8a85"/><text x="{{ x }}" y="{{ 100 - n * 88 / top }}" font-size="11" text-anchor="middle" fill="currentColor">{{ n }}</text><text x="{{ x }}" y="138" font-size="11" text-anchor="middle" fill="currentColor">{{ m }}</text>{% endfor %}
+   </svg></section>
+  <section class="card"><h2>Progress</h2>
+   {% set all = results|length + waiting %}{% set done = (results|length * 100 / all)|round|int if all else 0 %}
+   <svg viewBox="0 0 42 42" role="img" aria-label="{{ done }} percent of tests ready" style="max-width:130px;margin:0 auto">
+    <circle cx="21" cy="21" r="15.9" fill="none" stroke="#20616522" stroke-width="5"/>
+    {% if done %}<circle cx="21" cy="21" r="15.9" fill="none" stroke="#2b8a85" stroke-width="5" stroke-dasharray="{{ done }} {{ 100 - done }}" stroke-dashoffset="25"/>{% endif %}
+    <text x="21" y="23.5" font-size="8" font-weight="700" text-anchor="middle" fill="currentColor">{{ done }}%</text></svg>
+   <div class="hc-stat"><span>Results ready</span><b>{{ results|length }}</b></div>
+   <div class="hc-stat"><span>Tests in progress</span><b>{{ waiting }}</b></div>
+   <div class="hc-stat"><span>Visits</span><b>{{ visits|length }}</b></div></section>
+  <section class="card"><h2 id="pvName">My tests</h2><div id="pvRows"><p>Your results will appear here after the lab releases them.</p></div></section>
+  <section class="card"><h2>My schedule</h2><small>{{ week_month }}</small>
+   <div class="hc-week">{% for name, day, on in week %}<span{% if on %} class="on"{% endif %}>{{ name }}<b>{{ day }}</b></span>{% endfor %}</div>
+   {% for at, status, doctor, specialty, doctor_id, preset, uploaded in visits %}
+   <div class="hc-doc">{% if uploaded %}<img src="{{ url_for('portal.doctor_photo', doctor_id=doctor_id) }}" alt="">{% elif preset %}<img src="{{ url_for('static', filename='images/avatars/' ~ preset ~ '.webp') }}" alt="">{% else %}<i>{{ initials(doctor) if doctor else 'ML' }}</i>{% endif %}
+    <div><b>{{ doctor or 'Sample collection' }}</b><small>{{ specialty or 'MEDLAB' }}</small><small>{{ at.strftime('%d %b %Y, %I:%M %p') }}</small></div><em>{{ status }}</em></div>
+   {% else %}<p>No visits booked.</p>{% endfor %}
    <a class="btn" href="{{ url_for('portal.appointments') }}">Book appointment</a></section>
  </div>
 </div>
@@ -39,27 +82,46 @@ body main.content{max-width:1150px}
 (function () {
   var organs = JSON.parse(document.getElementById("pvData").textContent);
   var path = "{{ url_for('static', filename='images/') }}", pdf = "{{ url_for('portal.report', result_id=0) }}".replace(/0$/, "");
-  var img = document.getElementById("pvImg"), rows = document.getElementById("pvRows"), tiles = document.getElementById("pvTiles");
-  function el(tag, text, parent) { var e = document.createElement(tag); if (text) e.textContent = text; parent.appendChild(e); return e; }
+  function $(id) { return document.getElementById(id); }
+  function el(tag, text, parent, cls) { var e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; parent.appendChild(e); return e; }
   function pic(o) { return path + "organ_" + (o.key === "other" ? "blood" : o.key) + ".webp"; }
+  /* one line for the newest test that has at least two number results */
+  function chart(o) {
+    var box = $("pvChart"); box.textContent = "";
+    var first = o.ready.find(function (r) { return r.num !== null && o.ready.filter(function (x) { return x.test === r.test && x.num !== null; }).length > 1; });
+    $("pvHistory").hidden = !first;
+    if (!first) return;
+    var data = o.ready.filter(function (x) { return x.test === first.test && x.num !== null; }).slice(0, 8).reverse();
+    var v = data.map(function (d) { return d.num; }), lo = Math.min.apply(null, v), span = Math.max.apply(null, v) - lo || 1;
+    var pts = v.map(function (n, i) { return [14 + i * 272 / (v.length - 1), 100 - (n - lo) / span * 75]; });
+    var line = pts.map(function (p) { return p.join(","); }).join(" ");
+    box.innerHTML = '<svg viewBox="0 0 300 120" role="img"><polygon fill="#20616520" points="14,115 ' + line + ' 286,115"/><polyline fill="none" stroke="#2b8a85" stroke-width="3" stroke-linejoin="round" points="' + line + '"/>' +
+      pts.map(function (p, i) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#2b8a85"/><text x="' + p[0] + '" y="' + (p[1] - 9) + '" font-size="10" text-anchor="middle" fill="currentColor">' + v[i] + '</text>'; }).join("") + '</svg>';
+    el("small", first.test + " · " + data[0].date + " to " + data[data.length - 1].date, box);
+  }
   function show(o) {
-    tiles.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b === o.button); b.setAttribute("aria-pressed", b === o.button); });
-    document.getElementById("pvName").textContent = o.name; img.src = pic(o); img.alt = o.name;
-    if (img.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) img.animate([{ opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1 }], { duration: 600, easing: "ease-out" });
-    rows.textContent = "";
-    o.ready.forEach(function (r) {
-      var row = el("div", "", rows); row.className = "pv-row"; var left = el("div", "", row);
-      el("small", r.test + " · " + r.date, left); el("b", r.value, left); el("small", "Reference: " + r.ref, left);
-      var a = el("a", "Download PDF", row); a.className = "btn"; a.href = pdf + r.id;
+    $("pvTiles").querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b === o.button); b.setAttribute("aria-pressed", b === o.button); });
+    $("pvName").textContent = o.name + " tests"; $("pvImg").src = pic(o); $("pvImg").alt = o.name;
+    var r = o.ready[0], w = o.waiting[0];
+    $("fTest").textContent = r ? r.test : w[1];
+    $("fValue").textContent = r ? r.value : w[2];
+    $("fNote").textContent = r ? "Reference: " + r.ref + " · " + r.date : "Result not released yet";
+    var rows = $("pvRows"); rows.textContent = "";
+    o.ready.forEach(function (x) {
+      var row = el("div", "", rows, "hc-pill"), left = el("span", "", row);
+      el("b", x.value, left); el("small", x.test + " · " + x.date, left); el("small", "Reference: " + x.ref, left);
+      el("a", "PDF", row, "btn").href = pdf + x.id;
     });
-    o.waiting.forEach(function (w) { var row = el("div", "", rows); row.className = "pv-row"; el("span", w[1] + " · " + w[0], row); el("small", w[2], row); });
+    o.waiting.forEach(function (x) { var row = el("div", "", rows, "hc-pill"), left = el("span", "", row); el("b", x[1], left); el("small", x[0], left); el("small", x[2], row); });
+    chart(o);
   }
   organs.forEach(function (o) {
-    var b = o.button = el("button", "", tiles); b.type = "button";
+    var b = o.button = el("button", "", $("pvTiles")); b.type = "button";
     var i = el("img", "", b); i.src = pic(o); i.alt = ""; el("span", o.name, b);
+    el("small", o.ready.length + "/" + (o.ready.length + o.waiting.length) + " ready", b);
     b.onclick = function () { show(o); };
   });
-  if (organs.length) show(organs[0]);
+  if (organs.length) show(organs[0]); else chart({ ready: [] });
 })();
 </script>
 <script src="{{ url_for('static', filename='js/fx.js') }}"></script>

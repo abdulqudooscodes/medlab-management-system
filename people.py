@@ -1,7 +1,7 @@
 """Avatars, doctor availability and the appointment spotlight."""
 from datetime import timedelta
 
-from flask import Response, abort, url_for
+from flask import Response, abort, g, url_for
 
 import clock
 from db import get_db_connection
@@ -20,6 +20,26 @@ def patient_avatar(gender):
     """A sample portrait by gender; other values get initials instead."""
     name = {"Male": "patient_m", "Female": "patient_f"}.get(gender)
     return url_for("static", filename=f"images/avatars/{name}.webp") if name else None
+
+
+def patient_picture(patient_id, gender=None):
+    """For staff pages: the patient's own picture, else the sample portrait."""
+    if "patients_with_photo" not in g:
+        with get_db_connection() as c:
+            g.patients_with_photo = {r[0] for r in c.execute("SELECT patient_id FROM patient_photos")}
+    if patient_id in g.patients_with_photo:
+        return url_for("staff_patient_photo", patient_id=patient_id)
+    return patient_avatar(gender)
+
+
+def send_patient_photo(patient_id):
+    with get_db_connection() as c:
+        row = c.execute("SELECT kind, image FROM patient_photos WHERE patient_id = %s",
+                        (patient_id,)).fetchone()
+    if not row:
+        abort(404)
+    return Response(bytes(row[1]), mimetype=row[0],
+                    headers={"X-Content-Type-Options": "nosniff", "Cache-Control": "private, no-store"})
 
 
 def read_photo(upload):
@@ -94,7 +114,7 @@ def spotlight(role):
     now = clock.now()
     with get_db_connection() as c:
         row = c.execute(
-            "SELECT p.full_name, p.gender, p.date_of_birth, a.visit_at, a.status, "
+            "SELECT p.patient_id, p.full_name, p.gender, p.date_of_birth, a.visit_at, a.status, "
             "(SELECT string_agg(test_name, ', ') FROM tests WHERE test_id = ANY(a.test_ids)), d.name "
             "FROM appointments a JOIN patients p USING (patient_id) "
             "LEFT JOIN doctors d ON d.doctor_id = a.doctor_id "
@@ -102,11 +122,11 @@ def spotlight(role):
             "ORDER BY a.visit_at LIMIT 1", (now - timedelta(hours=1),)).fetchone()
     if not row:
         return {}
-    name, gender, born, at, status, tests, doctor = row
+    patient_id, name, gender, born, at, status, tests, doctor = row
     age = born and now.year - born.year - ((now.month, now.day) < (born.month, born.day))
     return dict(name=name, gender=gender, age=age, status=status, tests=tests, doctor=doctor,
                 day="Today" if at.date() == now.date() else f"{at:%a, %d %b}", time=f"{at:%I:%M %p}",
-                photo=patient_avatar(gender) if age is None or age >= 18 else None,
+                photo=patient_picture(patient_id, gender if age is None or age >= 18 else None),
                 initials=initials(name))
 
 
@@ -121,6 +141,7 @@ def send_photo(doctor_id):
 
 def add_people(app):
     app.add_url_rule("/doctor-photo/<int:doctor_id>", "doctor_photo", send_photo)
-    for helper in (doctors_today, spotlight, patient_avatar, initials):
+    app.add_url_rule("/patient-photo/<int:patient_id>", "staff_patient_photo", send_patient_photo)
+    for helper in (doctors_today, spotlight, patient_avatar, patient_picture, initials):
         app.add_template_global(helper)
     app.add_template_global(PRESETS, "doctor_presets")

@@ -161,7 +161,7 @@
 
                     <td>{{ patient[0] }}</td>
 
-                    <td><span class="who-cell">{% set face = patient_avatar(patient[3]) %}{% if face %}<img class="face" src="{{ face }}" alt="">{% else %}<span class="face">{{ initials(patient[1]) }}</span>{% endif %}<span>{{ patient[1] }}</span></span></td>
+                    <td><span class="who-cell">{% set face = patient_picture(patient[0], patient[3]) %}{% if face %}<img class="face" src="{{ face }}" alt="">{% else %}<span class="face">{{ initials(patient[1]) }}</span>{% endif %}<span>{{ patient[1] }}</span></span></td>
 
                     <td>{{ patient[2] or '-' }}</td>
 
