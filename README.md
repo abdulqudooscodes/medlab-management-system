@@ -19,12 +19,13 @@ A web application that manages a medical laboratory's daily workflow, from patie
 
 ## 🎬 Video Demo
 
-<!-- Replace VIDEO_ID (2 places) with the ID from your YouTube link: youtube.com/watch?v=VIDEO_ID -->
 <div align="center">
 
-[![Watch the MEDLAB demo](https://img.youtube.com/vi/VIDEO_ID/maxresdefault.jpg)](https://www.youtube.com/watch?v=VIDEO_ID)
+[![Watch the MEDLAB demo](https://img.youtube.com/vi/II5L4KMzAyY/maxresdefault.jpg)](https://www.youtube.com/watch?v=II5L4KMzAyY)
 
-*Click the thumbnail to watch the project walkthrough.*
+*Click the thumbnail to watch the full project walkthrough.*
+
+> All names, contact details, test results and reports in the video are fictional demo data.
 
 </div>
 
@@ -39,7 +40,8 @@ A web application that manages a medical laboratory's daily workflow, from patie
 - **Test results** with verification before release
 - **PDF reports**
 - **Appointments** and **lab timings**
-- **User management** and **system settings**
+- **User management** with roles, and **system settings**
+- **Light and dark** themes
 
 ### 🧑‍⚕️ Patient Portal
 - Online registration, or account activation with a lab-issued access code
@@ -83,6 +85,12 @@ flowchart LR
 
 ---
 
+## 🗄️ Database
+
+PostgreSQL stores patients, samples, tests, results and portal accounts as related tables. The SQL files are in the [`database`](database) folder.
+
+---
+
 ## 🚀 Getting Started
 
 ### Prerequisites
@@ -119,10 +127,10 @@ Missing database tables are created automatically at startup.
 
 ---
 
-## 👨‍💻 Author
+## 👨‍💻 Team
 
-**Abdul Qudoos**
-Digital Marketing & AI Specialist · [Digital Store Experts](mailto:digitalstoreexperts@gmail.com)
+- **Abdul Qudoos**: Digital Marketing & AI Specialist · [Digital Store Experts](mailto:digitalstoreexperts@gmail.com)
+- **Ahmed Hassan**
 
 ---
 
